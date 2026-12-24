@@ -68,6 +68,17 @@ service cloud.firestore {
         allow write: if leader(code) && request.resource.data.size() <= 20;
       }
 
+      // 오늘 공격 기록: 길드원 모두 보고 적음. 지우기는 적은 사람과 길드장만
+      match /atk/{id} {
+        allow read: if member(code) || leader(code);
+        allow create: if (member(code) || leader(code)) && request.resource.data.by == request.auth.uid
+          && request.resource.data.keys().hasOnly(['d', 't', 'by', 'id0', 'k', 'n', 'f', 'c', 'r', 'p', 'e', 'p2'])
+          && request.resource.data.d is string && request.resource.data.t is number
+          && request.resource.data.r in ['w', 'l', 'g', 'u'];
+        allow update: if false;
+        allow delete: if leader(code) || (member(code) && resource.data.by == request.auth.uid);
+      }
+
       // 주간 결과: 본인이 보내거나 길드장이 대신 넣음. 본인과 길드장만 읽음
       match /weeks/{wk}/subs/{uid} {
         allow read: if isMe(uid) || leader(code);
