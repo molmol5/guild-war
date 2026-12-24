@@ -32,7 +32,9 @@ service cloud.firestore {
         && !exists(/databases/$(db)/documents/guilds/$(code))
         && existsAfter(/databases/$(db)/documents/guilds/$(code))
         && request.resource.data.keys().hasOnly(['h']) && request.resource.data.h is string;
-      allow update, delete: if false;
+      // 길드장은 비밀번호를 바꾸거나, 길드를 없앨 때 함께 지울 수 있음
+      allow update: if leader(code) && request.resource.data.keys().hasOnly(['h']) && request.resource.data.h is string;
+      allow delete: if leader(code);
     }
 
     match /guilds/{code} {
@@ -42,13 +44,14 @@ service cloud.firestore {
       allow create: if signed() && request.resource.data.by == request.auth.uid
         && existsAfter(/databases/$(db)/documents/guildSecrets/$(code));
       allow update: if leader(code) && only(['wk', 'name', 'war']);
-      allow delete: if false;
+      allow delete: if leader(code);
 
-      // 길드장: 비밀번호 해시가 맞아야 만들 수 있음. 여러 명 가능
+      // 길드장: 비밀번호 해시가 맞거나, 다른 길드장이 길드원에게 권한을 줌. 여러 명 가능
       match /leaders/{uid} {
         allow read: if isMe(uid) || leader(code);
-        allow create: if isMe(uid)
-          && request.resource.data.h == getAfter(/databases/$(db)/documents/guildSecrets/$(code)).data.h;
+        allow create: if (isMe(uid)
+          && request.resource.data.h == getAfter(/databases/$(db)/documents/guildSecrets/$(code)).data.h)
+          || (leader(code) && exists(/databases/$(db)/documents/guilds/$(code)/members/$(uid)) && request.resource.data.keys().hasOnly(['id', 't']));
         allow update: if false;
         allow delete: if isMe(uid) || leader(code);
       }
@@ -65,7 +68,8 @@ service cloud.firestore {
       // 길뚫기 상대 길: 길드원은 읽기만, 길드장만 고침
       match /share/{doc} {
         allow read: if member(code) || leader(code);
-        allow write: if leader(code) && request.resource.data.size() <= 20;
+        allow create, update: if leader(code) && request.resource.data.size() <= 20;
+        allow delete: if leader(code);
       }
 
       // 오늘 공격 기록: 길드원 모두 보고 적음. 지우기는 적은 사람과 길드장만

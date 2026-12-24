@@ -405,6 +405,10 @@ button:disabled{opacity:.6;cursor:default}
 @media(max-width:600px){header{padding-bottom:0}.hd{padding-bottom:4px}nav,html.nog nav{display:flex;gap:2px}nav button{flex:1 1 0;padding:8px 4px;font-size:14px;border-radius:12px 12px 0 0;min-height:42px}
 .navg{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;gap:0;background:light-dark(#fff,#1d1922);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px -10px rgb(0 0 0/.3)}.navg button{flex:1 1 0;background:none;color:var(--mute);font-size:12px;padding:3px 2px;border-radius:12px;min-height:50px;line-height:1.35}.navg button i{display:block;margin:0;font-size:18px;filter:grayscale(1);opacity:.65}.navg button[aria-selected=true]{background:light-dark(#fbe3e8,#43202a);color:light-dark(#a11f38,#ff9fb0)}.navg button[aria-selected=true] i{filter:none;opacity:1}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}#undo{bottom:calc(76px + env(safe-area-inset-bottom))}.howsw button{padding:6px 10px;font-size:13px}.accr>summary{flex-wrap:nowrap!important}.gtr .stp{grid-template-columns:25px minmax(0,1fr) 25px}.gtr{gap:5px}.gtr .stp input{font-size:15px}#resact .b{flex:1 1 0;padding-inline:8px}#resact .b.p{min-width:0;flex-grow:1.4}}
+.elh,.elc{color:light-dark(color-mix(in srgb,var(--c) 62%,#000),color-mix(in srgb,var(--c) 62%,#fff))!important}
+.note.slim{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 12px;line-height:1.4}.note.slim>span{flex:1 1 auto}.note.slim .b{min-height:34px;padding:4px 10px;margin:0}
+.howsw{flex:none}.howsw button{white-space:nowrap}
+@media(max-width:600px){.hd{flex-wrap:wrap}.howq{min-width:34px;padding-inline:0!important;text-decoration:none!important;border-radius:50%!important;background:rgb(255 255 255/.14)!important}.acct-chip{max-width:34vw}}
 </style>
 </head>
 <body>
@@ -424,7 +428,7 @@ document.getElementById('gate-f').addEventListener('submit',async e=>{e.preventD
 <nav role="tablist" aria-label="작은 메뉴"><button role="tab" data-tab="r">내 스펙</button><button role="tab" data-tab="a">공격용</button><button role="tab" data-tab="p">길뚫기</button><button role="tab" data-tab="w">버프·너프</button><button role="tab" data-tab="g" hidden>길전용</button><button role="tab" data-tab="gm">길드 관리</button><button role="tab" data-tab="b">버프별 최적</button><button role="tab" data-tab="x">3vs3</button><button role="tab" data-tab="u">로그인·캐릭터</button><button role="tab" data-tab="s">저장·백업</button></nav></div></header>
 
 <div class="res"><div class="wrap"><div id="resbar" role="status" aria-live="polite"></div><div id="resact"></div></div>
-<div class="wrap toperr" id="top-err" role="alert" hidden></div><div class="wrap progw" id="top-progw" hidden><div class="prog"><i id="top-prog"></i></div><div id="top-prog-t" class="lab" style="margin-top:4px"></div></div></div>
+<div class="wrap toperr" id="top-err" role="alert" hidden></div><div class="wrap progw" id="top-progw" hidden><div class="prog"><i id="top-prog"></i></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:4px;flex-wrap:nowrap"><div id="top-prog-t" class="lab"></div><button class="x" data-act="stop" style="flex:none">멈추기</button></div></div></div>
 
 <main><div class="wrap"><div id="note-bar" role="status"></div><div id="nog-msg" class="box nog-msg" role="status"></div>
 <section id="tab-w" hidden></section>
@@ -1718,7 +1722,7 @@ async function runBSp(){if(busy){showErr('다른 계산이 끝나면 다시 눌�
  const fix={sl:S.b.sp.sl.map(Number),bon:+S.b.sp.bon||0},how=HOW();
  try{const out=await bSpirit(fix,async f=>{progMsg=how==='v'?'정령에 맞춰 장비 찾는 중…':f<.6?'정령에 맞춰 장비 찾고 전투로 비교하는 중…':'타입끼리 전투로 비교하는 중…';await yieldUI(f);},how);
   S.b.res={txt:bSpTxt(fix),how,out:out.map(x=>({k:x.k,T:x.T,m:+x.m.toFixed(4),mt:+x.mt.toFixed(4),rp:+x.rp.toFixed(4),bv:+x.bv.toFixed(4),G:x.G}))};}
- catch(err){S.b.res={err:String(err)};}
+ catch(err){if(err===STOP)showErr('계산을 멈췄어요.');else S.b.res={err:String(err)};}
  finally{busy=false;progEl.style.width='100%';progT.textContent='';$('top-progw').hidden=true;}
  renderB();scheduleSave();const r=$('b-sp-res');if(r)goSec(r);}
 
@@ -1863,7 +1867,7 @@ function renderR(){const A=S.a,inv=A.inv;S.ui=S.ui||{};
  <datalist id="dexList">${DEX.map(x=>`<option value="${esc(x[0])}">${x[1]} · ${x[2]}${x[3]?' · '+esc(x[3]):''}</option>`).join('')}</datalist>
  ${EL.map(el=>`<datalist id="dexList-${el}">${DEX.filter(x=>x[1]===el).map(x=>`<option value="${esc(x[0])}">${x[2]}형${x[3]?' · '+esc(x[3]):''}</option>`).join('')}</datalist>`).join('')}
  <div class="box"><label>도감에서 바로 추가<input type="text" data-p="ui.dexAdd" list="dexList" aria-label="도감에서 용 추가" placeholder="이름이나 줄임말 (예: 욜문, 크발포)"></label><p class="hint" id="dexMsg">고르면 속성·타입·기본 스탯(강림 9.0)이 들어가요.</p></div>
- <div class="elgrid">${EL.map(el=>{const list=A.roster.map((r,k)=>[r,k]).filter(([r])=>r.el===el);return `<div class="box elbox" style="background-image:linear-gradient(${ELC[el]}1c,${ELC[el]}1c);border-left:4px solid ${ELC[el]}99"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0;color:${ELC[el]}">${el} <span class="lab">${list.length}</span></h3><button class="b s" data-act="r-add" data-el="${el}">+ 추가</button></div>${list.map(([r,k])=>rowR(r,k)).join('')}</div>`;}).join('')}</div>
+ <div class="elgrid">${EL.map(el=>{const list=A.roster.map((r,k)=>[r,k]).filter(([r])=>r.el===el);return `<div class="box elbox" style="background-image:linear-gradient(${ELC[el]}1c,${ELC[el]}1c);border-left:4px solid ${ELC[el]}99"><div class="row" style="justify-content:space-between;align-items:center"><h3 class="elh" style="margin:0;--c:${ELC[el]}">${el} <span class="lab">${list.length}</span></h3><button class="b s" data-act="r-add" data-el="${el}">+ 추가</button></div>${list.map(([r,k])=>rowR(r,k)).join('')}</div>`;}).join('')}</div>
 
  <h2>예비 정령 · 장비</h2>
  <details class="box fold" data-fold="r-sp"${foO('r-sp')}><summary><span class="fold-t">예비 정령</span><span class="fold-s lab">${inv.sp.length}종 · 아무 용에나 끼워요</span></summary>
@@ -2134,7 +2138,7 @@ function roadHTML(only){const DM=pMode()==='def',R=S.p.road,H=118,GP=26,lines=[]
  for(let f=0;f<2;f++)for(let c=0;c<4;c++)R.cells[f][c].up.forEach((u,j)=>{if(!u)return;const r=2-f;lines.push(`<line x1="${(c+.5)*100}" y1="${r*(H+GP)}" x2="${(j+.5)*100}" y2="${(r-1)*(H+GP)+H}" class="${R.cells[f][c].won?'on':''}"/>`);});
  const cellH=(f,c)=>{const cell=R.cells[f][c],sd=rdSide(f,c),open=rdOpen(f,c),sel=R.sel&&R.sel[0]===f&&R.sel[1]===c;
   const ev=sd?Math.round(sd.dr.reduce((a,d)=>a+evalOf(d.st),0)):0,nm=sd?sd.dr.map((d,k)=>d.n||`${k+1}번`).join(' · '):'';
-  return `<button class="mcell${open?'':' lock'}${cell.won?' won':''}${sel?' sel':''}" data-act="p-cell" data-i="${f},${c}" aria-pressed="${sel?'true':'false'}"><span class="mc-h"><b>${f+1}층 ${c+1}번</b>${rdBuf(cell)?`<span class="tag bf">${esc(rdBuf(cell))}</span>`:''}${cell.won?`<span class="tag up">${DM?'뚫림':'이김'}</span>`:open?'':'<span class="tag">잠김</span>'}</span>
+  return `<button class="mcell${open||DM?'':' lock'}${cell.won?' won':''}${sel?' sel':''}" data-act="p-cell" data-i="${f},${c}" aria-pressed="${sel?'true':'false'}"><span class="mc-h"><b>${f+1}층 ${c+1}번</b>${rdBuf(cell)?`<span class="tag bf">${esc(rdBuf(cell))}</span>`:''}${cell.won?`<span class="tag up">${DM?'뚫림':'이김'}</span>`:open||DM?'':'<span class="tag">잠김</span>'}</span>
   ${cell.empty?`<span class="mc-n">빈칸</span><span class="lab">${DM?'방어팀 없음 · 그냥 뚫려요':'상대 없음 · 싸우지 않고 먹어요'}</span>`:sd?`<span class="mc-n">${esc(nm)}</span><span class="lab">팀 EVAL ${ev.toLocaleString()}${(()=>{const n=sd.dr.reduce((a,d)=>a+(d.type?mBuffs(d).filter(x=>x[0]==='+').length:0),0);return n?` · ${n}버프`:'';})()}</span>${cell.best?`<span class="mc-r">${DM?`막기 1위 ${esc(cell.best.n)} · 뚫림 ${(cell.best.w*100).toFixed(0)}%`:`1위 ${esc(cell.best.n)} ${(cell.best.w*100).toFixed(0)}%`}</span>`:''}`:`<span class="lab">${DM?'눌러서 우리 팀 넣기':open?'눌러서 상대 넣기':'아직 안 열렸어요'}</span>`}</button>`;};
  const s=R.sel,sc=s&&R.cells[s[0]][s[1]],pp=s&&`p.road.cells.${s[0]}.${s[1]}`;
  const pc=s?`<div class="pcell"><div class="row" style="gap:12px;align-items:center"><b>${s[0]+1}층 ${s[1]+1}번</b><label class="chk"><input type="checkbox" data-p="${pp}.won"${sc.won?' checked':''}> ${DM?'이 칸 뚫림':'이 칸 이김 (먹음)'}</label><label class="chk"><input type="checkbox" data-p="${pp}.empty"${sc.empty?' checked':''}> ${DM?'빈칸 (방어팀 없음)':'빈칸 (상대 없음)'}</label><button class="x" data-act="p-cell-clear">칸 초기화</button></div>
@@ -2176,7 +2180,7 @@ function renderP(){const Pp=S.p,M=pMode(),th=pTh(),os=1-th;{const R=rdAtkRoad();
  $('tab-p').innerHTML=`${tabResetBtn('p')}
  <h2>길뚫기</h2>
  <div class="pmode"><button class="pm-a${M==='atk'?' on':''}" data-act="p-mode" data-v="atk" aria-pressed="${M==='atk'}">⚔ 공격<small>우리가 상대 길을 뚫어요</small></button><button class="pm-d${M==='def'?' on':''}" data-act="p-mode" data-v="def" aria-pressed="${M==='def'}">🛡 방어<small>상대가 우리 길을 뚫어 봐요</small></button></div>
- ${M==='def'?roadHTML()+dplHTML():(rdUsed(Pp.road)?aplHTML()+roadHTML():roadHTML()+aplHTML())}
+ ${M==='def'?defShareHTML()+(S.p.dpl&&S.p.dpl.cells?dplHTML()+roadHTML():roadHTML()+dplHTML()):(rdUsed(Pp.road)?aplHTML()+roadHTML():roadHTML()+aplHTML())}
  ${cdOpen()?`<section class="pside ps-d"><div class="ps-h"><span class="ps-tag">방어</span><b>${th===1?'상대 팀':'우리 팀'}</b><span class="lab">${selTxt}</span></div><div class="box"><button class="b s" data-act="p-cell-open">${selTxt} 창 열기</button></div></section>`:sec(1,Pp.road.sel&&Pp.road.blank?blankBox()+(th===1?'':oursBox):(th===1?sideBox(1):oursBox),selTxt)}
  ${sec(0,th===0?sideBox(0):oursBox,M==='def'?'모든 칸을 이 상대 공격팀으로 시험해요':'')}
  ${HOW()==='w'?`<div class="row" style="margin-top:10px"><label style="flex:0 1 140px">판 수${ni('p.n',Pp.n,'판 수','min="100" max="50000"')}</label></div>`:''}
@@ -2194,9 +2198,9 @@ const defTeamOf=(sd,fa)=>sd.dr.map(d=>prep({hp:+d.st[0]||1,atk:+d.st[1]||0,def:(
 const evOfSide=sd=>Math.round(sd.dr.reduce((a,d)=>a+evalOf(d.st),0));
 function plProg(on,msg){progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=!on;progMsg=msg||'';if(!on&&progT)progT.textContent='';}
 const dayKey=(t=Date.now())=>new Date(t+9*3600e3).toISOString().slice(0,10);
-const DAY={k:'',sv:[],on:false,un:null,plan:null,cal:null,msg:'',last:''};
+const DAY={def:null,k:'',sv:[],on:false,un:null,plan:null,cal:null,msg:'',last:''};
 const dayLocal=()=>(S.p.recs=(S.p.recs||[]).filter(x=>x.d===dayKey()));
-const dayRecs=()=>(DAY.on&&DAY.k===dayKey()?DAY.sv:[]).concat(dayLocal()).sort((a,b)=>a.t-b.t);
+const dayRecs=()=>{const seen=new Set();return (DAY.on&&DAY.k===dayKey()?DAY.sv:[]).concat(dayLocal()).sort((a,b)=>a.t-b.t).filter(x=>{if(x.r!=='w')return true;const k=x.f+','+x.c;if(seen.has(k))return false;seen.add(k);return true;});};
 const tKey=t=>{if(t.gw)return t.gw;const L=S.g.teams.filter(x=>!x.gw&&x.n===t.n),i=L.indexOf(t);return 'n:'+t.n+(i>0?'#'+(i+1):'');};
 const useOf=k=>dayRecs().filter(x=>x.k===k).length;
 function dayApply(){const R=rdAtkRoad(),L=dayRecs();
@@ -2205,9 +2209,10 @@ function dayApply(){const R=rdAtkRoad(),L=dayRecs();
 function dayStart(code){if(DAY.un)DAY.un();DAY.k=dayKey();DAY.sv=[];DAY.on=false;DAY.plan=null;
  const a=fdb.collection(`guilds/${code}/atk`).where('d','==',DAY.k).onSnapshot(q=>{DAY.on=true;DAY.sv=q.docs.map(d=>({...d.data(),id:d.id}));dayApply();rdRender();},()=>{DAY.on=false;});
  const b=fdb.doc(`guilds/${code}/share/plan`).onSnapshot(d=>{const x=d.exists?d.data():null;try{DAY.plan=x&&x.d===dayKey()?{...JSON.parse(x.j),by:x.by,at:x.t}:null;}catch(e){DAY.plan=null;}rdRender();},()=>{});
- DAY.un=()=>{a();b();DAY.un=null;};unsubs.push(()=>{if(DAY.un)DAY.un();DAY.on=false;DAY.sv=[];DAY.plan=null;});}
+ const c=fdb.doc(`guilds/${code}/share/def`).onSnapshot(d=>{const x=d.exists?d.data():null;try{DAY.def=x?{L:JSON.parse(x.j),by:x.by,t:x.t}:null;}catch(e){DAY.def=null;}rdRender();},()=>{});
+ DAY.un=()=>{a();b();c();DAY.un=null;};unsubs.push(()=>{if(DAY.un)DAY.un();DAY.on=false;DAY.sv=[];DAY.plan=null;DAY.def=null;});}
 async function dayAdd(x){const o={d:dayKey(),t:Date.now(),by:me?me.uid:'',id0:meId||'',...x};
- if(DAY.on&&me&&U.guild){try{await fdb.collection(`guilds/${U.guild}/atk`).add(o);DAY.msg='';return;}catch(e){DAY.msg='길드에 올리지 못해서 내 화면에만 적었어요.';}}
+ if(DAY.on&&me&&U.guild){const col=fdb.collection(`guilds/${U.guild}/atk`),ref=x.r==='w'?col.doc(`${o.d}_${x.f}${x.c}_w`):null;try{if(ref){if((await ref.get()).exists){DAY.msg='다른 사람이 먼저 적은 칸이에요.';return;}await ref.set(o);}else await col.add(o);DAY.msg='';return;}catch(e){if(ref)try{if((await ref.get()).exists){DAY.msg='다른 사람이 먼저 적은 칸이에요.';return;}}catch(_){}DAY.msg='길드에 올리지 못해서 내 화면에만 적었어요.';}}
  dayLocal().push({...o,id:'L'+o.t+Math.random().toString(36).slice(2,6)});dayApply();}
 async function dayDel(id){if(dayLocal().some(x=>x.id===id))S.p.recs=S.p.recs.filter(x=>x.id!==id);else{try{await fdb.doc(`guilds/${U.guild}/atk/${id}`).delete();}catch(e){DAY.msg='이 기록은 적은 사람이나 길드장만 지울 수 있어요.';}}dayApply();}
 setInterval(()=>{if(busy)return;try{const k=dayKey();if(DAY.last&&DAY.last!==k){dayApply();if(me&&U.guild)dayStart(U.guild);if(S.tab==='p')rdRender();}DAY.last=k;
@@ -2354,8 +2359,7 @@ function dplHTML(){const pl=PL(),A=S.p.dpl,nT=plTeams().length,dm=pl.dm||'auto',
   ${A.dsTxt?`<p class="lab" style="margin:6px 0 0">${esc(A.dsTxt)}${A.oev?` · 상대 ${A.nA}명, 공격팀의 팀 EVAL 평균 ${A.oev.toLocaleString()}`:''}</p>`:''}
   <div class="mmap" style="margin-top:8px">${[2,1,0].map(f=>`<div class="mfl">${[0,1,2,3].map(c=>{const x=A.cells[f*4+c];return `<div class="mcell" style="cursor:default"><span class="mc-h"><b>${f+1}층 ${c+1}번</b></span>${x.empty?'<span class="lab">비움</span>':`<span class="mc-n">${esc(x.n)}</span><span class="lab">팀 EVAL ${x.ev.toLocaleString()}</span>`}<span class="mc-r">뚫림 ${(x.cap*100).toFixed(0)}%</span></div>`;}).join('')}</div>`).join('')}</div>
   <div class="row" style="margin-top:8px;justify-content:space-between;align-items:center"><span class="lab">${A.ours&&A.firstLose!=null?`처음 배치(센 팀 순서대로)보다 길드전 승리 확률 ${Math.max(0,Math.round((A.firstLose-A.lose)*100))}%p 올렸어요.`:`처음 배치(센 팀 순서대로)보다 상대 점수 ${Math.max(0,Math.round(A.first-A.score)).toLocaleString()}점 줄였어요.`}</span><button class="b s" data-act="p-dpl-apply">이 배치를 우리 길에 넣기</button></div>`;}
- return `<div class="box" id="p-dpl"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">방어 자동 배치</h3></div>
- <p class="lab" style="margin:6px 0">상대 스펙은 모르니 <b>우리 길드원 덱을 EVAL 순서대로 골라 상대 인원·팀 EVAL 평균에 맞춰 키우거나 줄여서</b> 상대 공격팀 대신 써요. 상대는 <b>열린 칸만 보고</b> 아래 방식대로 친다고 보고, 먹은 칸 버프는 상대 모두에게 붙고, 상대가 질 때마다 우리 방어팀 방어 +0.5%가 쌓이는 것까지 넣어서 가장 유리한 배치를 찾아요. 3층 한 칸이 뚫리면 우리 길드 드래곤을 칠 수 있어요. 한 사람은 한 칸에만 놓아요.</p>
+ const set=` <p class="lab" style="margin:6px 0">상대 스펙은 모르니 <b>우리 길드원 덱을 EVAL 순서대로 골라 상대 인원·팀 EVAL 평균에 맞춰 키우거나 줄여서</b> 상대 공격팀 대신 써요. 상대는 <b>열린 칸만 보고</b> 아래 방식대로 친다고 보고, 먹은 칸 버프는 상대 모두에게 붙고, 상대가 질 때마다 우리 방어팀 방어 +0.5%가 쌓이는 것까지 넣어서 가장 유리한 배치를 찾아요. 3층 한 칸이 뚫리면 우리 길드 드래곤을 칠 수 있어요. 한 사람은 한 칸에만 놓아요.</p>
  <div class="row" style="align-items:end;gap:8px;flex-wrap:wrap">
   <label style="flex:0 1 110px">하루 공격 기회${ni('p.pl.ch',pl.ch,'하루 공격 기회','min="1" max="10"')}</label>
   <label style="flex:0 1 130px">상대 인원<span class="sub">빈칸 = 우리와 같게 (${nT}명)</span>${ni('p.pl.on',+pl.on||'','상대 인원','min="1" max="60" placeholder="'+nT+'"')}</label>
@@ -2369,8 +2373,19 @@ function dplHTML(){const pl=PL(),A=S.p.dpl,nT=plTeams().length,dm=pl.dm||'auto',
   <label style="flex:1 1 200px">상대 공격 방식${sel('p.pl.os',pl.os||'mix',DSTRAT,'상대 공격 방식')}</label>
   <label style="flex:0 1 160px">우리 하루 점수<span class="sub">넣으면 길드전 승리 확률로 골라요</span>${ni('p.pl.ours',+pl.ours||'','우리 하루 점수','min="0" placeholder="모름"')}</label></div>
  <p class="hint" style="margin:4px 0 0">${dm==='ev'?'길드 드래곤 치는 공격팀의 팀 EVAL을 넣으면 우리 길전용 탭 세팅으로 1회 평균 점수를 계산해요. ':''}${S.g.teams.some(t=>t.psel)?'체크한':'모든'} 길드원 ${nT}팀으로 배치해요 (아래 '이 칸에 둘 길드원 고르기'에서 체크하면 그 팀만). 칸 연결·칸 버프는 공격 길과 같아요.</p>
- <details class="psub" style="margin-top:4px"><summary class="lab">상대 공격 방식 설명</summary><p class="hint" style="margin:4px 0 0"><b>버프 칸 우선</b>: 버프 큰 칸부터, 승률이 가장 높은 팀으로. <b>효율 공격</b>: 칸마다 이길 만한 팀 중 가장 약한 팀을 쓰고, 점수·버프·드래곤 길을 따져서 고르고, 드래곤이 열리면 칸과 드래곤 중 점수가 큰 쪽을 쳐요. <b>약한 칸부터</b>: EVAL 낮은 칸(빈칸 먼저)부터. <b>드래곤까지 최단</b>: 높은 층 칸부터 열어 드래곤으로. <b>여러 방식 평균</b>은 넷을 똑같이 섞고, <b>가장 불리한 경우 대비</b>는 넷 중 우리에게 가장 나쁜 방식 기준으로 골라요.</p></details>
- ${body}</div>`;}
+ <details class="psub" style="margin-top:4px"><summary class="lab">상대 공격 방식 설명</summary><p class="hint" style="margin:4px 0 0"><b>버프 칸 우선</b>: 버프 큰 칸부터, 승률이 가장 높은 팀으로. <b>효율 공격</b>: 칸마다 이길 만한 팀 중 가장 약한 팀을 쓰고, 점수·버프·드래곤 길을 따져서 고르고, 드래곤이 열리면 칸과 드래곤 중 점수가 큰 쪽을 쳐요. <b>약한 칸부터</b>: EVAL 낮은 칸(빈칸 먼저)부터. <b>드래곤까지 최단</b>: 높은 층 칸부터 열어 드래곤으로. <b>여러 방식 평균</b>은 넷을 똑같이 섞고, <b>가장 불리한 경우 대비</b>는 넷 중 우리에게 가장 나쁜 방식 기준으로 골라요.</p></details>`;
+ return `<div class="box" id="p-dpl"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">방어 자동 배치</h3></div>
+ ${A&&A.cells?body+`<details class="psub" style="margin-top:8px" data-fold="p-dset"${foO('p-dset')}><summary class="lab">상대 조건 바꾸기 · 계산 방법</summary>${set}</details>`:set}</div>`;}
+const defNm=n=>String(n||'').replace(/ \(길드\)$/,'');
+const defList=()=>{const L=[];(pMode()==='def'?S.p.road.cells:[]).forEach((row,f)=>row.forEach((c,q)=>{if(c.side&&c.side.n)L.push([f,q,defNm(c.side.n)]);}));return L;};
+const defText=L=>`[우리 방어 배치] ${dayKey().slice(5).replace('-','/')}\n`+[2,1,0].map(f=>{const x=L.filter(z=>z[0]===f);return x.length?`${f+1}층: ${x.map(z=>`${z[1]+1}번 ${z[2]}`).join(' · ')}`:'';}).filter(Boolean).join('\n');
+async function defPush(){const L=defList();if(!L.length)throw new Error('놓은 팀이 없어요. 칸에 팀을 넣거나 자동 배치를 우리 길에 넣어 주세요.');await fdb.doc(`guilds/${U.guild}/share/def`).set({t:Date.now(),by:meId,j:JSON.stringify(L)});}
+function defShareHTML(){const D=DAY.def,mine=new Set([myNick(),meId].map(defNm)),mem=!!(me&&U.guild&&!U.leader),L=mem?[]:defList();if(!D&&!L.length)return mem?'<div class="box"><p class="hint" style="margin:0">길드장이 방어 배치를 올리면 여기에 내 자리가 나와요.</p></div>':'';
+ const hit=D?D.L.find(z=>mine.has(z[2])):null,same=D&&JSON.stringify(D.L)===JSON.stringify(L);
+ return `<div class="box" id="p-dshare"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">길드 방어 배치</h3><span class="lab">${D?`${esc(D.by||'')} · ${fmtDay(D.t)}`:'아직 안 올렸어요'}</span></div>
+ ${hit?`<p style="margin:6px 0"><b class="up">내 자리: ${cellNm(+hit[0],+hit[1])}</b></p>`:''}
+ ${D?[2,1,0].map(f=>{const x=D.L.filter(z=>z[0]===f);return x.length?`<div class="lab" style="margin-top:4px"><b>${f+1}층</b> ${x.map(z=>`${+z[1]+1}번 <b${mine.has(z[2])?' class="up"':''} style="color:${mine.has(z[2])?'':'var(--ink)'}">${esc(z[2])}</b>`).join(' · ')}</div>`:'';}).join(''):''}
+ <div class="row" style="gap:6px;margin-top:8px">${U.leader&&L.length?`<button class="b ${same?'s':'p s'}" data-act="p-dshare"${same?' disabled':''}>${same?'지금 배치와 같아요':'지금 배치를 길드에 올리기'}</button>`:''}<button class="b s" data-act="p-dcopy">📋 카톡용 복사</button></div></div>`;}
 function dplApply(){const A=S.p.dpl;if(!A||!A.cells)return;const R=S.p.road;rdStore();
  for(const x of A.cells){const cell=R.cells[x.idx>>2][x.idx&3];cell.best=null;cell.won=false;if(x.empty){cell.side=null;cell.empty=true;}else{cell.empty=false;cell.side={n:x.n,dr:x.st.map((st,k)=>({n:x.nm[k]||`${k+1}번`,mode:'spec',ev:'',dist:'bal',w:1.5,st:st.slice()}))};}}
  R.sel=null;S.p.sides[1]={n:'우리 방어',dr:[0,1,2].map(pDr)};S.p.res=null;S.p.multi=null;}
@@ -2772,7 +2787,7 @@ function renderACardsOnly(){const f=document.activeElement&&document.activeEleme
  const box=document.querySelector('#tab-a .cards');if(!box)return;box.innerHTML=S.a.dr.map(aCard).join('');refreshStats();
  if(f){const el=document.querySelector(`[data-p="${CSS.escape(f)}"]`);if(el&&box.contains(el))el.focus();}}
 let evT=0,svT=0,edited=false;
-function changed(){edited=true;fbUser=true;refreshStats();clearTimeout(evT);evT=setTimeout(quickEval,350);scheduleSave();snap();}
+function changed(){edited=true;markDirty();fbUser=true;refreshStats();clearTimeout(evT);evT=setTimeout(quickEval,350);scheduleSave();snap();}
 document.addEventListener('input',onField);
 document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input[type=number]'))setTimeout(()=>{if(document.activeElement===t)try{t.select();}catch(x){}},0);});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-step]');if(!b)return;e.preventDefault();e.stopPropagation();const i=b.parentElement.querySelector('input');i.value=Math.max(0,(+i.value||0)+(+b.dataset.step));i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));},true);
@@ -2782,7 +2797,7 @@ document.addEventListener('click',e=>{const d=e.target;if(!d||d.tagName!=='DIALO
 {const cd=$('cellDlg');if(cd)cd.addEventListener('close',()=>{if(S.tab==='p')renderP();});}
 document.addEventListener('change',onField);
 
-function refreshStats(){applyUnk();
+function refreshStats(){applyUnk();if(S.tab==='a')noteBar();
  S.g.dr.forEach((g,i)=>{const el=$(`st-g-${i}`);if(el){const s=gStats(g,S.g.fails),p=prep(s);el.innerHTML=statHTML(s,`<div class="tarx">${tarHTML(gTar(g,S.g.fails))}</div>`+(p.atk!==s.atk?`<div><span class="k">전투 중 공격</span><span class="v"><b>${fl(p.atk)}</b><small>추공</small></span></div>`:''));}});
  {const T=S.a.tgs[Math.min(S.a.tgi||0,S.a.tgs.length-1)];if(T)T.dr.forEach((g,i)=>{const el=$(`st-t-${i}`);if(el)el.innerHTML=statHTML(gStats(g,T.fails));});}
  S.a.dr.forEach((d,i)=>{const el=$(`st-a-${i}`);if(el){const D=dragonFor(d),s=aStats(D,d.eq,S.a),z=s5(s);el.innerHTML=statHTML(s,`<div class="tarx"><span class="k">비벨 <b>${fmtBV(hadBV(z))}</b> · 실질 비벨 <b>${fmtBV(ebvSt(z))}</b></span>${tarHTML(tarOf(z,tarBase(aPath())))}</div>`);}});
@@ -2821,7 +2836,9 @@ function drawBar(){const b=$('resbar');
  else b.innerHTML=`<div class="lab">${({w:'버프·너프',b:'버프별 최적',gm:'길드 관리',u:'로그인·캐릭터',s:'저장·백업'})[S.tab]||''}</div>`;}
 
 let busy=false,lastY=0,progEl=null,progT=null,progMsg='';
-async function yieldUI(frac){const now=performance.now();if(now-lastY>30){lastY=now;if(progEl&&frac!=null)progEl.style.width=(frac*100).toFixed(1)+'%';if(progT)progT.textContent=progMsg;await new Promise(r=>setTimeout(r,0));}}
+const STOP={stop:true};let stopReq=false;
+const stopOk=e=>{busy=false;plProg(false);if(e!==STOP)throw e;showErr('계산을 멈췄어요.');};
+async function yieldUI(frac){if(stopReq){stopReq=false;throw STOP;}const now=performance.now();if(now-lastY>30){lastY=now;if(progEl&&frac!=null)progEl.style.width=(frac*100).toFixed(1)+'%';if(progT)progT.textContent=progMsg;await new Promise(r=>setTimeout(r,0));}}
 const PERMS=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function engine(DOMS,genes,cap,valid){
@@ -2868,7 +2885,7 @@ function uniq(cands,f,n){const seen=new Set(),out=[];for(const c of cands){const
 async function optGuild(){
  if(busy){showErr('다른 계산이 끝나면 다시 눌러 주세요.');return;}const G=S.g;const T=G.teams.filter(t=>t.on&&+t.w>0);
  if(!T.length&&HOW()==='w'){showErr('공격팀 목록에서 팀을 하나 이상 켜 주세요.');return;}
- busy=true;applyUnk();progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=false;progEl.style.width='0';progMsg='빠른 예측으로 후보 찾는 중…';
+ busy=true;applyUnk();progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=false;progEl.style.width='0';progMsg='빠른 예측으로 후보 찾는 중…';const prevG=G.res;stopReq=false;let halted=false;
  try{
  const free=G.mode==='free',cap=capG();
  const gemD=[{tok:null,v:['',38]}];
@@ -2895,8 +2912,8 @@ async function optGuild(){
  fin.sort((x,y)=>x.r.m-y.r.m);
  const curR=evalGuild(G.dr,[0,1,2],5000,2024);
  G.res={how:'w',fin:fin.map(c=>({drs:c.drs,ord:c.ord,m:c.r.m,se:c.r.se,per:c.r.per,bySc:c.r.bySc})),cur:{m:curR.m,se:curR.se,bySc:curR.bySc},at:Date.now(),free,n:cands.length};}
- }catch(err){G.res={err:String(err)};}
- busy=false;progEl.style.width='100%';progT.textContent='';$('top-progw').hidden=true;if(G.res&&G.res.err){const m=G.res.err;G.res=null;drawGRes();showErr(m);return;}drawGRes();scheduleSave();snap();const sc=$('g-res-sec');if(sc)goSec(sc);}
+ }catch(err){if(err===STOP){halted=true;G.res=prevG;}else G.res={err:String(err)};}
+ busy=false;progEl.style.width='100%';progT.textContent='';$('top-progw').hidden=true;if(halted){drawGRes();showErr('계산을 멈췄어요.');return;}if(G.res&&G.res.err){const m=G.res.err;G.res=null;drawGRes();showErr(m);return;}drawGRes();scheduleSave();snap();const sc=$('g-res-sec');if(sc)goSec(sc);}
 function drawGRes(){const el=$('g-res');if(!el)return;const R=S.g.res;const sec=$('g-res-sec');if(sec)sec.hidden=!R;if(!R){el.innerHTML='';return;}
  if(R.err){el.innerHTML=`<p class="warn">오류: ${esc(R.err)}</p>`;return;}
  const V=R.how==='v';
@@ -2912,6 +2929,7 @@ function drawGRes(){const el=$('g-res');if(!el)return;const R=S.g.res;const sec=
 
 async function optAtk(mode){const BV=mode==='bv';
  if(busy){showErr('다른 계산이 끝나면 다시 눌러 주세요.');return;}busy=true;applyUnk();const A=S.a,inv=A.inv;progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=false;progEl.style.width='0';progMsg='빠른 예측으로 후보 찾는 중…';
+ const prevRes=A.res;stopReq=false;let halted=false;
  try{
  const cap=capA();if(!Object.values(cap).some(v=>v>0)&&!A.roster.some(r=>(r.sp||[]).length))throw new Error('아직 넣은 장비가 없어요. 내 스펙 탭에서 용과 젬·장신구·펜던트·물약·정령을 먼저 넣어 주세요.');
  if(A.pick&&!A.roster.length&&A.dr.every(d=>d.rid===''||d.rid==null)&&!A.dr.some(d=>d.name))throw new Error("아직 넣은 용이 없어요. 내 스펙 탭에서 용을 3마리 이상 넣어 주세요. 공격용 탭에 용을 직접 입력했다면 '내 용에서 3마리 골라 쓰기'를 꺼 주세요.");
@@ -2966,7 +2984,7 @@ async function optAtk(mode){const BV=mode==='bv';
   const geo=L=>Math.exp(L.reduce((s,x)=>s+Math.log(Math.max(1,x.bv)),0)/3);
   const curL=bvOf(A.dr.map(dragonFor),A.dr.map(d=>d.eq));
   let hb=null;try{progMsg='비벨(체×공×방)만 본 최고 세팅 찾는 중…';const hc=await runOpt({DOMS,genes,cap,valid,F:FH,cur:null,orders:[[0,1,2]],starts:pick?10:6,seeds,kicks:pick?160:100});
-   if(hc.length){remember(hc[0]);const eqs=decode(hc[0].a),ds=dsOf(hc[0].a),L=bvOf(ds,eqs),fb=top.map(c=>({c,g:geo(bvOf(c.ds,c.eqs))})).sort((x,y)=>y.g-x.g)[0],f0=fb&&fb.c;hb={eqs,ds:clone(ds),ord:[0,1,2],L,g:geo(L),same:!!f0&&sigOf(f0.ds,f0.eqs,[0,1,2])===sigOf(ds,eqs,[0,1,2])};}}catch(e){hb={err:String(e)};}
+   if(hc.length){remember(hc[0]);const eqs=decode(hc[0].a),ds=dsOf(hc[0].a),L=bvOf(ds,eqs),fb=top.map(c=>({c,g:geo(bvOf(c.ds,c.eqs))})).sort((x,y)=>y.g-x.g)[0],f0=fb&&fb.c;hb={eqs,ds:clone(ds),ord:[0,1,2],L,g:geo(L),same:!!f0&&sigOf(f0.ds,f0.eqs,[0,1,2])===sigOf(ds,eqs,[0,1,2])};}}catch(e){hb=e===STOP?null:{err:String(e)};}
   A.res={how:'v',hb,fin:top.map(c=>{const L=bvOf(c.ds,c.eqs);return {eqs:c.eqs,ds:clone(c.ds),ord:[0,1,2],L,g:geo(L)};}).sort((x,y)=>y.g-x.g),cur:{L:curL,g:geo(curL)},n:cands.length,ench:A.optEnch,pick,pool:pool.length};
  }else{
  progMsg='전투 시뮬레이션으로 후보 비교 중…';
@@ -2982,11 +3000,12 @@ async function optAtk(mode){const BV=mode==='bv';
    let bo=[0,1,2],bm=-1;for(const o of (A.optOrder?PERMS:[[0,1,2]])){const r=evalAtk(eqs,o,nS,99,SCF,ds);if(r.m>bm){bm=r.m;bo=o;}await yieldUI(.98);}
    const r=evalAtk(eqs,bo,nF,2024,SCF,ds),f0=fin[0];
    const same=f0.ord.map(i=>(f0.ds[i].id??('s'+i))+sigE(f0.eqs[i],f0.ds[i])).join('|')===bo.map(i=>(ds[i].id??('s'+i))+sigE(eqs[i],ds[i])).join('|');
-   hb={eqs,ds:clone(ds),ord:bo,...r,same};}}catch(e){hb={err:String(e)};}
+   hb={eqs,ds:clone(ds),ord:bo,...r,same};}}catch(e){hb=e===STOP?null:{err:String(e)};}
  A.res={how:'w',fin:fin.map(c=>({eqs:c.eqs,ds:clone(c.ds),ord:c.ord,...c.r})),cur:curR,hb,n:cands.length,ench:A.optEnch,ns:SCF.length,nF,pick,pool:pool.length};}
- }catch(err){A.res={err:(err&&err.message)||String(err)};}
+ }catch(err){if(err===STOP){halted=true;A.res=prevRes;}else A.res={err:(err&&err.message)||String(err)};}
  finally{busy=false;progEl.style.width='100%';progT.textContent='';$('top-progw').hidden=true;}
 
+ if(halted){drawARes();showErr('계산을 멈췄어요.');return;}
  if(A.res&&A.res.err){const m=A.res.err;A.res=null;drawARes();showErr(m);return;}A.res.key=resKey();A.res.ck=drSig();drawARes();scheduleSave();snap();const sc=$('a-res-sec');if(sc)goSec(sc);}
 const STN2={h:'체',a:'공',d:'방'};
 let GROW=null;const growKey=()=>JSON.stringify([S.a.dr.map(d=>[dragonFor(d),d.eq]),S.a.inv.acc,S.a.war,aPath(),S.a.col]);
@@ -3128,7 +3147,7 @@ function accInvHTML(inv){
  ${order.map(l=>{const ks=groups.get(l),q=ks.reduce((a,k)=>a+(+inv.acc[k].qty||0),0);return `<details class="accg" data-fold="r-acc-${l}"${S.ui&&S.ui.fo&&S.ui.fo['r-acc-'+l]===false?'':' open'}><summary><span class="lv${l?'':' etc'}">${accLvName(l)}</span><span class="cnt">${ks.length}종 · ${q}개</span></summary><div class="accb">${ks.map(item).join('')}<div class="grpx"><button class="x" data-act="a-acc-lvdel" data-i="${l}">${accLvName(l)} 모두 삭제</button></div></div></details>`;}).join('')||'<p class="hint">아직 장신구가 없어요. 위에서 단계별로 한 번에 넣어 보세요.</p>'}`;}
 function addCat(k){const r=CAT[k];if(!r)return;if(S.a.inv.acc.some(x=>accLvOf(x)===r[2]&&x.name===catNm(r))){renderR();return;}S.a.inv.acc.push({id:nid(),name:catNm(r),hp:r[3],atk:r[4],def:r[5],crit:r[6],dodge:r[7],qty:1,enchantStat:'atk',enchantValue:0});renderR();renderA();changed();}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;if(t.closest('#gearShotRoot'))return;const act=t.dataset.act,i=+t.dataset.i;
- if(act==='pw-eye'){const f=t.closest('form'),on=t.getAttribute('aria-pressed')!=='true';f.querySelectorAll('input').forEach(x=>{if(/^u-pw/.test(x.id))x.type=on?'text':'password';});t.setAttribute('aria-pressed',on);t.textContent=on?'비밀번호 가리기':'비밀번호 보기';return;}if(act==='go-u'){setTab('u');return;}if(act==='guide-x'){S.ui=S.ui||{};S.ui.gdx=1;renderR();renderA();changed();return;}if(act==='guide-go'){S.tab=t.dataset.v;renderAll();scrollTo(0,0);return;}if(act.startsWith('pf-')){pfAct(act,t);return;}if(act==='go-w'){setTab('w');return;}if(act==='w-same'){S.a.warWk=curWeek();if(U.leader)uAct('u-war',t);renderW();changed();noteBar();return;}if(act==='go-gm'){setTab('gm');return;}if(/^u-/.test(act)){uAct(act,t);return;}
+ if(act==='stop'){if(busy)stopReq=true;return;}if(act==='pw-eye'){const f=t.closest('form'),on=t.getAttribute('aria-pressed')!=='true';f.querySelectorAll('input').forEach(x=>{if(/^u-pw/.test(x.id))x.type=on?'text':'password';});t.setAttribute('aria-pressed',on);t.textContent=on?'비밀번호 가리기':'비밀번호 보기';return;}if(act==='go-u'){setTab('u');return;}if(act==='guide-x'){S.ui=S.ui||{};S.ui.gdx=1;renderR();renderA();changed();return;}if(act==='guide-go'){S.tab=t.dataset.v;renderAll();scrollTo(0,0);return;}if(act.startsWith('pf-')){pfAct(act,t);return;}if(act==='go-w'){setTab('w');return;}if(act==='w-same'){S.a.warWk=curWeek();if(U.leader)uAct('u-war',t);renderW();changed();noteBar();return;}if(act==='go-gm'){setTab('gm');return;}if(/^u-/.test(act)){uAct(act,t);return;}
  if(act==='p-gpaste'||act==='p-gpaste-clip'){const txt=act==='p-gpaste'?($('p-gpaste')||{}).value:await readClip();S.ui=S.ui||{};if(txt==null||!String(txt).trim()){S.ui.pgMsg=txt==null?'클립보드를 읽을 수 없어요. 글상자에 붙여 넣고 "붙여넣은 팀 넣기"를 눌러 주세요.':'붙여 넣은 글이 없어요.';}else{const before=new Map(S.g.teams.map(t=>[t.n,JSON.stringify(t.d)]));S.ui.pgMsg=addPasted(String(txt));for(const t of S.g.teams)if(!before.has(t.n)||before.get(t.n)!==JSON.stringify(t.d))t.psel=true;S.ui.pSelOpen=true;}renderP();changed();return;}
  if(act==='x-copy'){const xs=S.x.sides[i];if(xs)showCopy(teamTextRaw(xs.n,xs.dr));return;}
  if(act==='p-copy'){const ps=S.p.sides[i];if(ps)showCopy(teamTextRaw(ps.n,ps.dr.map(d=>({n:d.n,st:d.st}))));return;}
@@ -3201,8 +3220,8 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
  }
  else if(act==='help'){if(t.closest('summary,label'))e.preventDefault();$('helpBody').innerHTML=(HELP[t.dataset.h]||HELP.dist)();const dl=$('helpDlg');if(dl.showModal)dl.showModal();else dl.setAttribute('open','');return;}
  else if(act.startsWith('p-')||act==='a-to-p'||act==='paste-do'||act.startsWith('dlg-'))switch(act){
-  case 'p-run':await runAll();return;
-  case 'p-run-multi':if(!S.g.teams.some(t=>t.psel)){const m=$('p-multi');if(m)m.innerHTML='<p class="warn">계산할 팀을 체크해 주세요.</p>';return;}await runAll(true);return;
+  case 'p-run':stopReq=false;try{await runAll();}catch(e){stopOk(e);}return;
+  case 'p-run-multi':if(!S.g.teams.some(t=>t.psel)){const m=$('p-multi');if(m)m.innerHTML='<p class="warn">계산할 팀을 체크해 주세요.</p>';return;}stopReq=false;try{await runAll(true);}catch(e){stopOk(e);}return;
   case 'p-sel-all':case 'p-sel-none':S.g.teams.forEach(t=>t.psel=act==='p-sel-all');break;
   case 'p-adv':{const [a,b]=String(t.dataset.i).split(',').map(Number);const d=S.p.sides[a].dr[b];d.adv=!d.adv;renderP();return;}
   case 'p-w':{const [a,b,v]=String(t.dataset.i).split(',').map(Number);const d=S.p.sides[a].dr[b];d.w=v;const x=fromEval(d.ev,d.st[3],d.st[4],distW(d));if(x)for(let q=0;q<3;q++)d.st[q]=x[q];break;}
@@ -3216,8 +3235,8 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
   case 'p-cell-off':rdStore();S.p.road.sel=null;break;
   case 'p-cell-clear':{const R=S.p.road;if(!R.sel)return;const [f,c]=R.sel,cell=R.cells[f][c];cell.side=null;cell.best=null;cell.won=false;cell.fa=Math.max(0,+R.fails||0);cell.empty=false;S.p.sides[1]=rdNewSide(f,c);S.p.res=null;S.p.multi=null;break;}
   case 'p-rv-reset':{const d=S.p.sides[1].dr[+i];if(!d)return;d.man=false;d.rv=null;rvAll();break;}
-  case 'p-apl-run':await aplRun();if(S.p.apl&&S.p.apl.rows)goSec($('p-apl'));return;
-  case 'p-dpl-run':await dplRun();if(S.p.dpl&&S.p.dpl.cells)goSec($('p-dpl'));return;
+  case 'p-apl-run':stopReq=false;try{await aplRun();}catch(e){stopOk(e);return;}if(S.p.apl&&S.p.apl.rows)goSec($('p-apl'));return;
+  case 'p-dpl-run':stopReq=false;try{await dplRun();}catch(e){stopOk(e);return;}if(S.p.dpl&&S.p.dpl.cells)goSec($('p-dpl'));return;
   case 'p-dpl-apply':dplApply();break;
   case 'p-apl-use':{const k=t.dataset.k;if(+t.dataset.d>0){if(useOf(k)<(+PL().ch||3))await dayAdd({k,n:t.dataset.n,r:'u'});}else{const L=dayRecs().filter(x=>x.k===k&&x.r==='u'),x=L[L.length-1];if(x)await dayDel(x.id);else if(useOf(k))DAY.msg='이긴·진 기록은 아래 오늘 기록에서 지워 주세요.';}break;}
   case 'p-apl-res':{const A=planNow(),r=A&&A.rows[i];if(!r||r.k==null)return;if(planRow(A,r,dayRecs()))break;t.disabled=true;rdStore();await dayAdd({k:r.k,n:r.n,f:r.f,c:r.c,r:t.dataset.v==='w'?'w':'l',p:r.empty?1:r.pw,e:r.empty?1:0});break;}
@@ -3227,6 +3246,8 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
   case 'p-cal':try{await calRun();}catch(e){DAY.msg='기록을 불러오지 못했어요.';}break;
   case 'p-day-same':S.p.road.day=dayKey();break;
   case 'p-day-new':{rdArchive();const R=S.p.road;for(const c of R.cells.flat()){c.side=null;c.won=false;delete c.wr;c.empty=false;c.best=null;c.fa=0;}R.fails=0;R.fr=0;R.sel=null;R.name='';R.day=dayKey();S.p.sides[1]={n:'상대',dr:[0,1,2].map(pDrR)};S.p.apl=null;S.p.res=null;S.p.multi=null;dayApply();break;}
+  case 'p-dshare':t.disabled=true;try{await defPush();DAY.msg='';}catch(e){showErr(e&&e.code?uErr(e):e.message);}break;
+  case 'p-dcopy':{const L=U.leader||!DAY.def?defList():DAY.def.L;showCopy(defText(L.length?L:DAY.def?DAY.def.L:[]));return;}
   case 'p-mode':pSwitch(t.dataset.v);renderP();drawBar();scheduleSave(true);return;
   case 'p-swap':rdStore();S.p.sides.forEach(x=>delete x.src);S.p.road.sel=null;S.p.sides.reverse();S.p.res=null;break;
   case 'p-from-a':rdFromA();break;
@@ -3244,7 +3265,7 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
   case 'dlg-close':for(const id of ['copyDlg','pasteDlg','photoDlg','helpDlg']){const dl=$(id);if(dl.open)dl.close();}return;
  }
  else if(act.startsWith('x-')){switch(act){
-  case 'x-run':await runX();return;
+  case 'x-run':stopReq=false;try{await runX();}catch(e){stopOk(e);}return;
   case 'x-one':oneX();return;
   case 'x-auto':{const d=S.x.sides[i]&&S.x.sides[i].dr[+t.dataset.j];if(!d)return;const v=+d.ae||0;if(!(v>0)){d.am='<span class="dn">값을 먼저 넣어 주세요.</span>';break;}
    t.textContent='찾는 중…';await new Promise(r=>setTimeout(r,30));
@@ -3292,7 +3313,8 @@ function noteBar(){const el=$('note-bar');if(!el)return;let h='';
  else if(me&&cloudBad==='guild')h+=`<div class="box note"><b>길드 정보를 불러오지 못했어요.</b> ${B('u-retry','다시 불러오기','p')}</div>`;
  else if(me&&cloudBad==='parse')h+=`<div class="box note"><b>저장본이 깨져서 읽지 못했어요.</b> 지워지지 않게 저장을 멈췄어요. ${B('u-retry','다시 불러오기','p')} ${B('u-force','지금 화면으로 덮어쓰기')}</div>`;
  else if(me&&cloudBad==='conflict')h+=`<div class="box note"><b>다른 기기에서 저장한 내용이 있어요.</b> 어느 쪽을 쓸지 골라 주세요. 고르기 전에는 저장하지 않아요. ${B('u-pull','저장된 내용 불러오기','p')} ${B('u-force','지금 화면으로 덮어쓰기')}</div>`;
- if(gOK()&&warOld()&&['w','b','a','p','x','g'].includes(S.tab))h+=`<div class="box note"><b>지난주 버프·너프예요</b> (${wkTxt(S.a.warWk)} 주 · ${esc(warTxt())}). ${U.leader?'버프·너프 탭에서 이번 주 값을 골라 길드에 올려 주세요.':'길드장이 이번 주 값을 올리면 자동으로 바뀌어요.'} ${S.tab==='w'?'':B('go-w','버프·너프 탭으로')} ${B('w-same','이번 주도 같아요')}</div>`;
+ if(gOK()&&warOld()&&['w','b','a','p','x','g'].includes(S.tab))h+=`<div class="box note slim"><span><b>지난주 버프예요</b>${U.leader?'':' · 길드장이 올리면 바뀌어요'}</span> ${S.tab==='w'?'':B('go-w','확인')} ${B('w-same','이번 주도 같아요')}</div>`;
+ if(gOK()&&S.tab==='a'&&U.mySub&&U.wk===curWeek()&&(U.mySub.dr||[]).length&&!bareSlots().length&&teamKey(U.mySub)!==teamKey(myTeam()))h+=`<div class="box note slim"><span>보낸 뒤로 세팅이 바뀌었어요.</span> ${B('go-gm','이번 주 결과 다시 보내기')}</div>`;
  }catch(e){}
  if(el._h!==h){el._h=h;el.innerHTML=h;}}
 let db=null,uid=null,dbReady=false,dbErr='',saveState='';
@@ -3322,10 +3344,10 @@ async function sha(t){if(crypto.subtle){const b=await crypto.subtle.digest('SHA-
 const uErr=e=>{const c=(e&&e.code)||'';return ({'auth/invalid-credential':'아이디나 비밀번호가 틀렸어요.','auth/wrong-password':'아이디나 비밀번호가 틀렸어요.','auth/user-not-found':'없는 아이디예요.','auth/email-already-in-use':'이미 있는 아이디예요.','auth/weak-password':'비밀번호는 6자 이상이어야 해요.','auth/too-many-requests':'너무 많이 시도했어요. 잠시 뒤 다시 해 주세요.','permission-denied':'권한이 없어요. 코드나 비밀번호를 확인해 주세요.','auth/network-request-failed':'인터넷 연결을 확인해 주세요.','auth/configuration-not-found':'관리자 설정이 아직 안 끝났어요 (Firebase 로그인 방법 미설정).','auth/operation-not-allowed':'관리자 설정이 아직 안 끝났어요 (이메일/비밀번호 로그인 꺼짐).'})[c]||('문제가 생겼어요: '+((e&&e.message)||e));};
 async function fbInit(){
  if(!FB_CONFIG){fbOff='계정 기능은 아직 설정 전이에요.';renderU();return;}
- try{for(const m of ['app','auth','firestore'])await loadJs(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`);}
+ try{const u=m=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`;for(const m of ['auth','firestore']){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=u(m);document.head.appendChild(l);}await loadJs(u('app'));await Promise.all([loadJs(u('auth')),loadJs(u('firestore'))]);}
  catch(e){fbOff='이 화면에서는 계정·길드 기능을 쓸 수 없어요. 길드 사이트 주소에서 열어 주세요.';renderU();return;}
  firebase.initializeApp(FB_CONFIG);fAuth=firebase.auth();fdb=firebase.firestore();
- fAuth.onAuthStateChanged(async u=>{const prev=me,had=cloudOk||!!cloudBad;authDone=true;clearTimeout(fbSvT);fbDirty=fbUser=cloudOk=false;cloudT=cloudLast=0;cloudBad=cloudKey='';me=u;if(prev&&had&&(!u||u.uid!==prev.uid))wipeLocal();meId=u?idDec(u.email.replace(ID_DOM,'')):'';unsubs.forEach(f=>f());unsubs=[];Object.assign(U,{guild:null,g:null,leader:false,mem:null,subs:[],members:[],left:[],memOk:false,mySub:null,sure:'',hist:null,prev:null,src:''});
+ fAuth.onAuthStateChanged(async u=>{const prev=me,had=cloudOk||!!cloudBad;authDone=true;clearTimeout(fbSvT);fbDirty=fbUser=cloudOk=false;cloudT=cloudLast=0;cloudBad=cloudKey='';me=u;if(prev&&had&&(!u||u.uid!==prev.uid))wipeLocal();meId=u?idDec(u.email.replace(ID_DOM,'')):'';unsubs.forEach(f=>f());unsubs=[];Object.assign(U,{guild:null,g:null,leader:false,mem:null,subs:[],members:[],left:[],leads:[],memOk:false,mySub:null,sure:'',hist:null,prev:null,src:''});
   if(u)await cloudStart();renderU();renderAcctChip();saveStatus();});}
 function wipeLocal(){for(const k in SCR)delete SCR[k];GROW=null;DAY.cal=null;DAY.msg='';const how=S.how;S=defaults();S.how=how;S.tab='u';aOptBest=[];aOptMem=null;gateWas=null;if(typeof rOpen!=='undefined')rOpen.clear();undoHide();try{localStorage.removeItem('gw-state');}catch(e){}renderAll();}
 async function cloudStart(){U.err='';cloudBad='';const id=me&&me.uid;
@@ -3371,7 +3393,7 @@ async function guildLoad(){const code=U.guild;if(!code)return;
  U.wk=curWeek();const s=await fdb.doc(`guilds/${code}/weeks/${U.wk}/subs/${me.uid}`).get();U.mySub=s.exists?s.data():null;
  unsubs.push(fdb.doc('guilds/'+code).onSnapshot(d=>{U.g=d.data();if(!applyGW())renderW();renderU();},e=>{}));
  rdSyncStart(code);dayStart(code);
- if(U.leader){unsubs.push(fdb.collection(`guilds/${code}/members`).onSnapshot(q=>{const L=q.docs.map(d=>({uid:d.id,...d.data()}));U.members=L.filter(m=>!m.left);U.left=L.filter(m=>m.left);U.memOk=true;syncTeams();renderU();},e=>{U.leader=false;renderU();}));
+ if(U.leader){unsubs.push(fdb.collection(`guilds/${code}/leaders`).onSnapshot(q=>{U.leads=q.docs.map(d=>({uid:d.id,id:d.data().id||''}));renderU();},()=>{}));unsubs.push(fdb.collection(`guilds/${code}/members`).onSnapshot(q=>{const L=q.docs.map(d=>({uid:d.id,...d.data()}));U.members=L.filter(m=>!m.left);U.left=L.filter(m=>m.left);U.memOk=true;syncTeams();renderU();},e=>{U.leader=false;renderU();}));
   unsubs.push(fdb.collection(`guilds/${code}/weeks/${U.wk}/subs`).onSnapshot(q=>{U.subs=q.docs.map(d=>({uid:d.id,...d.data()}));syncTeams();renderU();},e=>{U.leader=false;renderU();}));}}
 const gLead=()=>typeof U!=='undefined'&&!!U.leader;
 let authDone=false,gateWas=null;
@@ -3440,6 +3462,19 @@ async function gCreate(code,name,pw){if(!code)throw new Error('길드 코드를 
  try{await b.commit();}catch(e){throw new Error('길드를 만들지 못했어요: '+uErr(e));}
  await fdb.doc('users/'+me.uid).set({guild:code},{merge:true});U.guild=code;}
 async function gClaim(pw){const code=U.guild,h=await sha(code+'|'+pw);await fdb.doc(`guilds/${code}/leaders/${me.uid}`).set({id:meId,h,t:Date.now()});}
+async function gLeadPw(a,b){if((a||'').length<6)throw new Error('길드장 비밀번호는 6자 이상으로 해 주세요.');if(a!==b)throw new Error('비밀번호 두 칸이 서로 달라요.');await fdb.doc('guildSecrets/'+U.guild).set({h:await sha(U.guild+'|'+a)});}
+const gGrant=(uid,id)=>fdb.doc(`guilds/${U.guild}/leaders/${uid}`).set({id:id||'',t:Date.now()});
+const gUngrant=uid=>fdb.doc(`guilds/${U.guild}/leaders/${uid}`).delete();
+async function gDestroy(){const g='guilds/'+U.guild,R=[];const add=async c=>(await fdb.collection(c).get()).docs.forEach(d=>R.push(d.ref));
+ await add(g+'/members');await add(g+'/atk');await add(g+'/share');const from=curWeek(+(U.g||{}).t||Date.now()-60*864e5);for(let w=from,n=0;w<=curWeek()&&n<200;w=wkAdd(w,1),n++)await add(`${g}/weeks/${w}/subs`);
+ for(const d of (await fdb.collection(g+'/leaders').get()).docs)if(d.id!==me.uid)R.push(d.ref);
+ for(let i=0;i<R.length;i+=400){const b=fdb.batch();R.slice(i,i+400).forEach(x=>b.delete(x));await b.commit();}
+ const b=fdb.batch();b.delete(fdb.doc('guildSecrets/'+U.guild));b.delete(fdb.doc(g));b.delete(fdb.doc(`${g}/leaders/${me.uid}`));await b.commit();await fdb.doc('users/'+me.uid).set({guild:null},{merge:true});}
+const gOut=()=>{unsubs.forEach(f=>f());unsubs=[];Object.assign(U,{guild:null,g:null,mem:null,leader:false,subs:[],members:[],left:[],leads:[],memOk:false,mySub:null});S.gwT=0;S.g.teams=S.g.teams.filter(x=>!x.gw);scheduleSave();};
+async function uDestroy(pw){try{await me.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(me.email,pw));}catch(e){if(/credential|password/.test(e.code||''))throw new Error('비밀번호가 틀렸어요.');throw e;}
+ clearTimeout(fbSvT);cloudOk=false;const code=U.guild,uid=me.uid;
+ if(code){try{await fdb.doc(`guilds/${code}/weeks/${curWeek()}/subs/${uid}`).delete();}catch(e){}try{await fdb.doc(`guilds/${code}/members/${uid}`).update({nick:'탈퇴한 사람',id:''});}catch(e){}await gLeave();}
+ await fdb.doc('ids/'+meId).delete();await fdb.doc('users/'+uid).delete();await me.delete();}
 async function gLeave(){const code=U.guild;const r=fdb.doc(`guilds/${code}/members/${me.uid}`);try{await r.update({left:Date.now()});}catch(e){try{await r.delete();}catch(_){}}
  try{await fdb.doc(`guilds/${code}/leaders/${me.uid}`).delete();}catch(e){}await fdb.doc('users/'+me.uid).set({guild:null},{merge:true});}
 function myTeam(src){const A={...S.a,pathOn:false},c=A.res&&A.res.fin&&A.res.fin[0];
@@ -3448,7 +3483,8 @@ function myTeam(src){const A={...S.a,pathOn:false},c=A.res&&A.res.fin&&A.res.fin
 const teamKey=T=>T.dr.map(d=>d.n+d.st.join('/')).sort().join('|');
 const sendAlt=()=>{const a=S.a.res&&S.a.res.fin?myTeam('res'):null;return a&&teamKey(a)!==teamKey(myTeam())?a:null;};
 const sendTeam=()=>(U.src==='res'&&sendAlt())||myTeam();
-async function gSubmit(){const T=sendTeam(),wk=curWeek();await fdb.doc(`guilds/${U.guild}/weeks/${wk}/subs/${me.uid}`).set({id:meId,nick:myNick(),t:Date.now(),src:T.src,pa:[0,0,0],mx:tarBase([0,0,0]),dr:T.dr});
+const bareSlots=()=>S.a.dr.filter(d=>{const e=d.eq,x=d.ex||[];return !e.gems.some(g=>g[0])&&!e.acc&&!e.pd&&!e.sp&&!e.pot&&!(+x[0]||+x[1]||+x[2]);});
+async function gSubmit(){if(U.src!=='res'||!sendAlt()){const b=bareSlots();if(b.length)throw new Error(`장비를 하나도 안 낀 용이 있어요 (${b.map(d=>dName(dragonFor(d))).join(', ')}). 공격용에서 최적화하고 '이 세팅 적용'을 누른 뒤 보내 주세요.`);}const T=sendTeam(),wk=curWeek();await fdb.doc(`guilds/${U.guild}/weeks/${wk}/subs/${me.uid}`).set({id:meId,nick:myNick(),t:Date.now(),src:T.src,pa:[0,0,0],mx:tarBase([0,0,0]),dr:T.dr});
  await fdb.doc(`guilds/${U.guild}/members/${me.uid}`).update({nick:myNick()}).catch(()=>{});U.wk=wk;U.mySub={dr:T.dr,t:Date.now(),src:T.src};}
 const subSt=s=>tAdj({d:s.dr.map(d=>d.st),nm:s.dr.map(d=>d.dex||''),pa:s.pa||[0,0,0]},[0,0,0]);
 const subTar=s=>{const b=s.mx||tarBase([0,0,0]);return tarMean(subSt(s).map(x=>tarOf(x,b)));};
@@ -3475,7 +3511,13 @@ function histHTML(){const H=U.hist;if(!H)return '<div class="row" style="margin-
 async function gMiss(uid,dlt){const r=fdb.doc(`guilds/${U.guild}/members/${uid}`),d=await r.get();if(!d.exists)return;const x=d.data();await r.update({miss:Math.max(0,(+x.miss||0)+dlt),log:x.log||[]});}
 async function gKick(uid){const b=fdb.batch(),g='guilds/'+U.guild;b.delete(fdb.doc(`${g}/leaders/${uid}`));b.delete(fdb.doc(`${g}/members/${uid}`));await b.commit();}
 function renderAcctChip(){const el=$('acct-chip');if(!el)return;el.dataset.act=me?'go-gm':'go-u';el.textContent=me?`${meId}${U.leader?' · 길드장':''}`:'로그인';}
-function renderU(){const el=$('tab-u'),gm=$('tab-gm');if(!el)return;{const q=$('u-id');if(q)U.idv=q.value;}gateSync();{const b=document.querySelector('nav [data-tab="g"]');if(b)b.hidden=!gLead();if(S.tab==='g'&&!gLead()&&fAuth)setTab('r');}if($('tab-w'))renderW();const need=t=>{if(gm)gm.innerHTML=`<h2>길드 관리</h2><div class="box"><p>${t}</p></div>`;};
+function keepUI(ids,fn,vals=true){const st=ids.map(id=>{const e=$(id);if(!e)return null;return {id,v:vals?[...e.querySelectorAll('input[id],textarea[id]')].map(x=>[x.id,x.value,x.type]):[],d:[...e.querySelectorAll('details')].map(x=>[(x.querySelector('summary .fold-t')||x.querySelector('summary')||x).textContent.trim(),x.open])};}),a=document.activeElement,
+ key=a&&a!==document.body&&ids.some(id=>$(id)&&$(id).contains(a))?(a.id?'#'+a.id:a.dataset&&a.dataset.p?`[data-p="${a.dataset.p}"]`:''):'';let pos=null;try{pos=key?[a.selectionStart,a.selectionEnd]:null;}catch(e){}
+ fn();
+ for(const x of st){if(!x)continue;const e=$(x.id);if(!e)continue;for(const [id,v,ty] of x.v){const i=document.getElementById(id);if(i&&e.contains(i)&&i.type!=='file'&&v){i.value=v;if(ty==='text'&&i.type==='password')i.type=ty;}}const D=new Map(x.d);e.querySelectorAll('details').forEach(d=>{const k=(d.querySelector('summary .fold-t')||d.querySelector('summary')||d).textContent.trim();if(D.has(k))d.open=D.get(k);});}
+ if(key){const n=document.querySelector(key);if(n&&n!==document.activeElement){n.focus({preventScroll:true});try{if(pos&&pos[0]!=null)n.setSelectionRange(pos[0],pos[1]);}catch(e){}}}}
+function renderU(fresh){keepUI(['tab-u','tab-gm','tab-w'],renderU0,fresh!==true);}
+function renderU0(){const el=$('tab-u'),gm=$('tab-gm');if(!el)return;{const q=$('u-id');if(q)U.idv=q.value;}gateSync();{const b=document.querySelector('nav [data-tab="g"]');if(b)b.hidden=!gLead();if(S.tab==='g'&&!gLead()&&fAuth)setTab('r');}if($('tab-w'))renderW();const need=t=>{if(gm)gm.innerHTML=`<h2>길드 관리</h2><div class="box"><p>${t}</p></div>`;};
  const msg=(U.err?`<p class="warn">${esc(U.err)}</p>`:'')+(U.msg?`<p class="lab" style="color:var(--grn)">${esc(U.msg)}</p>`:'');
  if(fbOff){need(esc(fbOff)+' <a href="https://molmol5.github.io/guild-war/" target="_blank" rel="noopener">길드 사이트 열기</a>');el.innerHTML=`<h2>계정</h2><div class="box"><p>${esc(fbOff)}</p><p><a href="https://molmol5.github.io/guild-war/" target="_blank" rel="noopener">https://molmol5.github.io/guild-war/</a></p></div>${pfBoxHTML()}`;return;}
  if(!fAuth){need('불러오는 중…');el.innerHTML=`<h2>계정</h2><div class="box"><p class="lab">계정 기능을 불러오는 중…</p></div>`;return;}
@@ -3491,7 +3533,8 @@ function renderU(){const el=$('tab-u'),gm=$('tab-gm');if(!el)return;{const q=$('
  ${pfBoxHTML()}
  <details class="box fold"><summary><span class="fold-t">비밀번호 바꾸기</span></summary><div class="row" style="align-items:end;margin-top:8px"><label style="flex:1 1 160px">지금 비밀번호<input id="u-pw0" type="password" autocomplete="current-password"></label><label style="flex:1 1 160px">새 비밀번호<input id="u-pw1" type="password" autocomplete="new-password"></label><label style="flex:1 1 160px">새 비밀번호 한 번 더<input id="u-pw2" type="password" autocomplete="new-password"></label><button class="b p" data-act="u-pwch">바꾸기</button></div></details>
  <details class="box fold"><summary><span class="fold-t">아이디 이름 정정</span> <span class="lab">저장본·길드는 그대로예요</span></summary><div class="row" style="align-items:end;margin-top:8px"><label style="flex:1 1 200px">새 아이디<input id="u-nid" autocapitalize="off" spellcheck="false" autocomplete="off"></label><button class="b p" data-act="u-rename">정정하기</button></div>
- <p class="lab" style="margin:6px 0 0">한글·영어 소문자·숫자·_. 비밀번호는 그대로예요. 바꾸면 예전 아이디로는 로그인할 수 없어요.</p></details>`;
+ <p class="lab" style="margin:6px 0 0">한글·영어 소문자·숫자·_. 비밀번호는 그대로예요. 바꾸면 예전 아이디로는 로그인할 수 없어요.</p></details>
+ <details class="box fold"><summary><span class="fold-t">탈퇴하기</span></summary><p class="hint" style="margin:4px 0 6px">내 스펙과 저장한 세팅, 아이디가 모두 지워지고 되돌릴 수 없어요. 필요하면 저장·백업에서 먼저 백업해 주세요.</p><div class="row" style="align-items:end"><label style="flex:1 1 180px">비밀번호<input id="u-dpw" type="password" autocomplete="current-password"></label><button class="x" data-act="u-udel">탈퇴하기</button></div></details>`;
  if(!gm)return;let h=`<h2>길드 관리 <span class="lab">${esc(meId)}</span></h2>${msg}`;
  if(!U.guild){h+=`<div class="box"><h3>길드 가입</h3><p class="hint">길드장에게 받은 길드 코드를 넣어요.</p><div class="row" style="align-items:end"><label style="flex:1 1 200px">길드 코드<input id="u-code" autocapitalize="off" spellcheck="false"></label><button class="b p" data-act="u-join">가입</button></div></div>
   <details class="box fold"><summary><span class="fold-t">길드 새로 만들기</span> <span class="lab">길드장이 처음 한 번</span></summary><div class="row" style="align-items:end;margin-top:8px"><label style="flex:1 1 140px">길드 코드<span class="sub">길드원이 넣을 코드</span><input id="u-ncode" autocapitalize="off" spellcheck="false"></label><label style="flex:1 1 140px">길드 이름<input id="u-nname"></label><label style="flex:1 1 140px">길드장 비밀번호<span class="sub">부길드장도 이걸로 권한 받아요</span><input id="u-npw" type="password" autocomplete="new-password"></label><button class="b p" data-act="u-create">만들기</button></div>
@@ -3499,7 +3542,7 @@ function renderU(){const el=$('tab-u'),gm=$('tab-gm');if(!el)return;{const q=$('
  const wk=curWeek(),sub=U.mySub&&U.wk===wk?U.mySub:null,alt=sendAlt(),T=sendTeam();
  h+=`<div class="box"><div class="row" style="justify-content:space-between;align-items:center"><div><b>${esc((U.g&&U.g.name)||U.guild)}</b> <span class="lab">코드 ${esc(U.guild)}${U.leader?' · 길드장 권한':''}</span></div><button class="b s" data-act="u-leave">길드 나가기</button></div></div>
  <div class="box"><h3>이번 주 결과 보내기 <span class="lab">${wkTxt(wk)} · 화요일 00시 새 주</span></h3>
-  <p class="hint">${sub?`<b style="color:var(--grn)">보냈어요</b> (${new Date(sub.t).toLocaleString()}). 다시 보내면 덮어써요.`:'<b class="warn">아직 안 보냈어요.</b>'} 보낼 것: <b>${T.src}</b> <span class="lab">(길 버프는 빼고 보내요)</span>${T.src==='지금 공격팀'?' (공격용 탭에 지금 끼워 둔 세팅)':' (공격용 탭 1위)'}</p>
+  <p class="hint">${sub?`${teamKey(sub)!==teamKey(T)?'<b class="warn">보낸 뒤로 세팅이 바뀌었어요. 다시 보내 주세요.</b>':'<b style="color:var(--grn)">보냈어요</b>'} (${new Date(sub.t).toLocaleString()})${teamKey(sub)!==teamKey(T)?'':' · 다시 보내면 덮어써요.'}`:'<b class="warn">아직 안 보냈어요.</b>'} 보낼 것: <b>${T.src}</b> <span class="lab">(길 버프는 빼고 보내요)</span>${T.src==='지금 공격팀'?' (공격용 탭에 지금 끼워 둔 세팅)':' (공격용 탭 1위)'}</p>
   ${alt?`<p class="warn" style="margin:0 0 6px">최적화 1위가 지금 공격팀과 달라요. 보낼 것을 골라 주세요.</p><div class="row" style="gap:6px;margin-bottom:8px">${[['cur','지금 공격팀'],['res','최적화 1위']].map(([k,l])=>`<button class="b ${(U.src==='res')===(k==='res')?'p':''} s" data-act="u-src" data-v="${k}" aria-pressed="${(U.src==='res')===(k==='res')}">${l}</button>`).join('')}</div>`:''}
   ${drList(T.dr)}${tarHTML(subTar(T))}
   <div class="row" style="margin-top:8px"><button class="b p" data-act="u-submit">이번 주 결과 보내기</button></div>${histHTML()}</div>`;
@@ -3518,7 +3561,12 @@ function renderU(){const el=$('tab-u'),gm=$('tab-gm');if(!el)return;{const q=$('
   <div class="scroll"><table class="tbl"><thead><tr><th>길드원</th><th>이번 주</th><th>미설정 횟수</th><th>세팅</th><th></th></tr></thead><tbody>
   ${U.members.slice().sort((a,b)=>(done.has(a.uid)-done.has(b.uid))||((+b.miss||0)-(+a.miss||0))).map(m=>`<tr><td class="nm">${esc(m.nick||m.id)} <span class="lab">${esc(m.id)}</span></td><td>${done.has(m.uid)?'<span style="color:var(--grn)">보냄</span>':'<span class="warn">미설정</span>'}</td>
    <td><div class="row" style="gap:4px;align-items:center;flex-wrap:nowrap"><button class="b s" data-act="u-miss" data-u="${esc(m.uid)}" data-d="-1" aria-label="미설정 횟수 줄이기">−</button><b>${+m.miss||0}</b><button class="b s" data-act="u-miss" data-u="${esc(m.uid)}" data-d="1" aria-label="미설정 횟수 늘리기">+</button></div>${(m.log||[]).length?`<span class="lab">${(m.log||[]).slice(-3).map(wkTxt).join(', ')}</span>`:''}</td>
-   <td><button class="b s" data-act="u-mem-set" data-u="${esc(m.uid)}">세팅 입력</button></td><td>${m.uid===me.uid?'':`<button class="x" data-act="u-kick" data-u="${esc(m.uid)}">${U.sure==='kick'+m.uid?'정말 내보내기':'내보내기'}</button>`}</td></tr>`).join('')}</tbody></table></div>${(U.left||[]).length?`<p class="lab" style="margin:8px 0 0">나간 사람 (다시 가입하면 횟수가 이어져요): ${U.left.map(m=>`${esc(m.nick||m.id)} ${+m.miss||0}회`).join(', ')}</p>`:''}</details>`;}
+   <td><button class="b s" data-act="u-mem-set" data-u="${esc(m.uid)}">세팅 입력</button></td><td>${m.uid===me.uid?'':`<button class="x" data-act="u-kick" data-u="${esc(m.uid)}">${U.sure==='kick'+m.uid?'정말 내보내기':'내보내기'}</button>`}</td></tr>`).join('')}</tbody></table></div>${(U.left||[]).length?`<p class="lab" style="margin:8px 0 0">나간 사람 (다시 가입하면 횟수가 이어져요): ${U.left.map(m=>`${esc(m.nick||m.id)} ${+m.miss||0}회`).join(', ')}</p>`:''}</details>
+  <details class="box fold"><summary><span class="fold-t">길드장 관리</span><span class="fold-s lab">권한 · 비밀번호 · 길드 없애기</span></summary>
+  <h3 style="margin-top:0">길드장 권한 있는 사람</h3>${(U.leads||[]).map(l=>`<div class="row" style="justify-content:space-between;align-items:center;margin-top:4px"><span><b>${esc((U.members.find(m=>m.uid===l.uid)||{}).nick||l.id||'이름 없음')}</b>${l.uid===me.uid?' <span class="lab">나</span>':''}</span><button class="x" data-act="u-ungrant" data-u="${esc(l.uid)}">${U.sure==='un'+l.uid?'정말 빼기 (한 번 더)':l.uid===me.uid?'내 권한 내려놓기':'권한 빼기'}</button></div>`).join('')}
+  ${U.members.some(m=>!(U.leads||[]).some(l=>l.uid===m.uid))?`<h3 style="margin-top:14px">권한 주기</h3><div class="row" style="gap:6px">${U.members.filter(m=>!(U.leads||[]).some(l=>l.uid===m.uid)).map(m=>`<button class="b s" data-act="u-grant" data-u="${esc(m.uid)}" data-id="${esc(m.id||'')}">${U.sure==='grant'+m.uid?`${esc(m.nick||m.id)}에게 정말 주기`:esc(m.nick||m.id)}</button>`).join('')}</div>`:''}
+  <h3 style="margin-top:14px">길드장 비밀번호 바꾸기</h3><p class="hint" style="margin:2px 0 6px">길드장이었던 사람을 내보냈다면 꼭 바꿔 주세요. 지금 권한 있는 사람은 그대로예요.</p><div class="row" style="align-items:end"><label style="flex:1 1 150px">새 비밀번호<input id="u-lpw1" type="password" autocomplete="new-password"></label><label style="flex:1 1 150px">한 번 더<input id="u-lpw2" type="password" autocomplete="new-password"></label><button class="b p" data-act="u-lpwch">바꾸기</button></div>
+  <h3 style="margin-top:14px">길드 없애기</h3><p class="hint" style="margin:2px 0 6px">길드원 목록과 보낸 결과가 모두 지워지고 되돌릴 수 없어요. 각자의 스펙은 남아요.</p><div class="row" style="align-items:end"><label style="flex:1 1 180px">확인을 위해 길드 코드 입력<input id="u-gdc" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="x" data-act="u-gdel">길드 없애기</button></div></details>`;}
  gm.innerHTML=h;}
 async function uAct(act,t){U.err='';U.msg='';const v=id=>(($(id)||{}).value||'').trim();
  try{switch(act){
@@ -3534,7 +3582,12 @@ async function uAct(act,t){U.err='';U.msg='';const v=id=>(($(id)||{}).value||'')
   case 'u-join':await gJoin(v('u-code'));await guildLoad();U.msg='길드에 가입했어요.';if(gOK()){S.tabKeep=null;setTimeout(()=>{setTab('r');scrollTo(0,0);},0);}break;
   case 'u-create':await gCreate(v('u-ncode'),v('u-nname'),$('u-npw').value);await guildLoad();U.msg='길드를 만들었어요. 길드원에게 코드를 알려 주세요.';break;
   case 'u-claim':try{await gClaim($('u-lpw').value);}catch(e){throw e&&e.code==='permission-denied'?new Error('길드장 비밀번호가 틀렸어요.'):e;}unsubs.forEach(f=>f());unsubs=[];await guildLoad();U.msg='길드장 권한을 받았어요.';break;
-  case 'u-leave':if(U.sure!=='leave'){U.sure='leave';t.textContent='정말 나가기 (한 번 더)';return;}await gLeave();unsubs.forEach(f=>f());unsubs=[];Object.assign(U,{guild:null,g:null,mem:null,leader:false,subs:[],members:[],left:[],memOk:false,mySub:null});S.gwT=0;scheduleSave();S.g.teams=S.g.teams.filter(x=>!x.gw);break;
+  case 'u-leave':if(U.leader&&(U.leads||[]).length<2&&U.members.length>1)throw new Error('혼자 길드장이에요. 다른 사람에게 길드장 권한을 먼저 주거나 길드를 없애 주세요.');if(U.sure!=='leave'){U.sure='leave';t.textContent='정말 나가기 (한 번 더)';return;}await gLeave();unsubs.forEach(f=>f());unsubs=[];Object.assign(U,{guild:null,g:null,mem:null,leader:false,subs:[],members:[],left:[],memOk:false,mySub:null});S.gwT=0;scheduleSave();S.g.teams=S.g.teams.filter(x=>!x.gw);break;
+  case 'u-lpwch':await gLeadPw($('u-lpw1').value,$('u-lpw2').value);U.msg='길드장 비밀번호를 바꿨어요. 권한을 받을 사람에게만 알려 주세요.';break;
+  case 'u-grant':if(U.sure!=='grant'+t.dataset.u){U.sure='grant'+t.dataset.u;renderU();return;}await gGrant(t.dataset.u,t.dataset.id);U.msg='길드장 권한을 줬어요. 그 사람이 새로고침하면 보여요.';break;
+  case 'u-ungrant':{const own=t.dataset.u===me.uid;if(own&&(U.leads||[]).length<2)throw new Error('길드장이 한 명뿐이에요. 다른 사람에게 권한을 먼저 주세요.');if(U.sure!=='un'+t.dataset.u){U.sure='un'+t.dataset.u;renderU();return;}await gUngrant(t.dataset.u);if(own){unsubs.forEach(f=>f());unsubs=[];U.leader=false;await guildLoad();}U.msg='길드장 권한을 뺐어요.'+(own?'':' 길드장 비밀번호도 바꿔야 다시 못 가져가요.');break;}
+  case 'u-gdel':if(($('u-gdc').value||'').trim()!==U.guild)throw new Error('길드 코드를 똑같이 넣어야 길드를 없앨 수 있어요.');if(U.sure!=='gdel'){U.sure='gdel';t.textContent='정말 없애기 (되돌릴 수 없어요)';return;}await gDestroy();gOut();U.msg='길드를 없앴어요.';break;
+  case 'u-udel':{const w=$('u-dpw').value;if(!w)throw new Error('비밀번호를 넣어 주세요.');if(U.leader&&(U.leads||[]).length<2&&U.members.length>1)throw new Error('혼자 길드장이에요. 다른 사람에게 길드장 권한을 먼저 주거나 길드를 없애 주세요.');if(U.sure!=='udel'){U.sure='udel';t.textContent='정말 탈퇴 (되돌릴 수 없어요)';return;}await uDestroy(w);U.msg='탈퇴했어요. 저장한 자료도 지웠어요.';break;}
   case 'u-pwch':{const a=$('u-pw0').value,n=$('u-pw1').value;if(n.length<6)throw new Error('새 비밀번호는 6자 이상으로 해 주세요.');if(n!==$('u-pw2').value)throw new Error('새 비밀번호 두 칸이 서로 달라요.');
    try{await me.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(me.email,a));}catch(e){if(/credential|password/.test(e.code||''))throw new Error('지금 비밀번호가 틀렸어요.');throw e;}await me.updatePassword(n);U.msg='비밀번호를 바꿨어요. 다음부터 새 비밀번호로 로그인해요.';break;}
   case 'u-hist':U.hist=await gHist();break;
@@ -3545,9 +3598,9 @@ async function uAct(act,t){U.err='';U.msg='';const v=id=>(($(id)||{}).value||'')
   case 'u-war':await gWar();U.msg='이번 주 버프·너프를 길드원 전체에 올렸어요.';renderW();break;
   case 'u-reset':if(U.sure!=='reset'){U.sure='reset';renderU();return;}{const n=await gReset();U.msg=n.w?`${n.w}주를 마감했어요. 미설정 ${n.n}명의 횟수를 올렸어요.`:'마감했어요. 결과를 보낸 사람이 없는 주라 미설정 횟수는 올리지 않았어요.';}unsubs.forEach(f=>f());unsubs=[];await guildLoad();break;
   case 'u-miss':await gMiss(t.dataset.u,+t.dataset.d);break;
-  case 'u-kick':if(U.sure!=='kick'+t.dataset.u){U.sure='kick'+t.dataset.u;renderU();return;}await gKick(t.dataset.u);break;
+  case 'u-kick':if(U.sure!=='kick'+t.dataset.u){U.sure='kick'+t.dataset.u;renderU();return;}{const was=(U.leads||[]).some(l=>l.uid===t.dataset.u);await gKick(t.dataset.u);U.msg='내보냈어요.'+(was?' 길드장이었던 사람이라, 아래에서 길드장 비밀번호도 바꿔 주세요.':'');}break;
  }}catch(e){U.err=e&&e.code?uErr(e):(e.message||String(e));}
- U.sure='';renderU();renderAcctChip();}
+ U.sure='';renderU(!U.err);renderAcctChip();}
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('span[role=button][data-act]')){e.preventDefault();e.target.click();}});
 document.addEventListener('submit',e=>{if(e.target.id==='u-form'){e.preventDefault();uAct(U.su?'u-signup':'u-login',e.target);}});
 
@@ -3563,14 +3616,14 @@ function goSec(el){if(!el||el.hidden)return;const id=el.id,to=()=>{if(!el.isConn
 let errT=0;
 function showErr(m){const e=$('top-err');if(!e)return;clearTimeout(errT);e.hidden=!m;e.innerHTML=m?`<span>⚠ ${esc(m)}</span>${/내 스펙 탭/.test(m)&&S.tab!=='r'?'<button class="b s" data-act="guide-go" data-v="r">내 스펙으로</button>':''}`:'';if(m)errT=setTimeout(()=>showErr(''),12000);}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-act],nav,#navg'))showErr('');},true);
-function setTab(t){if(!$('tab-'+t)||(t==='g'&&!gLead()))t='r';if(t!=='u'&&t!=='gm'&&t!=='s'&&!gOK()){if(t!==S.tab||!S.tabKeep)S.tabKeep=t;t='u';}S.tab=t;const mv=t!==tabShown;if(mv&&tabShown)SCR[tabShown]=scrollY;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+function setTab(t){if(!$('tab-'+t)||(t==='g'&&!gLead()))t='r';if(t!=='u'&&t!=='gm'&&t!=='s'&&!gOK()){if(t!==S.tab||!S.tabKeep)S.tabKeep=t;t='u';}S.tab=t;const mv=t!==tabShown;if(DIRTY.has(t)){DIRTY.delete(t);RF[t]();}if(mv&&tabShown)SCR[tabShown]=scrollY;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
  for(const k of ['w','b','gm','r','a','g','p','x','u','s'])$('tab-'+k).hidden=k!==t;navSync(t);drawActs();if(t==='a'&&mv&&S.a.res)drawARes();noteBar();if(mv){try{history[tabShown&&!popping?'pushState':'replaceState']({t},'');}catch(e){}tabShown=t;renderHow();scrollTo(0,SCR[t]||0);}{const n=document.querySelector('nav'),b=n.querySelector('[aria-selected=true]');if(b&&n.scrollWidth>n.clientWidth){const a=b.getBoundingClientRect(),c=n.getBoundingClientRect();if(a.left<c.left||a.right>c.right)n.scrollLeft+=a.left-c.left-(c.width-a.width)/2;}}quickEval();}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTab(b.dataset.tab);scheduleSave();}});
 function drawActs(){const e=$('resact'),t=S.tab;if(!e)return;let h=ACTS[t]||'';if(t==='p'){const D=pMode()==='def',mem=!!(me&&U.guild&&!U.leader&&DAY.plan);h=(D?'<button class="b p" data-act="p-dpl-run">자동 배치 계산</button>':mem?'':'<button class="b p" data-act="p-apl-run">추천 계산</button>')+`<button class="b s" data-act="p-run">${S.p.road.sel?`${S.p.road.sel[0]+1}층 ${S.p.road.sel[1]+1}번 칸 비교`:'한 칸만 비교'}</button>`;}
  if(e._h!==h){e._h=h;e.innerHTML=h;}document.querySelector('.res').classList.toggle('mini',!h&&t!=='r');}
 const HOW=()=>S.how==='w'?'w':'v';
 const foO=k=>S.ui&&S.ui.fo&&S.ui.fo[k]?' open':'';
-function renderHow(){const el=$('howsw');if(el)el.hidden=!['a','g','p'].includes(S.tab);if(el)el.innerHTML='<button class="howq" data-act="help" data-h="how" aria-label="계산 방식 설명">계산 방식 ?</button>'+[['v','실질 비벨'],['w','모의전투']].map(([k,l])=>`<button data-act="how" data-v="${k}" aria-pressed="${HOW()===k}">${l}</button>`).join('');}
+function renderHow(){const el=$('howsw');if(el)el.hidden=!['a','g','p'].includes(S.tab);if(el)el.innerHTML='<button class="howq" data-act="help" data-h="how" aria-label="계산 방식 설명"><span class="wide">계산 방식 </span>?</button>'+[['v','실질 비벨'],['w','모의전투']].map(([k,l])=>`<button data-act="how" data-v="${k}" aria-pressed="${HOW()===k}">${l}</button>`).join('');}
 function xSideD(n){return {n,bf:[0,0,0],dr:[0,1,2].map(i=>({n:`${i+1}번`,st:[2300,700,500,0,0]}))};}
 function xAdd(sd,d){const b=(sd.bf||[0,0,0]).map(v=>+v||0);if(b.every(v=>!v))return [0,0,0];const x=dexFind(d.n);if(!x)return null;const base=gradeBase(x[2],dexGrade(x,'9.0'));return [0,1,2].map(q=>Math.floor(base[q]*b[q]/100));}
 const xTeam=sd=>sd.dr.map(d=>{const a=xAdd(sd,d)||[0,0,0];return prep({hp:Math.max(1,(+d.st[0]||1)+a[0]),atk:(+d.st[1]||0)+a[1],def:(+d.st[2]||0)+a[2],cri:+d.st[3]||0,avd:+d.st[4]||0});});
@@ -3638,7 +3691,9 @@ function drawXLog(){const el=$('x-log');if(!el)return;const G=S.x.log;if(!G||!Ar
  const res=G.kills===3?'우리 승리':G.lost===3?'우리 패배':'무승부';
  el.innerHTML=`<div class="box"><div class="row" style="justify-content:space-between"><b>한 판 보기 · ${res} · ${G.kills}마리 처치 · ${G.pts}점</b><button class="b s" data-act="x-one">다른 판 보기</button></div>
  <div style="margin-top:8px;max-height:520px;overflow:auto;font-size:14px;line-height:1.7">${rows}</div></div>`;}
-function renderAll(){renderHow();renderW();renderB();renderG();renderA();renderR();renderP();renderX();renderU();renderS();setTab(S.tab||'r');}
+const RF={w:()=>renderW(),b:()=>renderB(),g:()=>renderG(),a:()=>renderA(),r:()=>renderR(),p:()=>renderP(),x:()=>renderX(),s:()=>renderS()},DIRTY=new Set();let drawnAll=false;
+const markDirty=()=>{for(const k in RF)if(k!==tabShown)DIRTY.add(k);};
+function renderAll(){renderHow();if(!drawnAll){drawnAll=true;for(const k in RF)RF[k]();}else{for(const k in RF)DIRTY.add(k);}renderU();setTab(S.tab||'r');}
 function start(d){if(d&&d.v){try{loadState(d);edited=true;}catch{}}else if(fbOn()){try{const x=localStorage.getItem('gw-state');if(x)loadState(JSON.parse(x));}catch(e){}}renderAll();renderAcctChip();setTimeout(fbInit,0);}
 if(hot&&hot.ready)hot.ready(start);else start(null);
 }
