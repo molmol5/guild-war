@@ -1,0 +1,79 @@
+rules_version = '2';
+// 길드전 세팅 최적화 · Firestore 보안 규칙
+// Firebase 콘솔 > Firestore Database > 규칙 탭에 이 파일 내용을 그대로 붙여넣고 [게시]를 누르세요.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function isMe(uid) { return signed() && request.auth.uid == uid; }
+    function leader(code) { return signed() && exists(/databases/$(db)/documents/guilds/$(code)/leaders/$(request.auth.uid)); }
+    // 나간 사람(left)은 길드원이 아님
+    function member(code) { return signed() && exists(/databases/$(db)/documents/guilds/$(code)/members/$(request.auth.uid))
+      && get(/databases/$(db)/documents/guilds/$(code)/members/$(request.auth.uid)).data.get('left', null) == null; }
+    function only(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // 각자 저장본: 본인만 읽고 씀
+    match /users/{uid} {
+      allow read, write: if isMe(uid);
+    }
+
+    // 아이디 → 계정 연결표: 로그인 전에도 아이디를 알면 하나씩만 읽음 (목록은 못 봄). 본인 계정으로만 만들고 지움
+    match /ids/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signed() && request.resource.data.uid == request.auth.uid && request.resource.data.e == request.auth.token.email;
+      allow update: if false;
+      allow delete: if signed() && resource.data.uid == request.auth.uid;
+    }
+
+    // 길드장 비밀번호 해시: 아무도 못 읽음 (규칙 안에서만 비교)
+    match /guildSecrets/{code} {
+      allow read: if false;
+      allow create: if signed()
+        && !exists(/databases/$(db)/documents/guilds/$(code))
+        && existsAfter(/databases/$(db)/documents/guilds/$(code))
+        && request.resource.data.keys().hasOnly(['h']) && request.resource.data.h is string;
+      allow update, delete: if false;
+    }
+
+    match /guilds/{code} {
+      // 코드를 아는 사람만 하나씩 읽음 (길드 목록은 못 봄)
+      allow get: if signed();
+      allow list: if false;
+      allow create: if signed() && request.resource.data.by == request.auth.uid
+        && existsAfter(/databases/$(db)/documents/guildSecrets/$(code));
+      allow update: if leader(code) && only(['wk', 'name', 'war']);
+      allow delete: if false;
+
+      // 길드장: 비밀번호 해시가 맞아야 만들 수 있음. 여러 명 가능
+      match /leaders/{uid} {
+        allow read: if isMe(uid) || leader(code);
+        allow create: if isMe(uid)
+          && request.resource.data.h == getAfter(/databases/$(db)/documents/guildSecrets/$(code)).data.h;
+        allow update: if false;
+        allow delete: if isMe(uid) || leader(code);
+      }
+
+      // 길드원: 본인이 가입. 나가면 left만 남겨 미설정 횟수가 이어짐. 횟수 바꾸기와 지우기는 길드장만
+      match /members/{uid} {
+        allow read: if isMe(uid) || leader(code);
+        allow create: if isMe(uid) && request.resource.data.miss == 0 && request.resource.data.log.size() == 0
+          && request.resource.data.keys().hasOnly(['id', 'nick', 't', 'j', 'miss', 'log']);
+        allow update: if (isMe(uid) && only(['nick', 't', 'id', 'left'])) || (leader(code) && only(['miss', 'log']));
+        allow delete: if leader(code);
+      }
+
+      // 길뚫기 상대 길: 길드원은 읽기만, 길드장만 고침
+      match /share/{doc} {
+        allow read: if member(code) || leader(code);
+        allow write: if leader(code) && request.resource.data.size() <= 20;
+      }
+
+      // 주간 결과: 본인이 보내거나 길드장이 대신 넣음. 본인과 길드장만 읽음
+      match /weeks/{wk}/subs/{uid} {
+        allow read: if isMe(uid) || leader(code);
+        allow create, update: if ((isMe(uid) && member(code)) || leader(code)) && request.resource.data.dr.size() <= 3;
+        allow delete: if isMe(uid) || leader(code);
+      }
+    }
+  }
+}
