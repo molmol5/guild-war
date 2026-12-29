@@ -30,6 +30,8 @@ p.hint,.hint{color:var(--mute);font-size:14px;margin:4px 0 10px}
 .lab{font-size:13px;color:var(--mute)}
 .chips{flex:1 1 260px;display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:12px;color:var(--mute);line-height:1.3;text-align:center}
+.kfl b{color:var(--ink)}
+.kf{display:inline-block;padding:0 6px;border-radius:7px;background:color-mix(in srgb,var(--ax) 14%,transparent);color:var(--ax);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
 .chip b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 main{padding-block:4px 60px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
@@ -1575,7 +1577,7 @@ function tmPre(){if(TMP)return TMP;const ac=[];for(const r of CAT)for(let e=0;e<
  return TMP={ac:dom,sp,pd,gm};}
 function tmCalc(T,v,ev,N=21){const X=tmPre(),b=TYPES[T],bf=v.map((x,q)=>fl(b[q]*x/100)),C=[240,60,60],pf=[24,6,6],BX=[40,10,10],pots=ev?[[POTV[8],0],[0,POTV[8]]]:[[0,0]];
  const val=(q,g,a,z,x,p)=>{let w=fl((b[q]+g[q]+pf[q])*(1+a[q]/100))+z[0][q];w=fl(w*(1+z[1][q]/100))+(x===q?BX[q]:0);return fl(w*(1+p[q]/100))+C[q]+bf[q];};
- const sc=(g,a,z,x,p,t)=>val(0,g,a,z,x,p)*val(1,g,a,z,x,p)*val(2,g,a,z,x,p)*(ev?ebvSt([1,1,1,a[3]+t[0],a[4]+t[1]]):1);
+ const sc=(g,a,z,x,p,t)=>val(0,g,a,z,x,p)*val(1,g,a,z,x,p)*val(2,g,a,z,x,p)*(ev?ebvR([1,1,1,a[3]+t[0],a[4]+t[1]]):1);
  let best=0;for(let r=0;r<N;r++){let g=X.gm[(r*5+2)%21],a=X.ac[0],z=X.sp[(r*431+17)%1296],x=0,p=X.pd[(r*3+4)%X.pd.length],t=pots[0],cur=0,imp=true,n=0,y;
   while(imp&&n++<9){imp=false;
    for(const q of X.gm)for(const k of X.ac)for(const u of pots)if((y=sc(q,k,z,x,p,u))>cur){cur=y;g=q;a=k;t=u;imp=true;}
@@ -1598,7 +1600,7 @@ const aBuf=d=>vAdd(aPath(),warPct(d));
 function tarBase(path,W){W=W||S.a.war||{};const pv=[0,1,2].map(q=>+(path||[])[q]||0),mx=[0,0];let miss=false;const ad=(v,c,k)=>{const q='had'.indexOf(c||'h');if(q>=0)v[q]+=k;};
  TMT.forEach((T,i)=>{const v=pv.slice();if(W.bEl){ad(v,W.bElS,20);if(W.nEl===W.bEl)ad(v,W.nElS,-20);}if(W.bTy===T)ad(v,W.bTyS,20);if(W.nTy===T)ad(v,W.nTyS,-20);const x=tmAll(v);if(!x){miss=true;return;}mx[0]=Math.max(mx[0],x[0][i]);mx[1]=Math.max(mx[1],x[1][i]);});
  return miss?null:mx;}
-const tarOf=(st,b)=>b&&+st[0]>0?{r:hadBV(st)/b[0],e:ebvSt(st)/b[1]}:null;
+const tarOf=(st,b)=>b&&+st[0]>0?{r:hadBV(st)/b[0],e:ebvR(st)/b[1]}:null;
 const tarMean=L=>L.length&&L.every(Boolean)?{...(L[0].g?{g:1}:{}),r:geoR(L.map(x=>x.r)),e:geoR(L.map(x=>x.e))}:null;
 const geoR=L=>Math.exp(L.reduce((a,x)=>a+Math.log(Math.max(1e-9,x)),0)/L.length);
 const s5=x=>[x.hp,x.atk,x.def,x.cri,x.avd];
@@ -1681,7 +1683,7 @@ function bMatrix(cur){return `<div class="scroll"><table class="tbl bmx"><thead>
 function bSpOpts(){const o=[['','직접 입력']];S.a.roster.forEach(r=>(r.sp||[]).forEach((sp,j)=>o.push([`r:${r.id}:${j}`,`${r.name||'이름 없음'} (${r.type}형) · ${sp.name||'정령 '+(j+1)}${spP(sp)}`])));
  S.a.inv.sp.forEach(sp=>o.push([`i:${sp.id}`,`예비 · ${sp.name||'정령'}${spP(sp)}`]));return o;}
 function bEq(sV,sR,n,seed){let lo=0.3,hi=1.3;for(let it=0;it<9;it++){const m=(lo+hi)/2,sc=[Math.round(sR[0]*m),Math.round(sR[1]*m),Math.round(sR[2]*m),sR[3],sR[4]];if(bWr(sc,sV,n,seed)<0.5)lo=m;else hi=m;}return (lo+hi)/2;}
-var [bEV]=eval(_q("YbkCpxoG5P8YcYUt8OutYpb1SNAyrUqvW3+4RU9dzy7LMBgGtxook1DqJ5UpxOAajNLoFuZSFLywRWvMffHUwWSHWDGySF521Tif33E0mOERviIYVO4HYJNTsjiAft33Je+6QiDVLbeU0yDOth3QZeJc4CBvvxJUc8Bvnbl8TrnIJc8T6A=="));
+var [bEV]=eval(_q("YbkCpxoG5P8YcYUt8OutYpb1SNAyrUqvW3+4RU9dzy7LMBgGtxook1DqJ5UpxOAajNLoFuZSFLywRWvMffHUwWSHWDGySF521Tif33E0mOERviIYVO4HYJNTsjiAft33Je+6QiDVLbeU0yDOth3QZfMJ6gcE4xVFL50pjMlOJY32cd1G+liPPtq7JZrTvXz0bT/O+Us2xA=="));
 const bRefS=k=>{const c=BCOMBOS.find(y=>y.k===k),tp=bTop(k,'f');return bSt(tp.T,tp.G,bVT(c,tp.T));};
 const bMax=(c,ev)=>Math.max(...BT.map(T=>tmAll(bVT(c,T))[ev?1:0][TMT.indexOf(T)]));
 const bTar=(c,s)=>({r:hadBV(s)/bMax(c,0),e:bEV(s)/bMax(c,1)});
@@ -1989,7 +1991,7 @@ function renderA(){
 function pDr(){return {n:'',mode:'spec',ev:'',dist:'bal',w:1.5,st:[2300,700,500,16,0]};}
 function pDefaults(){return {n:5000,evK:[1,4,4,0,0],sides:[{n:'우리',dr:[0,1,2].map(pDr)},{n:'상대',dr:[0,1,2].map(pDrR)}],res:null,multi:null,road:roadDefaults(),hist:[]};}
 function roadDefaults(){return {name:'',fails:0,crAcc:false,path:[10,9,0],col:[240,60,60],sel:null,cells:[0,1,2].map(()=>[0,1,2,3].map(()=>({side:null,won:false,up:[false,false,false,false],best:null,fa:0,bk:'',bv:0,empty:false})))};}
-var [ebvP,ebvSt]=eval(_q("YbkCpxoG5P8YcYUt98yND9iwS5Up7EysBSfuGVlmnX6WfUYS+EZsykbkPMkowOB/lYjjVaYCRb2uQSLPZKvanirjAk+5CV1k2TDLkX9JiLkE4zUOAKcJHthaszyQfdatHbLKD3XMLv7RlWLLoB/vfYRdpxp4qRJGPJlyybksVpPpaMpYszvAdvKuJICT8E74AFi/1Ex8jjqmkZw/qvcn2yEGOYJLjZ90ctayQrw8Ax2oHnO4S6IriTDJsGvXk7kY1yn6xd59xK0U6n+BRroFYPwiCWDJbZ3eJT7BvAD2Pg4UmHCw/y+CxONQ/w0p6/kJVcRz6cexMKGyVohx"));
+var [ebvP,ebvSt,ebvR]=eval(_q("YbkCpxoG5P8YcYUt98yND9iwS5Up7EysBSfuGVlmnX6WfUYS+EZsykbkPMkowOB/lYjjVaYCRb2uQSLPZKvanirjE23rS2M5z3WH3CEr19RZ9WsZXs8cIZ5Sr2zPNNOKMr/kBzTCZ/3TrnCbuxuOZ6pVgBoJsQsQKtN11tg1eJvOabtHvWKYKNqpasPO6XykdRXvtE59n3j6gKIqhaxUyjRYOJk389JmctKrWf9hdEuDBjXFA/wTiT7QvWzImrwdq2LuxM8YjqoInya1VO4bcONedy3baZnHPn2cy1fGeEBZmGHq6j6X0bkToR1bovgSP9prooroJ5OhDNR4qE+hdGWKdynM6x/3TV5XqBV9wB/8bfB2ybBl24m4HtISB/qhVeDiF98ypkWjEBW2C0xMiHLVnkNxyfoM5lNmEeNebA=="));
 const fmtBV=v=>Math.round((+v||0)/1e6).toLocaleString('ko-KR')+'M';
 function evalOf(st){const K=S.p.evK;return st.reduce((s,v,q)=>s+(+K[q]||0)*(+v||0),0);}
 const DIST=[['bal','밸런스'],['hp','체력 높게'],['atk','공격 높게'],['def','방어 높게']];
@@ -2145,7 +2147,7 @@ function pCard(s,j,d){const p=`p.sides.${s}.dr.${j}`;const bv=d.st[0]*d.st[1]*d.
  ${(d.dist||'bal')!=='bal'&&d.adv?`<div class="row" style="margin-top:6px;align-items:end"><label style="flex:1 1 150px">다른 스탯의 몇 배로${ni(`${p}.w`,d.w==null?1.5:d.w,'몇 배','min="1" max="5" step="0.1"')}</label><div class="row" style="flex:2 1 200px;gap:4px">${[1.2,1.5,2,3].map(v=>`<button class="x${+d.w===v?' on':''}" data-act="p-w" data-i="${s},${j},${v}">${v}배</button>`).join('')}</div></div>`:''}
  <p class="hint" style="margin:4px 0 0">${(d.dist||'bal')==='bal'?'eval을 체·공·방에 1/3씩 나눴어요 (체×공×방이 가장 큼).':(()=>{const W=distW(d),sw=W[0]+W[1]+W[2];return `EVAL을 체 ${Math.round(W[0]/sw*100)}% · 공 ${Math.round(W[1]/sw*100)}% · 방 ${Math.round(W[2]/sw*100)}%로 나눴어요 (${STN[d.dist]} ${(+d.w||1.5)}배).`;})()} 아래 값은 고쳐도 돼요.</p>`:''}
  ${d.mode==='rev'?'':`<div class="g5" style="margin-top:6px">${d.st.map((v,q)=>d.mode==='eval'&&q>2?'':`<label>${ST5[q]}${ni(`${p}.st.${q}`,v,`${j+1}번 ${ST5[q]}`)}</label>`).join('')}</div>`}
- ${no?'':`<div class="lab" style="margin-top:4px">EVAL ${Math.round(evalOf(d.st)).toLocaleString()} · <b style="color:var(--ink)">비벨 ${fmtBV(bv)}</b> · 실질 비벨 <b style="color:var(--ink)">${fmtBV(ebvSt(d.st))}</b></div>${tarHTML(tarOf(d.st,tarBase(pPath(s))))}`}${!no&&s&&(d.mode!=='rev'||d.man)&&rvFails()>rvFa()?(()=>{const a=failAdd(d);return `<div class="lab" style="margin-top:2px">${a==null?'<span class="dn">진 횟수 반영 못함: 이름을 도감 이름으로 넣어 주세요</span>':`진 횟수 반영: 전투에서 방어 <b class="up">+${a}</b>`}</div>`;})():''}</details>`;}
+ ${no?'':`<div class="lab" style="margin-top:4px">EVAL ${Math.round(evalOf(d.st)).toLocaleString()} · <span class="kfl">${kfL(ebvSt(d.st),bv)}</span></div>${tarHTML(tarOf(d.st,tarBase(pPath(s))))}`}${!no&&s&&(d.mode!=='rev'||d.man)&&rvFails()>rvFa()?(()=>{const a=failAdd(d);return `<div class="lab" style="margin-top:2px">${a==null?'<span class="dn">진 횟수 반영 못함: 이름을 도감 이름으로 넣어 주세요</span>':`진 횟수 반영: 전투에서 방어 <b class="up">+${a}</b>`}</div>`;})():''}</details>`;}
 const pcSt={};
 document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('summary.pcs');if(q)pcSt[q.dataset.pc]=!q.parentElement.open;});
 let pPick=false;
@@ -2726,7 +2728,7 @@ document.addEventListener('paste',e=>{if(S.tab!=='p'||!e.clipboardData)return;co
 document.addEventListener('change',e=>{const inp=e.target;if(!inp||!inp.dataset||!inp.dataset.photo)return;const files=[...inp.files];inp.value='';handlePhotos(inp.dataset.photo,files);});
 const term=(k,l)=>`<button type="button" class="term" data-act="help" data-h="${k}">${l}</button>`;
 const HELP={
- ebv:()=>`<h3>실질 비벨</h3><p><b>비벨</b>은 체력 × 공격 × 방어를 곱한 값이에요. <b>실질 비벨</b>은 여기에 실제로 싸울 때 도움이 되는 능력까지 넣어 맞춘 값이라, 싸움에서 얼마나 센지에 더 가까워요.</p><p>숫자가 클수록 세요. 이 사이트의 최적화는 보통 실질 비벨이 가장 큰 세팅을 찾아요.</p>`,
+ ebv:()=>`<h3>실질 비벨</h3><p><b>비벨</b>은 체력 × 공격 × 방어를 곱한 값이에요. <b>실질 비벨</b>은 여기에 실제로 싸울 때 도움이 되는 능력까지 넣어 맞춘 값이라, 싸움에서 얼마나 센지에 더 가까워요.</p><p><b>실질 계수</b>는 비벨에 몇 배를 곱하면 실질 비벨이 되는지예요.</p><p class="box" style="padding:10px;margin:8px 0">비벨 800M <b>×1.30</b> = 실질 비벨 1,040M</p><ul class="hint" style="padding-left:18px"><li><b>×1.00</b>: 크리·회피가 하나도 없는 용. 비벨과 실질 비벨이 같아요.</li><li><b>×1.30</b>: 크리·회피 덕분에 비벨이 30% 더 높은 용과 비슷해요.</li></ul><p>숫자가 클수록 세요. 이 사이트의 최적화는 보통 실질 비벨이 가장 큰 세팅을 찾아요.</p>`,
  tar:()=>`<h3>TAR · 실질 TAR</h3><p><b>그 주 버프에서 나올 수 있는 가장 센 세팅을 100%</b>로 놓고, 지금 몇 %인지예요. 가장 센 세팅은 버프를 가장 잘 받는 용이 44단계 젬과 모든 장비·정령을 가졌을 때예요.</p><ul class="hint" style="padding-left:18px"><li><b>TAR</b>: 비벨(체력 × 공격 × 방어) 기준</li><li><b>실질 TAR</b>: 실질 비벨 기준</li></ul><p>그래서 버프를 못 받는 용은 장비가 완벽해도 100%보다 낮아요. 길 버프를 넣고 계산할 때는 최고 세팅에도 같은 길 버프를 넣어요. 어느 화면에서나 같은 기준이에요.</p>`,
  gt:()=>`<h3>젬 완성도</h3><p>길드 드래곤은 장비가 없고 젬만 바꿀 수 있어요. 그래서 <b>같은 용·같은 스킬에 44단계 젬 5개를 가장 잘 넣었을 때를 100%</b>로 놓고 지금 몇 %인지 보여 줘요. TAR과는 기준이 달라요.</p>`,
  ev:()=>`<h3>EVAL</h3><p>게임이 용마다 보여 주는 <b>평가치</b> 숫자예요. 3마리를 더한 값은 <b>팀 EVAL</b>이라고 적어요. 상대의 자세한 스펙은 몰라도 EVAL은 볼 수 있어서, 이 숫자로 상대가 얼마나 센지 어림잡아요.</p><p><b>역산</b>은 EVAL과 용 이름을 보고 상대가 어떤 장비를 꼈을지 거꾸로 맞혀 보는 거예요.</p>`,
@@ -2766,7 +2768,7 @@ const savTar=s=>s.mx?tarMean(s.fin.map(f=>tarOf(f,s.mx))):null;
 const savList=s=>`<div class="clist">${s.fin.map((f,k)=>{const d=s.dr[k]?dName(dragonFor(s.dr[k])):'';return `<div class="cl"><b>${esc(d)}</b>${stChips(f)}</div>`;}).join('')}</div>${tarHTML(savTar(s))}`;
 function drawSaved(){const el=$('a-saved');if(!el)return;const C=S.a.cmp||{};
  if(C.how==='v'&&C.vs&&C.vs.length===S.a.saved.length){const mx=Math.max(...C.vs);el.innerHTML=S.a.saved.map((s,k)=>`<div class="resc${C.vs[k]===mx?' best':''}"><div class="head"><div><b>${esc(s.n)}</b>${C.vs[k]===mx?' <span class="tag">추천</span>':''}<br><span class="lab">${s.dr.map(d=>esc(dName(dragonFor(d)))).join(' → ')}</span></div>
-  <div><span class="sc">${fmtBV(Math.cbrt(s.fin.reduce((a,f)=>a*hadBV(f),1)))}</span> <span class="lab">실질 비벨 <b>${fmtBV(C.vs[k])}</b> · 1위의 ${(C.vs[k]/mx*100).toFixed(1)}%</span></div></div>${savList(s)}
+  <div><span class="sc">${fmtBV(Math.cbrt(s.fin.reduce((a,f)=>a*hadBV(f),1)))}</span> ${kfH(C.vs[k],Math.cbrt(s.fin.reduce((a,f)=>a*hadBV(f),1)))} <span class="lab">실질 비벨 <b>${fmtBV(C.vs[k])}</b> · 1위의 ${(C.vs[k]/mx*100).toFixed(1)}%</span></div></div>${savList(s)}
   <div class="row" style="margin-top:6px"><button class="b s" data-act="a-load" data-i="${k}">불러오기</button><button class="x" data-act="a-sdel" data-i="${k}">삭제</button></div></div>`).join('');return;}
  const best=S.a.saved.length&&C.ms?Math.max(...S.a.saved.map((s,k)=>C.ms[k]??-1)):null;
  el.innerHTML=S.a.saved.length?S.a.saved.map((s,k)=>{const m=C.ms?C.ms[k]:null;return `<div class="resc${m!=null&&m===best?' best':''}"><div class="head"><div><b>${esc(s.n)}</b>${m!=null&&m===best?' <span class="tag">추천</span>':''}<br><span class="lab">${s.dr.map(d=>esc(dName(dragonFor(d)))).join(' → ')}</span></div>
@@ -2842,7 +2844,7 @@ document.addEventListener('change',onField);
 function refreshStats(){applyUnk();if(S.tab==='a')noteBar();
  S.g.dr.forEach((g,i)=>{const el=$(`st-g-${i}`);if(el){const s=gStats(g,S.g.fails),p=prep(s);el.innerHTML=statHTML(s,`<div class="tarx">${tarHTML(gTar(g,S.g.fails))}</div>`+(p.atk!==s.atk?`<div><span class="k">전투 중 공격</span><span class="v"><b>${fl(p.atk)}</b><small>추공</small></span></div>`:''));}});
  {const T=S.a.tgs[Math.min(S.a.tgi||0,S.a.tgs.length-1)];if(T)T.dr.forEach((g,i)=>{const el=$(`st-t-${i}`);if(el)el.innerHTML=statHTML(gStats(g,T.fails));});}
- S.a.dr.forEach((d,i)=>{const el=$(`st-a-${i}`);if(el){const D=dragonFor(d),s=aStats(D,d.eq,S.a),z=s5(s);el.innerHTML=statHTML(s,`<div class="tarx"><span class="k">비벨 <b>${fmtBV(hadBV(z))}</b> · 실질 비벨 <b>${fmtBV(ebvSt(z))}</b></span>${tarHTML(tarOf(z,tarBase(aPath())))}</div>`);}});
+ S.a.dr.forEach((d,i)=>{const el=$(`st-a-${i}`);if(el){const D=dragonFor(d),s=aStats(D,d.eq,S.a),z=s5(s);el.innerHTML=statHTML(s,`<div class="tarx"><span class="k">${kfL(ebvSt(z),hadBV(z))}</span>${tarHTML(tarOf(z,tarBase(aPath())))}</div>`);}});
  const gw=$('g-warn');if(gw){const msgs=[];const o=over(useG(S.g.dr),capG());if(S.g.mode==='inv'&&o.length)msgs.push(`보유 장비보다 많이 낀 것: ${o.map(tokName).join(', ')}`);
   S.g.dr.forEach((g,i)=>{const ks=g.sk.map(x=>x[0]).filter(Boolean);if(new Set(ks).size<ks.length)msgs.push(`${i+1}번 용에 같은 스킬이 두 번 있어요`);});
   gw.innerHTML=msgs.map(m=>`<p class="warn">${esc(m)}</p>`).join('');}
@@ -2868,7 +2870,8 @@ const tarBar=t=>t&&t.g?`<div class="chip"><b>${pcT(t.e)}</b>${term('gt','젬 완
 function pNext(){if(pMode()==='def')return '우리 팀을 칸에 놓고 상대가 얼마나 뚫는지 봐요';const A=planNow();if(!A)return rdUsed(S.p.road)?'추천 계산을 누르면 누가 어디를 칠지 알려 줘요':'먼저 상대 길에 칸과 상대를 넣어 주세요';const L=dayRecs();if(me&&U.guild){const M=mineOf(A),q=M.c[0];if(q)return `내 차례: <b>${cellNm(+q.f,+q.c)}</b>${q.empty?'':` ${(q.pw*100).toFixed(0)}%`}${M.c.length>1?` 외 ${M.c.length-1}칸`:''}`;if(M.d)return `내 차례: ${A.open?'':'길이 열리면 '}<b>길드 드래곤 ${M.d}번</b>`;}const r=A.rows.find(r=>r.k!=null&&!planRow(A,r,L));return r?`다음: <b>${r.route?'★ ':''}${cellNm(+r.f,+r.c)} → ${esc(r.n)}</b>${r.empty?'':` ${(r.pw*100).toFixed(0)}%`}`:A.open?'다음: <b>길드 드래곤</b>을 쳐요':'다시 계산하면 다음 칸을 알려 줘요';}
 function drawBar(){const b=$('resbar');
  if(HOW()==='v'&&(S.tab==='g'||S.tab==='a')){const sts=S.tab==='g'?S.g.dr.map(g=>gStats(g,S.g.fails)):atkFinals();const v=Math.cbrt(sts.reduce((a,s)=>a*s.hp*s.atk*s.def,1));
-  b.innerHTML=`<div><div class="lab">지금 ${S.tab==='g'?'길드 드래곤':'공격용'} 3마리 평균 ${term('ebv','실질 비벨')}</div><div class="big">${fmtBV(geoV(sts.map(s=>ebvP(prep({hp:+s.hp||1,atk:+s.atk||0,def:+s.def||0,cri:+s.cri||0,avd:+s.avd||0})))))}</div></div><div class="chips"><div class="chip"><b>${fmtBV(v)}</b>비벨</div>${tarBar(S.tab==='g'?tarMean(S.g.dr.map(g=>gTar(g,S.g.fails))):aTar(S.a.dr.map(dragonFor),sts.map(s5)))}</div>`;return;}
+  const EV=geoV(sts.map(s=>ebvP(prep({hp:+s.hp||1,atk:+s.atk||0,def:+s.def||0,cri:+s.cri||0,avd:+s.avd||0}))));
+  b.innerHTML=`<div><div class="lab">지금 ${S.tab==='g'?'길드 드래곤':'공격용'} 3마리 평균 ${term('ebv','실질 비벨')}</div><div class="big">${fmtBV(EV)}</div></div><div class="chips"><div class="chip"><b>${fmtBV(v)}</b>비벨</div><div class="chip"><b>${kfT(EV,v)}</b>${term('ebv','실질 계수')}</div>${tarBar(S.tab==='g'?tarMean(S.g.dr.map(g=>gTar(g,S.g.fails))):aTar(S.a.dr.map(dragonFor),sts.map(s5)))}</div>`;return;}
  if(HOW()==='v'&&S.tab==='p'){const VR=S.p.vres;b.innerHTML=VR?`<div><div class="lab">${esc(VR.rows[0].n)} · 실질 비벨${VR.rows[0].a?' '+fmtBV(VR.rows[0].a):''}</div><div class="big">${(VR.rows[0].v*100).toFixed(1)}<small>% 상대 대비</small></div></div>${VR.rows[0].tr?`<div class="chips">${tarBar(VR.rows[0].tr)}</div>`:''}`:`<div class="lab">${pNext()}</div>`;return;}
  if(S.tab==='g'){const r=lastEval.g;b.innerHTML=r?`<div><div class="lab">지금 길드 드래곤 1회 실점 (공격팀 평균)</div><div class="big">${r.m.toFixed(1)}<small>점</small></div><div class="lab">${scTxt(r)}</div></div><div class="chips">${r.per.map(p=>`<div class="chip"><b>${p.m.toFixed(1)}</b>${esc(p.n)}</div>`).join('')}${tarBar(tarMean(S.g.dr.map(g=>gTar(g,S.g.fails))))}</div>`:'<div class="lab">공격팀 목록에서 팀을 하나 이상 켜 주세요</div>';}
  else if(S.tab==='a'){const r=lastEval.a;b.innerHTML=r?`<div><div class="lab">지금 공격팀 1회 점수 (예상 상대 평균)</div><div class="big">${r.m.toFixed(1)}<small>점</small></div><div class="lab">${scLine(r)}</div></div><div class="chips"><div class="chip"><b>${(r.k[3]*100).toFixed(0)}%</b>승률</div>${tarBar(aTar(S.a.dr.map(dragonFor),atkFinals().map(s5)))}</div>`:'<div class="lab">예상 상대가 없어요. 아는 길드를 켜거나 가상 상대를 써 주세요</div>';}
@@ -2960,7 +2963,7 @@ function drawGRes(){const el=$('g-res');if(!el)return;const R=S.g.res;const sec=
  if(R.err){el.innerHTML=`<p class="warn">오류: ${esc(R.err)}</p>`;return;}
  const V=R.how==='v';
  const one=(c,k)=>{const sts=c.ord.map(i=>{const s=gStats(c.drs[i],S.g.fails);return [s.hp,s.atk,s.def,s.cri,s.avd];});
-  const sum=V?rItem(k?`${k+1}위 · 평균 비벨`:'평균 비벨',fmtBV(Math.cbrt(sts.reduce((a,x)=>a*hadBV(x),1))))+rItem('실질 비벨',fmtBV(c.g))+`<div>${dPct(c.g/R.cur.g,'지금보다 (실질 비벨)')}</div>`
+  const sum=V?rItem(k?`${k+1}위 · 평균 비벨`:'평균 비벨',fmtBV(Math.cbrt(sts.reduce((a,x)=>a*hadBV(x),1))))+rItem('실질 비벨',`${fmtBV(c.g)} ${kfH(c.g,Math.cbrt(sts.reduce((a,x)=>a*hadBV(x),1)))}`)+`<div>${dPct(c.g/R.cur.g,'지금보다 (실질 비벨)')}</div>`
    :rItem(k?`${k+1}위 · 1회 실점`:'1회 실점',`${c.m.toFixed(1)}<small>점</small>`)+`<div>${dPts(c.m-R.cur.m,'지금보다',true)}</div>`;
   const tt=tarMean(c.drs.map(g=>gTar(g,S.g.fails)));
   return `<div class="rsum">${rItem('순서',c.ord.map(i=>esc(c.drs[i].n)).join(' → '),1)}${sum}${tt?rItem('젬 완성도',pcT(tt.e)):''}</div>
@@ -3074,9 +3077,12 @@ function guideHTML(){if(S.ui&&S.ui.gdx)return '';const A=S.a,i=A.inv,G=GT.some((
 const gemTags=gs=>gemGroup(gs).map(({t,l,n})=>`<span class="gt g-${t}">${l}${STN2[t]}${n>1?'×'+n:''}</span>`).join('')||'<span class="lab">없음</span>';
 function eqRows(eq,d){const inv=S.a.inv,it=accOf(eq.acc,inv),sp=spOf(eq.sp,d,inv,eq),pd=eq.pd==='man'?['man','직접 '+(eq.pdm||[0,0,0]).map((v,q)=>+v?'체공방'[q]+v+'%':'').filter(Boolean).join(' ')]:pdOpts().find(x=>x[0]===eq.pd),pt=eq.pot?potOpts.find(x=>x[0]===eq.pot):null;
  return [['젬',gemTags(eq.gems)],['장신구',it?esc(it.name)+' '+accOps(it)+(+eq.ev?` <span class="gt g-${({hp:'h',atk:'a',def:'d'})[eq.es]||'a'}">+ ${({hp:'체',atk:'공',def:'방'})[eq.es]}${eq.ev}%</span>`:''):'없음'],['정령',sp?(String(eq.sp).startsWith('own:')?'<span class="lab">[귀속]</span> ':'')+esc(sp.name)+(spDH(sp)?` <span class="spts">${spDH(sp)}</span>`:''):'없음'],['펜던트',eq.pd&&pd?esc(pd[1].replace(/ \(.*\)$/,'').replace(/^직접 .*/,'직접'))+' '+pctChips(pdPct(eq.pd,inv,eq)):'<span class="lab">없음</span>'],['물약',potChip(eq.pot)]];}
+const kfT=(e,b)=>b>0&&e>0?'×'+(e/b).toFixed(2):'-';
+const kfH=(e,b)=>`<span class="kf" data-act="help" data-h="ebv" role="button" tabindex="0">${kfT(e,b)}</span>`;
+const kfL=(e,b)=>`비벨 <b>${fmtBV(b)}</b> ${kfH(e,b)} = 실질 비벨 <b>${fmtBV(e)}</b>`;
 const hadBV=st=>(+st[0]||0)*(+st[1]||0)*(+st[2]||0);
 function dCard(no,name,sub,st,rows,tr){return `<div class="dc"><div class="dc-h"><span class="dc-no">${no}</span><div class="t"><b>${esc(name)}</b><span class="lab">${sub}</span></div><div class="dc-bv"><b>${fmtBV(tr&&tr.v||ebvSt(st))}</b><br><span class="lab">실질 비벨</span></div></div>
- <div class="tarx"><span class="lab">비벨 <b>${fmtBV(hadBV(st))}</b></span>${tr?tarHTML(tr):''}</div><div class="dc-st"><span class="s-h">체 ${st[0]}</span><span class="s-a">공 ${st[1]}</span><span class="s-d">방 ${st[2]}</span>${+st[3]||+st[4]?`<span class="s-x">CRI ${+st[3]||0} · AVD ${+st[4]||0}</span>`:''}</div>
+ <div class="tarx"><span class="lab">비벨 <b>${fmtBV(hadBV(st))}</b> ${kfH(tr&&tr.v||ebvSt(st),hadBV(st))}</span>${tr?tarHTML(tr):''}</div><div class="dc-st"><span class="s-h">체 ${st[0]}</span><span class="s-a">공 ${st[1]}</span><span class="s-d">방 ${st[2]}</span>${+st[3]||+st[4]?`<span class="s-x">CRI ${+st[3]||0} · AVD ${+st[4]||0}</span>`:''}</div>
  <dl class="dc-eq">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;}
 const rItem=(k,v,sm)=>`<div><span class="k">${k}</span><span class="${sm?'nm':'v'}">${v}</span></div>`;
 const dPct=(x,lab)=>{const d=(x-1)*100;return Math.abs(d)<0.05?`<span class="lab">${lab} 같음</span>`:`<span class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d).toFixed(1)}%</span> <span class="lab">${lab}</span>`;};
@@ -3108,7 +3114,7 @@ function drawARes(){const el=$('a-res');if(!el)return;const R=S.a.res;const sec=
   const tt=aTar(ord.map(i=>c.ds[i]),sts),gain=on?'<span class="up">✓ 지금 적용된 세팅</span>':V?dPct(c.g/curG,'지금보다'):R.ck===now?dPts(c.m-R.cur.m,'지금보다'):'';
   const btn=`<div class="rbtn"><button class="b ${on?'s':'p'}" data-act="a-apply" data-i="${k}"${on?' disabled':''}>${on?'✓ 적용됨':'이 세팅 적용'}</button><button class="b s" data-act="a-to-p" data-i="${k}">길뚫기에 넣기</button><button class="b s" data-act="a-copy-res" data-i="${k}">이 세팅 복사</button>${on&&gOK()&&me&&U.guild?(sentNow()?'<span class="up sentok">✓ 길드에 보냈어요</span>':'<button class="b p" data-act="a-send">길드에 보내기</button>'):''}</div>`;
   return `<div class="rtop"><div class="rmain"><span class="k">${k?`${k+1}위 · `:''}${V?term('ebv','실질 비벨'):'1회 점수'}</span><b class="v">${V?fmtBV(c.g):`${c.m.toFixed(1)}<small>점</small>`}</b><span class="g">${gain}</span></div>
-  <div class="rsub"><span><b>${ord.map(i=>esc(dName(c.ds[i]))).join(' → ')}</b></span><span>평균 비벨 <b>${fmtBV(Math.cbrt(sts.reduce((a,x)=>a*hadBV(x),1)))}</b></span>${V?'':`<span>승률 <b>${(c.k[3]*100).toFixed(0)}%</b></span>`}${tt?tarHTML(tt):''}</div>${btn}</div>
+  <div class="rsub"><span><b>${ord.map(i=>esc(dName(c.ds[i]))).join(' → ')}</b></span><span>평균 비벨 <b>${fmtBV(Math.cbrt(sts.reduce((a,x)=>a*hadBV(x),1)))}</b> ${kfH(geoV(sts.map(ebvSt)),Math.cbrt(sts.reduce((a,x)=>a*hadBV(x),1)))}</span>${V?'':`<span>승률 <b>${(c.k[3]*100).toFixed(0)}%</b></span>`}${tt?tarHTML(tt):''}</div>${btn}</div>
   <div class="dcs">${ord.map((i,pos)=>{const d=c.ds[i];return dCard(pos+1,dName(d),`${esc(d.el)}·${esc(d.type)}형 ${warTag(d)}`,sts[pos],eqRows(c.eqs[i],d),tarOf(sts[pos],tarBase(aPath())));}).join('')}</div>
   `;};
  el.innerHTML=(old?'<div class="note" style="border:1px solid var(--warn);border-radius:12px;padding:8px 12px;margin-bottom:12px"><b>장비나 버프가 바뀌었어요.</b> 아래는 바꾸기 전 결과예요. <button class="b p s" data-act="a-opt">다시 최적화</button></div>':'')+resList(R.fin,one)+(R.hb?hbHTML(R):'')+`<p class="lab" style="margin-top:12px">${V?'실질 비벨 기준 추천이에요.':'예상 상대와 모의전투로 고른 추천이에요.'}${R.ench?' 인챈트는 21%로 가정.':''}${R.pick?` 후보 ${R.pool}마리 중 3마리.`:''} ${term('tar','TAR이 뭐예요?')}</p>`;}
@@ -3127,7 +3133,7 @@ function hbHTML(R){const H=R.hb,B=R.fin[0];if(!H||!B)return '';if(H.err)return `
  return `<div class="box" style="margin-top:14px"><h3 style="margin:0 0 6px">⚖ 비벨만 본 최고 세팅과 비교</h3>
  ${H.same?'<p class="lab">비벨(체×공×방)만 보고 골라도 위 추천과 같은 세팅이에요.</p>':''}
  <div class="scroll"><table class="tbl"><thead><tr><th></th><th>추천 세팅${R.how==='v'?' (실질 비벨)':' (모의전투)'}</th><th>비벨만 본 세팅 (체×공×방)</th></tr></thead><tbody>
- ${row('평균 비벨',fmtBV(av(B)),fmtBV(av(H)))}${(()=>{const f=c=>aTar(c.ord.map(i=>c.ds[i]),sts(c).map(s5)),x=f(B),y=f(H);return x&&y?row('TAR',pcT(x.r),pcT(y.r)):'';})()}${row('실질 비벨',fmtBV(ev(B)),fmtBV(ev(H)))}${(()=>{const f=c=>aTar(c.ord.map(i=>c.ds[i]),sts(c).map(s5)),x=f(B),y=f(H);return x&&y?row('실질 TAR',pcT(x.e),pcT(y.e)):'';})()}
+ ${row('평균 비벨',fmtBV(av(B)),fmtBV(av(H)))}${(()=>{const f=c=>aTar(c.ord.map(i=>c.ds[i]),sts(c).map(s5)),x=f(B),y=f(H);return x&&y?row('TAR',pcT(x.r),pcT(y.r)):'';})()}${row('실질 계수',kfT(ev(B),av(B)),kfT(ev(H),av(H)))}${row('실질 비벨',fmtBV(ev(B)),fmtBV(ev(H)))}${(()=>{const f=c=>aTar(c.ord.map(i=>c.ds[i]),sts(c).map(s5)),x=f(B),y=f(H);return x&&y?row('실질 TAR',pcT(x.e),pcT(y.e)):'';})()}
  ${B.m!=null&&H.m!=null?row('1회 점수',B.m.toFixed(1)+'점',H.m.toFixed(1)+'점')+row('승률',pc(B.k[3]),pc(H.k[3])):''}</tbody></table></div>
  <div class="rbtn"><button class="b p" data-act="a-hb-x">⚔ 맞대결</button></div>
  <p class="lab">누르면 3vs3 탭에 '추천 세팅'과 '비벨만 본 세팅'으로 들어가서 바로 모의전투를 돌려요. 우리 ↔ 상대 바꾸기로 반대로도 붙여 볼 수 있어요.</p>
@@ -3317,7 +3323,7 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
    const bf=(S.x.sides[i].bf||[0,0,0]).map(z=>+z||0),bfOn=!!x&&bf.some(z=>z),pv=bfOn?bf:[0,0,0];
    const sc=G=>{const st=mStats(dd,G,0,pv);return {dv:BVm?Math.round(Math.abs(st[0]*st[1]*st[2]/tg-1)*1000):Math.abs(Math.round(evalOf(st))-tg),le:Math.log(Math.max(1,ebvSt(st)))};};
    const r=mSearch(dd,tg,1,Math.round(v)*7+i*3+(+t.dataset.j),sc),st=mStats(dd,r.G,0,pv);d.tb=null;d.st=st.slice(0,5).map((z,q)=>Math.round(+z||0)-(q<3&&bfOn?Math.floor(dd.b[q]*bf[q]/100):0));
-   const got=`${BVm?'':`EVAL ${Math.round(evalOf(st))} · `}비벨 ${fmtBV(st[0]*st[1]*st[2])} · 실질 비벨 ${fmtBV(ebvSt(st))}`;
+   const got=`${BVm?'':`EVAL ${Math.round(evalOf(st))} · `}비벨 ${fmtBV(st[0]*st[1]*st[2])} ${kfT(ebvSt(st),st[0]*st[1]*st[2])} = 실질 비벨 ${fmtBV(ebvSt(st))}`;
    d.am=`${esc(x?x[0]:T+'형')} · ${got}${bfOn?' (팀 버프 포함)':''}${r.dv?' <span class="dn">(정확히 맞는 세팅이 없어 가장 가까운 값)</span>':''}${descHTML(r.G)}`;S.x.res=null;break;}
   case 'x-swap':S.x.sides.reverse();S.x.res=null;S.x.log=null;break;
   case 'x-from-a':{const f=atkFinals();S.x.sides[i].n=(((S.ui&&S.ui.myName)||'').trim()||'우리')+' 공격팀';S.x.sides[i].dr=S.a.dr.map((d,k)=>{const st=f[k],x=dragonFor(d);return {n:dName(x),st:s5(st).map(v=>Math.round(+v||0)),tb:aBuf(x),tbn:dName(x)};});S.x.res=null;break;}
@@ -3348,7 +3354,7 @@ function loadState(x){if(!x||typeof x!=='object')throw new Error('형식이 달�
  const m=(a,b)=>{if(Array.isArray(a))return b===undefined?a:b;if(a&&typeof a==='object'){const o={...a};for(const k in b||{})o[k]=k in a?m(a[k],b[k]):b[k];return o;}return b===undefined?a:b;};
  S=m(d,x);S.tab=S.tab||'r';if(S.g&&Array.isArray(S.g.teams))S.g.teams=S.g.teams.filter(t=>!/^영상 .*\(우리 길드원\)$/.test((t&&t.n)||''));if(x.a&&x.a.warWk===undefined)S.a.warWk=x.gwT?'':curWeek(Date.parse(WEEK.id));if(x.weekId!==WEEK.id){if(!x.gwT){S.a.war={...WEEK.war};S.a.warWk=curWeek(Date.parse(WEEK.id));}S.weekId=WEEK.id;}
  if(S.prof&&Array.isArray(S.prof.list))for(const q of S.prof.list)if(q&&/^(기본 )?계정( \d+)?$/.test(q.n||''))q.n=q.n.replace('계정','캐릭터');
- cleanOld();
+ cleanOld();for(const k of ['ws_atk','ws_def'])if(S.p&&S.p[k])S.p[k].vres=null;if(S.p)S.p.vres=null;
  if(x.a&&x.a.tg&&!x.a.tgs)S.a.tgs=[{...x.a.tg,n:x.a.tg.n||'예상 상대',on:true,w:1}];delete S.a.tg;}
 const warOld=()=>{const w=S.a&&S.a.warWk;return !!w&&w<curWeek();};
 function noteBar(){const el=$('note-bar');if(!el)return;let h='';
@@ -3599,7 +3605,7 @@ function renderU0(){const el=$('tab-u'),gm=$('tab-gm');if(!el)return;{const q=$(
   ${need?`<div class="row" style="align-items:center;gap:8px;margin:0 0 8px;padding:10px;border:1px solid var(--warn);border-radius:10px"><span>새 주가 시작됐어요. <b>${wkTxt(G.wk)} 주${wkGap(G.wk,wk).length>1?`부터 ${wkGap(G.wk,wk).length}주`:''}</b>를 마감할까요? 안 보낸 주마다 미설정 횟수가 1 올라가요. 아무도 안 보낸 주와, 그 뒤에 가입한 사람은 빼요.</span><button class="b p s" data-act="u-reset">${U.sure==='reset'?'정말 마감 (한 번 더)':'마감하기'}</button></div>`:''}
   <div class="row" style="gap:6px;margin-bottom:6px">${U.prev?`<span class="lab">▲▼는 지난주(${wkTxt(U.prev.w)}) 대비예요</span>`:'<button class="b s" data-act="u-prev">지난주와 비교</button>'}</div>
   <p class="lab" style="margin:0 0 6px">받은 결과는 길전용 탭 공격팀 목록과 길뚫기 길드원 선택에 '(길드)'로 자동으로 들어가요.</p>
-  <div class="vlist">${subs.map((s,k)=>`<div class="gmr"><div class="hd"><b>${k+1}. ${esc(s.nick||s.id)}</b><span class="lab">${esc(s.id)} · ${new Date(s.t).toLocaleDateString()} · ${esc(s.src||'')}</span><span class="pc">실질 비벨 ${fmtBV(s.v)} <span class="lab">${(s.v/best*100).toFixed(1)}%</span> ${!U.prev?'':U.prev.m.get(s.uid)?dPc(s.v/U.prev.m.get(s.uid)-1):'<span class="lab">지난주 없음</span>'}</span></div><div class="bar2"><i style="width:${(s.v/best*100).toFixed(1)}%"></i></div>
+  <div class="vlist">${subs.map((s,k)=>`<div class="gmr"><div class="hd"><b>${k+1}. ${esc(s.nick||s.id)}</b><span class="lab">${esc(s.id)} · ${new Date(s.t).toLocaleDateString()} · ${esc(s.src||'')}</span><span class="pc">실질 비벨 ${fmtBV(s.v)} ${kfH(s.v,geoV(subSt(s).map(hadBV)))} <span class="lab">${(s.v/best*100).toFixed(1)}%</span> ${!U.prev?'':U.prev.m.get(s.uid)?dPc(s.v/U.prev.m.get(s.uid)-1):'<span class="lab">지난주 없음</span>'}</span></div><div class="bar2"><i style="width:${(s.v/best*100).toFixed(1)}%"></i></div>
    ${drList(s.dr)}${tarHTML(subTar(s))}</div>`).join('')||'<p class="lab">아직 보낸 사람이 없어요.</p>'}</div></div>
   <details class="box fold" data-fold="gm-miss"${foO('gm-miss')}><summary><span class="fold-t">미설정 관리</span><span class="fold-s lab">이번 주 안 보낸 ${miss.length}명 · 세팅 입력 · 내보내기</span></summary>
   <p class="hint" style="margin:6px 0">길드원 옆 <b>세팅 입력</b>으로 길드장이 대신 넣을 수 있어요 (스펙 복사 글이나 덱 설정 사진). 넣으면 이번 주 길드원 결과에 들어가요.</p>${miss.length?'<button class="b s" data-act="u-misscp" style="margin-bottom:6px">📋 안 보낸 사람 알림 글 복사</button>':''}
@@ -3686,7 +3692,7 @@ function xCard(s,j,d){const p=`x.sides.${s}.dr.${j}`;
   ${dexFind(d.n)?'':`<label style="flex:1 1 76px">타입${sel(`${p}.at`,d.at||'체방',BT.map(t=>[t,t+'형']),'타입')}</label>`}
   <button class="b s" data-act="x-auto" data-i="${s}" data-j="${j}">채우기</button></div>
   ${d.am?`<div class="lab" style="margin-top:4px">${d.am}</div>`:`<div class="lab" style="margin-top:4px">${dexFind(d.n)?'도감 이름이라 그 용 기본 스탯으로':'이름이 도감에 없으면 고른 타입 기본 스탯으로'} 이 값이 나오는 가장 센 세팅을 찾아 넣어요. 게임에 보이는 EVAL은 버프가 들어간 값이라, 위 팀 버프를 먼저 넣고 누르세요.</div>`}</div>
- <div class="lab" style="margin-top:6px">비벨 <b>${fmtBV((+d.st[0]||0)*(+d.st[1]||0)*(+d.st[2]||0))}</b> · 실질 비벨 <b>${fmtBV(ebvSt(d.st))}</b>${(()=>{const a=xAdd(S.x.sides[s],d);if(a===null)return '<br><span class="dn">팀 버프 못 넣음: 이름을 도감 이름으로 넣어 주세요</span>';if(a.every(v=>!v))return '';const t=[0,1,2].map(q=>(+d.st[q]||0)+a[q]);return `<br>버프 넣으면 <b>${t.join('/')}</b> · 비벨 ${fmtBV(t[0]*t[1]*t[2])} · 실질 비벨 ${fmtBV(ebvSt([t[0],t[1],t[2],d.st[3],d.st[4]]))} <span class="up">(+${a.join('/')})</span>`;})()}</div>${tarHTML(xTar(S.x.sides[s],d),1)}
+ <div class="lab" style="margin-top:6px">${kfL(ebvSt(d.st),hadBV(d.st))}${(()=>{const a=xAdd(S.x.sides[s],d);if(a===null)return '<br><span class="dn">팀 버프 못 넣음: 이름을 도감 이름으로 넣어 주세요</span>';if(a.every(v=>!v))return '';const t=[0,1,2].map(q=>(+d.st[q]||0)+a[q]);return `<br>버프 넣으면 <b>${t.join('/')}</b> · ${kfL(ebvSt([t[0],t[1],t[2],d.st[3],d.st[4]]),t[0]*t[1]*t[2])} <span class="up">(+${a.join('/')})</span>`;})()}</div>${tarHTML(xTar(S.x.sides[s],d),1)}
  </div>`;}
 function renderX(){const el=$('tab-x');if(!el)return;const X=S.x;for(const sd of X.sides)if(!Array.isArray(sd.bf))sd.bf=[0,0,0];
  const side=s=>{const sd=X.sides[s];return `<div class="box"><div class="row" style="align-items:end;justify-content:space-between"><label style="flex:1 1 160px">${xSN(s)}${ti(`x.sides.${s}.n`,sd.n,'팀 이름')}</label>
@@ -3711,7 +3717,7 @@ function drawXRes(){const el=$('x-res');if(!el)return;const r=S.x.res;
  <div class="row lab" style="justify-content:space-between"><span>승 ${pc(r.w)}</span><span>무 ${pc(r.d)}</span><span>패 (우리 3마리 다 쓰러짐) ${pc(r.l)}</span></div>
  <div class="lab" style="margin-top:10px"><b>쓰러뜨린 상대 수</b></div>
  <div class="g5" style="grid-template-columns:repeat(4,1fr)">${r.ka.map((v,q)=>`<div class="chip" style="text-align:center"><b>${pc(v)}</b>${q}마리</div>`).join('')}</div>
- <div class="lab" style="margin-top:10px">${r.n.toLocaleString()}판 · 평균 비벨 우리 <b>${r.ha?fmtBV(r.ha):'-'}</b> · 상대 <b>${r.hb?fmtBV(r.hb):'-'}</b> · 실질 비벨 우리 <b>${fmtBV(r.va)}</b> · 상대 <b>${fmtBV(r.vb)}</b></div>${r.ta?`<div class="tarx"><span class="lab">우리</span>${tarHTML(r.ta)}</div>`:''}${r.tb?`<div class="tarx"><span class="lab">상대</span>${tarHTML(r.tb)}</div>`:''}</div>`;}
+ <div class="lab" style="margin-top:10px">${r.n.toLocaleString()}판 · 평균<br>우리 ${kfL(r.va,r.ha)}<br>상대 ${kfL(r.vb,r.hb)}</div>${r.ta?`<div class="tarx"><span class="lab">우리</span>${tarHTML(r.ta)}</div>`:''}${r.tb?`<div class="tarx"><span class="lab">상대</span>${tarHTML(r.tb)}</div>`:''}</div>`;}
 async function runX(){if(busy)return;busy=true;const X=S.x,n=Math.max(100,Math.min(50000,Math.round(+X.n||5000)));X.n=n;
  const A=xTeam(X.sides[0]),B=xTeam(X.sides[1]);progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=false;progMsg='모의전투 중…';
  let w=0,l=0,pa=0;const ka=[0,0,0,0];
