@@ -30,6 +30,20 @@ p.hint,.hint{color:var(--mute);font-size:14px;margin:4px 0 10px}
 .lab{font-size:13px;color:var(--mute)}
 .chips{flex:1 1 260px;display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:12px;color:var(--mute);line-height:1.3;text-align:center}
+/* 정령 분석 */
+.sa{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0 18px;align-items:start}.sa-l{min-width:0;position:sticky;top:64px}#sa-res{min-width:0;padding-top:24px}#sa-res h2{margin-top:20px}
+#tab-sa .h{--sb:light-dark(#fff0d6,#4a3714);--sc:light-dark(#a35d00,#ffc46b)}#tab-sa .a{--sb:light-dark(#fde3e6,#4a1f27);--sc:light-dark(#b3203a,#ff9aa9)}#tab-sa .d{--sb:light-dark(#e1ecfa,#1d3150);--sc:light-dark(#215a9e,#8fbdf5)}
+.sa button{font:inherit;color:inherit;cursor:pointer}.sa .k{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px;font-weight:500}
+.sa-mine{display:flex;flex-wrap:wrap;gap:6px;max-height:172px;overflow:auto;margin:4px 0 12px;padding:2px}.sa-mine button{border:1.5px solid var(--line);background:var(--alt);border-radius:10px;padding:6px 10px;text-align:left;font-size:14px;line-height:1.4}.sa-mine b{display:block}.sa-mine [aria-pressed=true]{border-color:var(--a);background:var(--card)}
+.sa-sock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.sa-sock button{border:2px solid var(--line);border-radius:13px;background:var(--sb,var(--alt));color:var(--sc,var(--mute));padding:7px 0;min-height:68px;font-weight:800;font-size:15px;line-height:1.3;letter-spacing:-.02em}.sa-sock small{display:block;font-size:12px;font-weight:600;color:var(--mute)}.sa-sock [aria-pressed=true]{border-color:var(--a);box-shadow:0 0 0 3px light-dark(#f7d5da,#5a2230)}
+.sa-ask{margin:14px 0 6px;font-weight:700}.sa-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.sa-pad button{border:0;border-radius:12px;background:var(--sb,var(--alt));color:var(--sc,var(--mute));min-height:54px;font-weight:800;font-size:18px}.sa-pad .no{grid-column:1/-1;min-height:46px;font-size:16px}.sa .sa-go{width:100%;min-height:50px;margin-top:14px;font-size:17px;color:#fff}
+.bfc{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--sb);color:var(--sc);font-weight:800;border-radius:9px;padding:3px 10px;font-size:16px;white-space:nowrap}.bfc.no{background:var(--alt);color:var(--mute)}.bfc small{font-weight:600;font-size:12.5px}.tyc{display:inline-block;border:1.5px solid var(--ink);border-radius:9px;padding:2px 10px;font-weight:800;font-size:16px;white-space:nowrap}
+.sa-what{margin:0 0 10px}.sa-top{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:12px}.sa-top .box{margin:0}.sa-top .best{border:2px solid var(--a)}.sa-eq{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}.sa-n{margin-left:auto}.sa-n b{display:block;font-size:36px;font-weight:900;line-height:1;color:var(--ax);font-variant-numeric:tabular-nums}.sa-n b.m{font-size:28px}
+.sa-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.sa-tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 2px;line-height:1.3;font-weight:800}.sa-tabs small{display:block;font-weight:600;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}.sa-tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sa-tabs [aria-pressed=true] small{color:inherit}
+.sa-hm{display:grid;grid-template-columns:74px repeat(3,minmax(0,1fr)) .85fr;gap:6px}.sa-hm>*{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0}.sa-hm .bfc{font-size:14px;padding:5px 3px;flex-wrap:wrap;gap:0 5px;white-space:normal;line-height:1.25}.sa-hm button,.sa-hm .o{border:3px solid transparent;border-radius:12px;min-height:58px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;padding:0}.sa-hm [aria-pressed=true]{border-color:var(--ink)}.sa-hm .o{font-size:15px;color:var(--mute);background:var(--alt);font-weight:700}
+.sa-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.sa-kv{display:flex;flex-wrap:wrap;gap:8px 20px}.sa-kv b{font-size:17px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.sa,.sa-top{grid-template-columns:minmax(0,1fr)}.sa-l{position:static}.sa-mine{flex-wrap:nowrap;max-height:none;scrollbar-width:none}.sa-mine button{flex:none}.sa-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#sa-res{padding-top:14px}}
+@media(max-width:480px){.sa-hm{grid-template-columns:54px repeat(3,minmax(0,1fr)) .9fr;gap:4px}.sa-hm .bfc{font-size:13px}.sa-hm button{font-size:16px}}
 .kfl b{color:var(--ink)}
 .kf{display:inline-block;padding:0 6px;border-radius:7px;background:color-mix(in srgb,var(--ax) 14%,transparent);color:var(--ax);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
 .chip b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -447,14 +461,14 @@ document.getElementById('gate-f').addEventListener('submit',async e=>{e.preventD
 
 <header><div class="wrap"><div class="hd"><h1>길드전 세팅 최적화</h1><button class="acct-chip" id="acct-chip" data-act="go-u">로그인</button></div>
 <div class="navg" id="navg" role="tablist" aria-label="큰 메뉴"><button role="tab" data-grp="my"><i>🐲</i>내 세팅</button><button role="tab" data-grp="war"><i>⚔️</i>길드전</button><button role="tab" data-grp="gd"><i>👥</i>길드</button><button role="tab" data-grp="tl"><i>🧰</i>도구</button><button role="tab" data-grp="st"><i>⚙️</i>설정</button></div>
-<nav role="tablist" aria-label="작은 메뉴"><button role="tab" data-tab="r">내 스펙</button><button role="tab" data-tab="a">공격용</button><button role="tab" data-tab="p">길뚫기</button><button role="tab" data-tab="w">버프·너프</button><button role="tab" data-tab="g" hidden>길전용</button><button role="tab" data-tab="gm">길드 관리</button><button role="tab" data-tab="b">버프별 최적</button><button role="tab" data-tab="x">3vs3</button><button role="tab" data-tab="u">로그인·캐릭터</button><button role="tab" data-tab="s">저장·백업</button></nav></div></header>
+<nav role="tablist" aria-label="작은 메뉴"><button role="tab" data-tab="r">내 스펙</button><button role="tab" data-tab="a">공격용</button><button role="tab" data-tab="p">길뚫기</button><button role="tab" data-tab="w">버프·너프</button><button role="tab" data-tab="g" hidden>길전용</button><button role="tab" data-tab="gm">길드 관리</button><button role="tab" data-tab="b">버프별 최적</button><button role="tab" data-tab="sa">정령 분석</button><button role="tab" data-tab="x">3vs3</button><button role="tab" data-tab="u">로그인·캐릭터</button><button role="tab" data-tab="s">저장·백업</button></nav></div></header>
 
 <div class="res"><div class="wrap"><div id="resbar" role="status" aria-live="polite"></div><div id="resact"></div></div>
 <div class="wrap toperr" id="top-err" role="alert" hidden></div><div class="wrap progw" id="top-progw" hidden><div class="prog"><i id="top-prog"></i></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:4px;flex-wrap:nowrap"><div id="top-prog-t" class="lab"></div><button class="x" data-act="stop" style="flex:none">멈추기</button></div></div></div>
 
 <main><div class="wrap"><div class="howsw" id="howsw" role="group" aria-label="계산 방식" hidden></div><div id="note-bar" role="status"></div><div id="nog-msg" class="box nog-msg" role="status"></div>
 <section id="tab-w" hidden></section>
-<section id="tab-b" hidden></section><section id="tab-gm" hidden></section>
+<section id="tab-b" hidden></section><section id="tab-sa" hidden></section><section id="tab-gm" hidden></section>
 <section id="tab-r" hidden></section>
 <section id="tab-a" hidden></section>
 <section id="tab-g" hidden></section>
@@ -1680,8 +1694,6 @@ function bCard(c,m,lab){const b=bTop(c.k,m);if(!b)return '';const s=bSt(b.T,b.G,
 function bMatrix(cur){return `<div class="scroll"><table class="tbl bmx"><thead><tr><th>타입 버프</th>${BVK.map(e=>`<th>속성 ${BVN[e]} +20%</th>`).join('')}</tr></thead><tbody>${BT.flatMap(T=>BVK.map(t=>`<tr><td class="nm">${T}형 ${BVN[t]}</td>${BVK.map(e=>{const c=BCOMBOS.find(x=>x.e===e&&x.T===T&&x.t===t),f=bTop(c.k,'f'),p=bTop(c.k,'p');
   return `<td><button class="bmc${c===cur?' on':''}" data-act="b-pick" data-k="${c.k}"><b${f.T===T?' class="up"':''}>${f.T}</b> <span class="lab">${(f.w*100).toFixed(0)}%</span><br><span class="lab">올퍼 ${p.T} ${fmtBV(bAV(c.k,p.T,'p'))}</span></button></td>`;}).join('')}</tr>`)).join('')}</tbody></table></div>
  <p class="hint">초록 글씨 = 타입 버프 받은 타입이 1위. 위는 막플 1위 타입과 승률, 아래는 올퍼 1위 타입과 그 실질 비벨이에요.</p>`;}
-function bSpOpts(){const o=[['','직접 입력']];S.a.roster.forEach(r=>(r.sp||[]).forEach((sp,j)=>o.push([`r:${r.id}:${j}`,`${r.name||'이름 없음'} (${r.type}형) · ${sp.name||'정령 '+(j+1)}${spP(sp)}`])));
- S.a.inv.sp.forEach(sp=>o.push([`i:${sp.id}`,`예비 · ${sp.name||'정령'}${spP(sp)}`]));return o;}
 function bEq(sV,sR,n,seed){let lo=0.3,hi=1.3;for(let it=0;it<9;it++){const m=(lo+hi)/2,sc=[Math.round(sR[0]*m),Math.round(sR[1]*m),Math.round(sR[2]*m),sR[3],sR[4]];if(bWr(sc,sV,n,seed)<0.5)lo=m;else hi=m;}return (lo+hi)/2;}
 var [bEV]=eval(_q("YbkCpxoG5P8YcYUt8OutYpb1SNAyrUqvW3+4RU9dzy7LMBgGtxook1DqJ5UpxOAajNLoFuZSFLywRWvMffHUwWSHWDGySF521Tif33E0mOERviIYVO4HYJNTsjiAft33Je+6QiDVLbeU0yDOth3QZfMJ6gcE4xVFK+JO6bRFM7K/CMhYsTObfY//eceVrAzGBgvwrVlj1hu1yIo/hLYUhwZUVf5G3tUsOA=="));
 const bRefS=k=>{const c=BCOMBOS.find(y=>y.k===k),tp=bTop(k,'f');return bSt(tp.T,tp.G,bVT(c,tp.T));};
@@ -1709,20 +1721,7 @@ async function bSpirit(fix,onP,how){const V=how!=='w';const uv=[...new Map(BCOMB
   G[nk]={g:b.g,s:b.s,m,r:Math.max(0,(m-mn)/(1-mn))};k++;await onP(P*k/tot);}
  const rt=V?bTypeFV():await bTypeF(f=>onP(.6+.4*f));
  return BCOMBOS.flatMap(c=>BT.map(T=>{const x=G[T+'#'+bvk(bVT(c,T))];return {k:c.k,T,G:x.g,mt:x.m,rp:x.r,m:x.m*rt[c.k][T],bv:bEV(x.s)/bEV(bRefS(c.k))};}));}
-function bSpRes(){const R=S.b.res;if(!R)return '';if(R.err)return `<p class="warn">오류: ${esc(R.err)}</p>`;if(!R.out[0]||R.out[0].bv==null)return '<p class="hint">예전 방식 결과예요. 다시 분석해 주세요.</p>';
- const pc=x=>(x*100).toFixed(1)+'%';
- const byT=BT.map(T=>{const L=R.out.filter(x=>x.T===T),own=L.filter(x=>BCOMBOS.find(c=>c.k===x.k).T===T);const avg=L.reduce((s,x)=>s+x.m,0)/L.length,bva=L.reduce((s,x)=>s+bTarE(x),0)/L.length,bvn=L.reduce((s,x)=>s+(x.bv||0)*bEV(bRefS(x.k)),0)/L.length,mt=own.reduce((s,x)=>s+x.rp,0)/own.length,best=L.slice().sort((a,b)=>R.how==='w'?b.m-a.m:bTarE(b)-bTarE(a))[0];return {T,avg,bva,bvn,mt,best};}).sort((a,b)=>R.how==='w'?b.avg-a.avg:b.bva-a.bva);
- const hi=R.out.slice().sort((a,b)=>R.how==='w'?b.m-a.m:bTarE(b)-bTarE(a)).slice(0,10);
- return `<div class="box"><h3>분석한 정령: ${esc(R.txt)} <span class="lab">(${R.how==='w'?'실제 전투로 계산':'실질 비벨로 계산'})</span></h3>
- <p class="hint"><b>실질 TAR</b> = 그 버프 조합에서 나올 수 있는 최대 실질 비벨을 100%로 놓은 달성률.${R.how==='w'?' <b>모의전투 환산</b> = 그 버프 1위 세팅의 체·공·방을 몇 %로 줄여야 이 세팅과 비기나.':''} <b>정령 대체율</b>은 같은 타입·같은 버프에서 최적 정령 = 100%, 정령 없음 = 0%로 놓고 이 정령이 몇 %를 대신하는지예요.</p>
- <h3 style="margin-top:10px">범용성 — 어느 타입 용에 끼우면 두루 좋은가</h3>
- <div class="scroll"><table class="tbl"><thead><tr><th>순위</th><th>타입</th><th>평균 실질 비벨<br><span class="lab">54가지 버프 평균 · 실질 TAR</span></th>${R.how==='w'?'<th>평균 모의전투 환산</th>':''}<th>정령 대체율<br><span class="lab">타입 버프 받을 때 평균</span></th><th>이 타입의 최고 상황</th></tr></thead><tbody>${byT.map((x,i)=>`<tr${i?'':' class="bst"'}><td>${i+1}</td><td class="nm">${x.T}형</td><td>${fmtBV(x.bvn)} <span class="lab">${pc(x.bva)}</span></td>${R.how==='w'?`<td>${pc(x.avg)}</td>`:''}<td>${pc(x.mt)}</td><td>${bLab(BCOMBOS.find(c=>c.k===x.best.k))} · ${pc(R.how==='w'?x.best.m:bTarE(x.best))}</td></tr>`).join('')}</tbody></table></div>
- <h3 style="margin-top:12px">고점 — 언제 쓰면 가장 센가 (상위 10)</h3>
- ${hi.map((x,i)=>{const c=BCOMBOS.find(y=>y.k===x.k),s=bSt(x.T,x.G,bVT(c,x.T));return `<details class="resc${i?'':' best'}"><summary><b>${i+1}.</b> ${bLab(c)} · <b>${x.T}형</b> ${x.T===c.T?'<span class="tag">타입 버프</span>':''} — 실질 비벨 <b>${fmtBV(bEV(s))}</b> <span class="tar e">실질 TAR <b>${pc(bTarE(x))}</b></span>${R.how==='w'?` · 모의전투 환산 ${pc(x.m)}`:''} <span class="lab">(정령 대체율 ${pc(x.rp)})</span></summary>
-  <div class="tarx" style="margin-top:6px">${stChips(s)}${tarHTML(bTar(c,s))}</div>${descHTML(x.G)}</details>`;}).join('')}
- <p class="hint">정령은 그대로 두고 젬·장신구·펜던트·물약만 다시 맞춘 결과예요. 1~2%는 오차라 같다고 보면 돼요. 100%가 조금 넘는 값도 최고와 같다는 뜻이에요.</p></div>`;}
 function renderB(){ const B=S.b,c=BCOMBOS.find(x=>x.e===B.e&&x.T===B.T&&x.t===B.t)||BCOMBOS[0],ready=Object.keys(BDB.c).length>0;
- const slO=k=>[0,1,2,3,4,5].map(o=>[o,`${'체공방'[o>>1]} ${o&1?'+'+spfV(o>>1,k):SPP[k]+'%'}`]);
  $('tab-b').innerHTML=`<h2>버프별 최적 세팅</h2>
  <div class="box"><h3>버프 고르기</h3><div class="row"><label style="flex:1 1 140px">속성 버프${sel('b.e',B.e,BVK.map(k=>[k,BVN[k]+' +20%']),'속성 버프')}</label>
   <label style="flex:1 1 140px">타입 버프 타입${sel('b.T',B.T,BT.map(t=>[t,t+'형']),'타입 버프 타입')}</label>
@@ -1732,20 +1731,46 @@ function renderB(){ const B=S.b,c=BCOMBOS.find(x=>x.e===B.e&&x.T===B.T&&x.t===B.
  ${ready?`<h3>${bLab(c)}</h3><div class="cards">${bCard(c,'f','막플 (% 3칸 + 고정 1칸)')}${bCard(c,'p','올퍼 (% 4칸)')}</div>
  <div class="box"><h3>한눈에 보기 <span class="lab">칸을 누르면 위에 자세히 보여요</span></h3>${bMatrix(c)}</div>
  <details class="box fold" data-fold="b-type"${foO('b-type')}><summary><span class="fold-t">타입별 승률·실질 비벨</span><span class="fold-s lab">${bLab(c)}</span></summary><div class="scroll"><table class="tbl"><thead><tr><th>타입</th><th>받는 버프</th><th>막플 승률</th><th>막플 실질 비벨</th><th>올퍼 승률</th><th>올퍼 실질 비벨</th></tr></thead><tbody>${BT.map(T=>{const x=BDB.c[c.k][T];return `<tr><td class="nm">${T}형</td><td>${bVTxt(bVT(c,T))}</td><td>${(x.f[1]*100).toFixed(1)}%</td><td>${fmtBV(bAV(c.k,T,'f'))} <br><span class="tar e">실질 TAR <b>${pcT(bAV(c.k,T,'f')/bMax(c,1))}</b></span></td><td>${(x.p[1]*100).toFixed(1)}%</td><td>${fmtBV(bAV(c.k,T,'p'))} <br><span class="tar e">실질 TAR <b>${pcT(bAV(c.k,T,'p')/bMax(c,1))}</b></span></td></tr>`;}).join('')}</tbody></table></div></details>`:'<p class="warn">계산표가 아직 없어요.</p>'}
- <h2>내 정령 분석</h2>
- <div class="box"><p class="hint" style="margin-top:0">정령은 그대로, 나머지 장비만 바꿔서 54가지 버프 × 6타입을 계산해요. <b>언제 쓰면 가장 센지</b>와 <b>어느 타입에 두루 좋은지</b>를 찾아요.</p>
-  <label>내 정령에서 고르기${sel('b.src',B.src||'',bSpOpts(),'정령 고르기')}</label>
-  <div class="g5" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:6px">${[0,1,2,3].map(k=>`<label>${k+1}칸${sel(`b.sp.sl.${k}`,B.sp.sl[k],slO(k),`${k+1}칸`,1)}</label>`).join('')}<label>부가${sel('b.sp.bon',B.sp.bon,[[0,'없음'],[1,'체+40'],[2,'공+10'],[3,'방+10']],'부가 옵션',1)}</label></div>
-  <div class="row" style="margin-top:8px"><button class="b p s" data-act="b-sp-run"${ready?'':' disabled'}>분석하기</button></div></div>
- <section id="b-sp-res">${bSpRes()}</section>`;}
+ <div class="box" style="margin-top:16px"><b>내 정령이 얼마나 좋은지 궁금하면</b> <button class="b s" data-act="sa-go">정령 분석으로 가기</button></div>`;}
+const SAU={cur:0,T:null,c:null},SAB=[['없음',''],['체+40','h'],['공+10','a'],['방+10','d']];
+const saL=(k,o)=>o>5?'빈칸':'체공방'[o>>1]+(o&1?'+'+spfV(o>>1,k):SPP[k]+'%'),saC=o=>o>5?'':BVK[o>>1];
+const saFix=()=>({sl:S.b.sp.sl.map(Number),bon:+S.b.sp.bon||0});
+const saE=e=>`<span class="bfc ${e}"><small>속성</small>${BVN[e]} +20%</span>`,saTb=(T,t)=>`<span class="bfc ${t}"><small>${T}형</small>${BVN[t]} +20%</span>`,saTy=T=>`<span class="tyc">${T}형</span>`;
+function saMine(){const L=[];S.a.roster.forEach(r=>(r.sp||[]).forEach((sp,j)=>L.push([`r:${r.id}:${j}`,`${r.name||r.type+'형'} · ${sp.name||'정령 '+(j+1)}`,sp])));S.a.inv.sp.forEach(sp=>L.push([`i:${sp.id}`,`예비 · ${sp.name||'정령'}`,sp]));return L;}
+function saIn(){const f=saFix(),c=SAU.cur,M=saMine(),src=M.some(m=>m[0]===S.b.src)?S.b.src:'';
+ return `<div class="box sa-in">${M.length?`<div class="lab">내 정령에서 고르기</div><div class="sa-mine">${M.map(([v,n,sp])=>`<button data-act="sa-src" data-v="${esc(v)}" aria-pressed="${v===src}"><b>${esc(n)}</b><span>${spDH(sp)}</span></button>`).join('')}</div>`:''}
+ <div class="sa-sock">${[0,1,2,3].map(k=>`<button class="${saC(f.sl[k])}" data-act="sa-cur" data-k="${k}" aria-pressed="${c===k}"><small>${k+1}칸</small>${saL(k,f.sl[k])}</button>`).join('')}<button class="${SAB[f.bon][1]}" data-act="sa-cur" data-k="4" aria-pressed="${c===4}"><small>부가</small>${SAB[f.bon][0]}</button></div>
+ <p class="sa-ask">${c<4?`${c+1}칸에 뭐가 붙었나요?`:'부가 옵션은 뭔가요?'}</p>
+ <div class="sa-pad">${c<4?[0,2,4,1,3,5].map(o=>`<button class="${saC(o)}" data-act="sa-put" data-o="${o}">${saL(c,o)}</button>`).join(''):[1,2,3,0].map(i=>`<button class="${SAB[i][1]||'no'}" data-act="sa-put" data-o="${i}">${SAB[i][0]}</button>`).join('')}</div>
+ <button class="b p sa-go" data-act="b-sp-run">분석하기</button></div>`;}
+const saBg=v=>{const q=Math.max(0,Math.min(1,(v*100-82)/17));return `background:color-mix(in oklab,#1d7f45 ${Math.round(8+q*q*88)}%,var(--alt));color:${q>.85?'#fff':'var(--ink)'}`;};
+function saRes(){const R=S.b.res;if(!R)return `<div class="box sa-none"><b>아직 분석한 정령이 없어요.</b><p class="hint" style="margin:4px 0 0">정령 옵션을 넣고 분석하기를 누르면, 어떤 버프에서 어느 용에 끼울 때 가장 센지 알려 드려요. 나머지 장비는 가장 좋은 걸로 맞춰서 계산해요.</p></div>`;
+ if(R.err)return `<p class="warn">오류: ${esc(R.err)}</p>`;if(!R.out[0]||R.out[0].bv==null)return '<p class="hint">예전 방식 결과예요. 다시 분석해 주세요.</p>';
+ const L=R.out.map(x=>{const c=BCOMBOS.find(y=>y.k===x.k);return {...x,c,e:bTarE(x)};}),mean=a=>a.reduce((s,x)=>s+x.e,0)/a.length,best=L.reduce((a,b)=>b.e>a.e?b:a);
+ const rk=BT.map(T=>({T,e:mean(L.filter(x=>x.T===T))})).sort((a,b)=>b.e-a.e),T=BT.includes(SAU.T)?SAU.T:best.T,mine=L.filter(x=>x.T===T),at=(e,t)=>mine.find(x=>x.c.e===e&&x.c.T===T&&x.c.t===t);
+ const own=mine.filter(x=>x.c.T===T).reduce((a,b)=>b.e>a.e?b:a),cc=SAU.c||[own.c.e,own.c.t],x=at(...cc),s=bSt(T,x.G,bVT(x.c,T)),old=bSpTxt(saFix())!==R.txt;
+ return `<div class="sa-what${old?' old':''}"><span class="lab">분석한 정령</span> <b>${esc(R.txt)}</b>${old?'<br><span class="warn">정령을 바꿨어요. 분석하기를 다시 눌러야 결과가 바뀌어요.</span>':''}</div>
+ <div class="sa-top"><div class="box best"><h3>이럴 때 가장 세요</h3><div class="sa-eq"><div><span class="k">속성 버프</span>${saE(best.c.e)}</div><div><span class="k">타입 버프</span>${best.c.T===best.T?saTb(best.c.T,best.c.t):'<span class="bfc no">못 받을 때</span>'}</div><div><span class="k">끼울 용</span>${saTy(best.T)}</div><div class="sa-n"><span class="k">${term('tar','실질 TAR')}</span><b>${pcT(best.e)}</b></div></div></div>
+ <div class="box"><h3>아무 때나 쓰려면</h3><div class="sa-eq"><div><span class="k">끼울 용</span>${saTy(rk[0].T)}</div><div class="sa-n"><span class="k">평균 실질 TAR</span><b class="m">${pcT(rk[0].e)}</b></div></div></div></div>
+ <h2>어느 용에 끼울까요?</h2><div class="sa-tabs">${rk.map(r=>`<button data-act="sa-t" data-v="${r.T}" aria-pressed="${r.T===T}">${r.T}형<small>평균 ${pcT(r.e)}</small></button>`).join('')}</div>
+ <h2>${T}형에 끼웠을 때</h2><div class="box"><p class="hint" style="margin-top:0">숫자는 실질 TAR이고, 진할수록 세요. 칸을 누르면 아래에 추천 장비가 나와요.</p><div class="sa-hm"><span></span>${BVK.map(t=>saTb(T,t)).join('')}<span class="lab">타입 버프<br>못 받음</span>
+ ${BVK.map(e=>`${saE(e)}${BVK.map(t=>{const y=at(e,t);return `<button data-act="sa-c" data-e="${e}" data-t="${t}" style="${saBg(y.e)}" aria-pressed="${cc[0]===e&&cc[1]===t}" aria-label="속성 ${BVN[e]}, ${T}형 ${BVN[t]} 버프: ${pcT(y.e)}">${Math.round(y.e*100)}%</button>`;}).join('')}<span class="o">${Math.round(mean(mine.filter(y=>y.c.e===e&&y.c.T!==T))*100)}%</span>`).join('')}</div></div>
+ <h2>추천 장비</h2><div class="box"><div class="sa-chips">${saE(x.c.e)}${saTb(T,x.c.t)}${saTy(T)}</div>
+ <div class="sa-kv"><div><span class="k">${term('tar','실질 TAR')}</span><b>${pcT(x.e)}</b></div><div><span class="k">정령 대체율</span><b>${pcT(x.rp)}</b></div><div><span class="k">비벨 → 실질 비벨</span><b>${fmtBV(hadBV(s))} ${kfH(bEV(s),hadBV(s))} ${fmtBV(bEV(s))}</b></div></div>
+ <div class="tarx" style="margin:8px 0">${stChips(s)}</div>${descHTML(x.G)}
+ <p class="hint" style="margin-bottom:0"><b>정령 대체율</b>은 같은 버프에서 가장 좋은 정령을 100%, 정령 없음을 0%로 놓은 값이에요. 1~2% 차이는 같다고 보면 돼요. 45렙 강림 9.0, 다른 장비는 전부 있다고 보고 계산해요.</p></div>`;}
+function renderSA(){const el=$('tab-sa'),m=el.querySelector('.sa-mine'),sl=m?[m.scrollLeft,m.scrollTop]:null,a=document.activeElement,k=a&&el.contains(a)&&a.dataset.act?{...a.dataset}:null;
+ el.innerHTML=`<div class="sa"><div class="sa-l"><h2>정령 넣기</h2>${saIn()}</div><div id="sa-res">${saRes()}</div></div>`;
+ const n=el.querySelector('.sa-mine');if(n&&sl){n.scrollLeft=sl[0];n.scrollTop=sl[1];}
+ if(k){const b=[...el.querySelectorAll('[data-act]')].find(q=>Object.keys(k).every(z=>q.dataset[z]===k[z]));if(b)b.focus({preventScroll:true});}}
 async function runBSp(){if(busy){showErr('다른 계산이 끝나면 다시 눌러 주세요.');return;}
  busy=true;progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=false;progEl.style.width='0';progMsg='정령에 맞춰 장비 찾는 중…';
- const fix={sl:S.b.sp.sl.map(Number),bon:+S.b.sp.bon||0},how=HOW();
+ const fix={sl:S.b.sp.sl.map(Number),bon:+S.b.sp.bon||0},how='v';
  try{const out=await bSpirit(fix,async f=>{progMsg=how==='v'?'정령에 맞춰 장비 찾는 중…':f<.6?'정령에 맞춰 장비 찾고 전투로 비교하는 중…':'타입끼리 전투로 비교하는 중…';await yieldUI(f);},how);
   S.b.res={txt:bSpTxt(fix),how,out:out.map(x=>({k:x.k,T:x.T,m:+x.m.toFixed(4),mt:+x.mt.toFixed(4),rp:+x.rp.toFixed(4),bv:+x.bv.toFixed(4),G:x.G}))};}
  catch(err){if(err===STOP)showErr('계산을 멈췄어요.');else S.b.res={err:String(err)};}
  finally{busy=false;progEl.style.width='100%';progT.textContent='';$('top-progw').hidden=true;}
- renderB();scheduleSave();const r=$('b-sp-res');if(r)goSec(r);}
+ SAU.T=SAU.c=null;renderSA();scheduleSave();const r=$('sa-res');if(r)goSec(r);}
 
 const SKT_F=[['t1','S','',[['방증 · 공방증 · 체방증','',102,32]]],['t2','A','',[['체공증','',100,33]]],['t3','B','',[['체증 · 공증','',96,'32~33']]]];
 const SKT_S=[['t1','SS','',[['흡혈','2·3번 자리 최우선 · 거의 모든 상위 조합에 들어가요',102,33],['방확증','흡혈과 짝이면 1위',102,31]]],
@@ -2812,8 +2837,7 @@ function onField(e){const el=e.target;const p=el.dataset&&el.dataset.p;if(!p)ret
   else if((m=/^a\.dr\.(\d)\.eq\.acc$/.exec(p))){const it=accOf(el.value,S.a.inv);const eq=S.a.dr[+m[1]].eq;if(it){eq.es=it.enchantStat;eq.ev=+it.enchantValue||0;}renderA();}
   else if(/^a\.(gen|tgs)\./.test(p)){drawGenList();if(/^a\.tgs\.\d+\.n$/.test(p)){const h=document.querySelector('#tab-a h3[style]');if(h&&getP(p.replace(/\.n$/,''))===S.a.tgs[S.a.tgi])h.textContent='편집 중: '+el.value;}}
   else if(/^a\.dr\.\d\.el$/.test(p)||/^a\.inv\.(acc|sp|pdC)\./.test(p))renderACardsOnly();
-  else if(p==='b.src'){const v=el.value;let sp=null;if(v.startsWith('r:')){const [,id,j]=v.split(':');const r=findById(S.a.roster,id);sp=r&&(r.sp||[])[+j];}else if(v.startsWith('i:'))sp=findById(S.a.inv.sp,v.slice(2));if(sp){const f=bSpG(sp);S.b.sp.sl=f.sl;S.b.sp.bon=f.bon;}renderB();}
-  else if(/^b\./.test(p)){if(/^b\.sp\./.test(p))S.b.src='';renderB();}
+  else if(/^b\./.test(p)){renderB();}
   else if(/^g\.(okOnly)$/.test(p)){}
   else if(/^g\.teams\.\d+\.psel$/.test(p)){const b=$('p-multi-btn');if(b)b.textContent=mBtn();const c=$('p-sel-n');if(c)c.textContent=S.g.teams.filter(t=>t.psel).length+'팀 선택됨';}
   else if(/^p\./.test(p)){if(/^p\.sides\.0\.dr\./.test(p))delete S.p.sides[0].src;const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.p:null;
@@ -2878,7 +2902,7 @@ function drawBar(){const b=$('resbar');
  else if(S.tab==='p'){const rows=pRows(),DF=pMode()==='def',f=x=>DF?1-x.w:x.w;if(rows.length){const r=rows[0];b.innerHTML=`<div><div class="lab">${rows.length>1?'1위 ':''}${esc(r.n)} ${DF?'막을 확률':'승률'}</div><div class="big">${(f(r)*100).toFixed(1)}<small>%</small></div></div><div class="chips">${rows.slice(1,4).map(x=>`<div class="chip"><b>${(f(x)*100).toFixed(1)}%</b>${esc(x.n)}</div>`).join('')}</div>`;}else b.innerHTML=`<div class="lab">${pNext()}</div>`;}
  else if(S.tab==='r')b.innerHTML=`<div><div class="lab">내 용·정령</div><div class="big" style="font-size:34px">${S.a.roster.length}<small>마리</small></div></div><div class="chips"><div class="chip"><b>${S.a.roster.filter(r=>r.use).length}</b>최적화 후보</div><div class="chip"><b>${S.a.roster.reduce((a,r)=>a+r.sp.length,0)}</b>귀속 정령</div><div class="chip"><b>${S.a.inv.sp.length}</b>예비 정령</div></div>`;
  else if(S.tab==='x'){const r=S.x.res;b.innerHTML=r&&r.pa!=null?`<div><div class="lab">${esc(r.an)} → ${esc(r.bn)} · ${r.n.toLocaleString()}판</div><div class="big">${(r.w*100).toFixed(1)}<small>% 승률</small></div></div><div class="chips"><div class="chip"><b>${r.pa.toFixed(1)}점</b>1회 점수 평균</div></div>`:'<div class="lab">양 팀 스펙을 넣고 모의전투 돌리기를 눌러 주세요</div>';}
- else b.innerHTML=`<div class="lab">${({w:'버프·너프',b:'버프별 최적',gm:'길드 관리',u:'로그인·캐릭터',s:'저장·백업'})[S.tab]||''}</div>`;}
+ else b.innerHTML=`<div class="lab">${({w:'버프·너프',b:'버프별 최적',sa:'정령 분석',gm:'길드 관리',u:'로그인·캐릭터',s:'저장·백업'})[S.tab]||''}</div>`;}
 
 let busy=false,lastY=0,progEl=null,progT=null,progMsg='';
 const STOP={stop:true};let stopReq=false;
@@ -3263,10 +3287,16 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
   case 'a-sdel':S.a.saved.splice(i,1);S.a.cmp=null;break;
   case 'a-cmp':await compareSaved();return;
  }
- else if(act.startsWith('b-'))switch(act){
+ else if(act.startsWith('b-')||act.startsWith('sa-'))switch(act){
   case 'b-week':{const W=S.a.war||{};if(BVK.includes(W.bElS))S.b.e=W.bElS;if(BT.includes(W.bTy))S.b.T=W.bTy;if(BVK.includes(W.bTyS))S.b.t=W.bTyS;break;}
   case 'b-pick':{const [e,T,tt]=t.dataset.k.split('|');S.b.e=e;S.b.T=T;S.b.t=tt;renderAll();changed();const h=$('tab-b');if(h)goSec(h);return;}
   case 'b-sp-run':await runBSp();return;
+  case 'sa-go':setTab('sa');scheduleSave();return;
+  case 'sa-cur':SAU.cur=+t.dataset.k;renderSA();return;
+  case 'sa-put':{const o=+t.dataset.o;if(SAU.cur<4)S.b.sp.sl[SAU.cur]=o;else S.b.sp.bon=o;S.b.src='';SAU.cur=(SAU.cur+1)%5;renderSA();scheduleSave();return;}
+  case 'sa-src':{const m=saMine().find(q=>q[0]===t.dataset.v);if(!m)return;const f=bSpG(m[2]);S.b.sp.sl=f.sl;S.b.sp.bon=f.bon;S.b.src=m[0];SAU.cur=0;renderSA();scheduleSave();return;}
+  case 'sa-t':SAU.T=t.dataset.v;SAU.c=null;renderSA();return;
+  case 'sa-c':SAU.c=[t.dataset.e,t.dataset.t];renderSA();return;
  }
  else if(act==='help'){if(t.closest('summary,label'))e.preventDefault();$('helpBody').innerHTML=(HELP[t.dataset.h]||HELP.dist)();const dl=$('helpDlg');if(dl.showModal)dl.showModal();else dl.setAttribute('open','');return;}
  else if(act.startsWith('p-')||act==='a-to-p'||act==='paste-do'||act.startsWith('dlg-'))switch(act){
@@ -3659,7 +3689,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const fbOn=()=>!!FB_CONFIG&&!self.claude;
 
 const ACTS={a:'<button class="b p" data-act="a-opt">최적화하기</button><button class="b s" data-act="a-copy">지금 세팅 복사</button>',g:'<button class="b p" data-act="g-opt">최적화하기</button>',p:'<button class="b p" data-act="p-run">계산하기</button>',x:'<button class="b p" data-act="x-run">모의전투 돌리기</button><button class="b s" data-act="x-one">한 판 보기</button>'};
-const GRP={my:['r','a'],war:['p','w','g'],gd:['gm'],tl:['b','x'],st:['u','s']},grpOf=t=>Object.keys(GRP).find(k=>GRP[k].includes(t)),GLAST={},SCR={};let tabShown=null,popping=false;
+const GRP={my:['r','a'],war:['p','w','g'],gd:['gm'],tl:['b','sa','x'],st:['u','s']},grpOf=t=>Object.keys(GRP).find(k=>GRP[k].includes(t)),GLAST={},SCR={};let tabShown=null,popping=false;
 function navSync(t){const g=grpOf(t);GLAST[g]=t;document.querySelectorAll('#navg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.grp===g));let n=0;document.querySelectorAll('nav button').forEach(b=>{const on=GRP[g].includes(b.dataset.tab);b.classList.toggle('ing',on);if(on&&!b.hidden)n++;});document.querySelector('nav').classList.toggle('one',n<2);}
 $('navg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.grp,same=grpOf(S.tab)===g,L=GRP[g],t=GLAST[g]&&(GLAST[g]!=='g'||gLead())?GLAST[g]:L[0];if(same)scrollTo({top:0,behavior:'smooth'});else{setTab(t);scheduleSave();}});
 window.addEventListener('popstate',e=>{const d=document.querySelector('dialog[open]');if(d){d.close();try{history.pushState({t:S.tab},'');}catch(x){}return;}const t=e.state&&e.state.t;if(t){popping=true;try{setTab(t);}finally{popping=false;}}});
@@ -3668,7 +3698,7 @@ let errT=0;
 function showErr(m){const e=$('top-err');if(!e)return;clearTimeout(errT);e.hidden=!m;e.innerHTML=m?`<span>⚠ ${esc(m)}</span>${/내 스펙 탭/.test(m)&&S.tab!=='r'?'<button class="b s" data-act="guide-go" data-v="r">내 스펙으로</button>':''}`:'';if(m)errT=setTimeout(()=>showErr(''),12000);}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-act],nav,#navg'))showErr('');},true);
 function setTab(t){if(!$('tab-'+t)||(t==='g'&&!gLead()))t='r';if(t!=='u'&&t!=='gm'&&t!=='s'&&!gOK()){if(t!==S.tab||!S.tabKeep)S.tabKeep=t;t='u';}S.tab=t;const mv=t!==tabShown;if(DIRTY.has(t)){DIRTY.delete(t);RF[t]();}if(mv&&tabShown)SCR[tabShown]=scrollY;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
- for(const k of ['w','b','gm','r','a','g','p','x','u','s'])$('tab-'+k).hidden=k!==t;navSync(t);drawActs();if(t==='a'&&mv&&S.a.res)drawARes();noteBar();if(mv){try{history[tabShown&&!popping?'pushState':'replaceState']({t},'');}catch(e){}tabShown=t;renderHow();scrollTo(0,SCR[t]||0);}{const n=document.querySelector('nav'),b=n.querySelector('[aria-selected=true]');if(b&&n.scrollWidth>n.clientWidth){const a=b.getBoundingClientRect(),c=n.getBoundingClientRect();if(a.left<c.left||a.right>c.right)n.scrollLeft+=a.left-c.left-(c.width-a.width)/2;}}quickEval();}
+ for(const k of ['w','b','sa','gm','r','a','g','p','x','u','s'])$('tab-'+k).hidden=k!==t;navSync(t);drawActs();if(t==='a'&&mv&&S.a.res)drawARes();noteBar();if(mv){try{history[tabShown&&!popping?'pushState':'replaceState']({t},'');}catch(e){}tabShown=t;renderHow();scrollTo(0,SCR[t]||0);}{const n=document.querySelector('nav'),b=n.querySelector('[aria-selected=true]');if(b&&n.scrollWidth>n.clientWidth){const a=b.getBoundingClientRect(),c=n.getBoundingClientRect();if(a.left<c.left||a.right>c.right)n.scrollLeft+=a.left-c.left-(c.width-a.width)/2;}}quickEval();}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTab(b.dataset.tab);scheduleSave();}});
 function drawActs(){const e=$('resact'),t=S.tab;if(!e)return;let h=ACTS[t]||'';if(t==='p'){const D=pMode()==='def',mem=!!(me&&U.guild&&!U.leader&&DAY.plan);h=(D?'<button class="b p" data-act="p-dpl-run">자동 배치 계산</button>':mem?'':'<button class="b p" data-act="p-apl-run">추천 계산</button>')+`<button class="b s" data-act="p-run">${S.p.road.sel?`${S.p.road.sel[0]+1}층 ${S.p.road.sel[1]+1}번 칸 비교`:'한 칸만 비교'}</button>`;}
  if(e._h!==h){e._h=h;e.innerHTML=h;}document.querySelector('.res').classList.toggle('mini',!h&&t!=='r');}
@@ -3743,7 +3773,7 @@ function drawXLog(){const el=$('x-log');if(!el)return;const G=S.x.log;if(!G||!Ar
  const res=G.kills===3?'우리 승리':G.lost===3?'우리 패배':'무승부';
  el.innerHTML=`<div class="box"><div class="row" style="justify-content:space-between"><b>한 판 보기 · ${res} · ${G.kills}마리 처치 · ${G.pts}점</b><button class="b s" data-act="x-one">다른 판 보기</button></div>
  <div style="margin-top:8px;max-height:520px;overflow:auto;font-size:14px;line-height:1.7">${rows}</div></div>`;}
-const RF={w:()=>renderW(),b:()=>renderB(),g:()=>renderG(),a:()=>renderA(),r:()=>renderR(),p:()=>renderP(),x:()=>renderX(),s:()=>renderS()},DIRTY=new Set();let drawnAll=false;
+const RF={w:()=>renderW(),b:()=>renderB(),sa:()=>renderSA(),g:()=>renderG(),a:()=>renderA(),r:()=>renderR(),p:()=>renderP(),x:()=>renderX(),s:()=>renderS()},DIRTY=new Set();let drawnAll=false;
 const markDirty=()=>{for(const k in RF)if(k!==tabShown)DIRTY.add(k);};
 function renderAll(){renderHow();if(!drawnAll){drawnAll=true;for(const k in RF)RF[k]();}else{for(const k in RF)DIRTY.add(k);}renderU();setTab(S.tab||'r');}
 function start(d){if(d&&d.v){try{loadState(d);edited=true;}catch{}}else if(fbOn()){try{const x=localStorage.getItem('gw-state');if(x)loadState(JSON.parse(x));}catch(e){}}renderAll();renderAcctChip();setTimeout(fbInit,0);}
