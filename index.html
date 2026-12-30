@@ -1685,7 +1685,7 @@ function bSpOpts(){const o=[['','직접 입력']];S.a.roster.forEach(r=>(r.sp||[
 function bEq(sV,sR,n,seed){let lo=0.3,hi=1.3;for(let it=0;it<9;it++){const m=(lo+hi)/2,sc=[Math.round(sR[0]*m),Math.round(sR[1]*m),Math.round(sR[2]*m),sR[3],sR[4]];if(bWr(sc,sV,n,seed)<0.5)lo=m;else hi=m;}return (lo+hi)/2;}
 var [bEV]=eval(_q("YbkCpxoG5P8YcYUt8OutYpb1SNAyrUqvW3+4RU9dzy7LMBgGtxook1DqJ5UpxOAajNLoFuZSFLywRWvMffHUwWSHWDGySF521Tif33E0mOERviIYVO4HYJNTsjiAft33Je+6QiDVLbeU0yDOth3QZfMJ6gcE4xVFK+JO6bRFM7K/CMhYsTObfY//eceVrAzGBgvwrVlj1hu1yIo/hLYUhwZUVf5G3tUsOA=="));
 const bRefS=k=>{const c=BCOMBOS.find(y=>y.k===k),tp=bTop(k,'f');return bSt(tp.T,tp.G,bVT(c,tp.T));};
-const bMax=(c,ev)=>Math.max(...BT.map(T=>tmAll(bVT(c,T))[ev?1:0][TMT.indexOf(T)]));
+const bMax=(c,ev)=>Math.max(...BT.map(T=>tmAll(bVT(c,T))[ev?1:0][TMT.indexOf(T)]))*(ev?ebvSt([1,1,1,0,0])/ebvR([1,1,1,0,0]):1);
 const bTar=(c,s)=>({r:hadBV(s)/bMax(c,0),e:bEV(s)/bMax(c,1)});
 const bTarE=x=>x.bv*bEV(bRefS(x.k))/bMax(BCOMBOS.find(c=>c.k===x.k),1);
 const bAV=(k,T,m)=>{const c=BCOMBOS.find(y=>y.k===k);return bEV(bSt(T,BDB.c[k][T][m][0],bVT(c,T)));};
