@@ -158,7 +158,6 @@ select{text-overflow:ellipsis;white-space:nowrap}
 #resbar{flex:1 1 300px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 #resact{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #resact .b.p{min-width:130px;font-size:17px}
-.res .progw{padding-bottom:8px}
 nav .gear{margin-left:auto}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(560px,94vw);padding:16px}
 dialog::backdrop{background:rgb(0 0 0/.45)}
@@ -313,7 +312,15 @@ details>summary{border-radius:8px}
 .tag{border-radius:999px;padding:1px 8px}
 .chip{border-radius:12px;padding:4px 10px;background:var(--card)}
 dialog{border-radius:18px;box-shadow:0 24px 60px -12px rgb(0 0 0/.4)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 계산 중 창: 금방 끝나는 계산은 번쩍이지 않게 살짝 늦게 보임 */
+#top-progw{width:min(380px,90vw);padding:28px 22px 22px;text-align:center;border:0;outline:0;animation:pin .15s .12s both}#top-progw::backdrop{background:rgb(0 0 0/.6);animation:pin .15s .12s both;touch-action:none}
+@keyframes pin{from{opacity:0}}@keyframes psp{to{transform:rotate(1turn)}}
+.pspin{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;border:7px solid var(--alt);border-top-color:var(--a);animation:psp .9s linear infinite}
+.ppc{font-size:44px;font-weight:900;line-height:1.1;color:var(--ax);font-variant-numeric:tabular-nums}.ppc:empty{display:none}
+#top-prog-t{font-size:20px;font-weight:800;line-height:1.4;margin-top:6px;min-height:56px;display:flex;align-items:center;justify-content:center}
+#top-progw .prog{height:14px;border-radius:7px;margin-top:8px}#top-progw .prog i{border-radius:7px;transition:width .15s}#top-progw .hint{margin:12px 0}#top-progw .b{min-height:48px;width:100%}#top-progw.nostop .b,#top-progw.nostop .prog,#top-progw.bg .prog,#top-progw.bg .hint{display:none}#top-progw.bg .b{margin-top:14px}
+.pload{font-size:19px;font-weight:800;text-align:center;padding:18px 0}.pload::before{content:'';display:block;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;border:6px solid var(--alt);border-top-color:var(--a);animation:psp .9s linear infinite}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.pspin,.pload::before{animation-duration:3s}}
 @media(max-width:600px){.box{padding:12px}.fold>summary{padding:12px}.fold>:not(summary){margin-inline:12px}.fold-s{margin-left:0;width:100%}h2{margin-top:24px}}
 .pcell{margin-top:12px;padding:12px;border-radius:12px;background:var(--alt);border:1px solid color-mix(in srgb,var(--a) 35%,var(--line))}
 .psub{border-top:1px solid var(--line);padding-top:8px}.psub>summary{display:flex;align-items:center;min-height:40px}
@@ -464,7 +471,7 @@ document.getElementById('gate-f').addEventListener('submit',async e=>{e.preventD
 <nav role="tablist" aria-label="작은 메뉴"><button role="tab" data-tab="r">내 스펙</button><button role="tab" data-tab="a">공격용</button><button role="tab" data-tab="p">길뚫기</button><button role="tab" data-tab="w">버프·너프</button><button role="tab" data-tab="g" hidden>길전용</button><button role="tab" data-tab="gm">길드 관리</button><button role="tab" data-tab="b">버프별 최적</button><button role="tab" data-tab="sa">정령 분석</button><button role="tab" data-tab="x">3vs3</button><button role="tab" data-tab="u">로그인·캐릭터</button><button role="tab" data-tab="s">저장·백업</button></nav></div></header>
 
 <div class="res"><div class="wrap"><div id="resbar" role="status" aria-live="polite"></div><div id="resact"></div></div>
-<div class="wrap toperr" id="top-err" role="alert" hidden></div><div class="wrap progw" id="top-progw" hidden><div class="prog"><i id="top-prog"></i></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:4px;flex-wrap:nowrap"><div id="top-prog-t" class="lab"></div><button class="x" data-act="stop" style="flex:none">멈추기</button></div></div></div>
+<div class="wrap toperr" id="top-err" role="alert" hidden></div></div>
 
 <main><div class="wrap"><div class="howsw" id="howsw" role="group" aria-label="계산 방식" hidden></div><div id="note-bar" role="status"></div><div id="nog-msg" class="box nog-msg" role="status"></div>
 <section id="tab-w" hidden></section>
@@ -477,6 +484,7 @@ document.getElementById('gate-f').addEventListener('submit',async e=>{e.preventD
 <section id="tab-u" hidden></section><section id="tab-s" hidden></section>
 </div></main>
 <div id="undo" role="status" hidden><span></span><button class="b s" data-act="undo">되돌리기</button></div>
+<dialog id="top-progw" aria-labelledby="top-prog-t"><div class="pspin" aria-hidden="true"></div><div id="top-prog-p" class="ppc" aria-hidden="true"></div><div id="top-prog-t" role="status"></div><div class="prog"><i id="top-prog"></i></div><p class="hint">끝날 때까지 다른 버튼은 잠시 눌리지 않아요.</p><button class="b" id="top-stop" data-act="stop">멈추기</button></dialog>
 <dialog id="copyDlg" aria-label="스펙 복사"><h3>스펙 복사</h3><p id="copyMsg" class="hint"></p><textarea id="copyTxt" readonly aria-label="복사할 글"></textarea><div class="row" style="margin-top:8px;justify-content:flex-end"><button class="b s" data-act="dlg-copy">다시 복사</button><button class="b p s" data-act="dlg-close">닫기</button></div></dialog>
 <dialog id="photoDlg" aria-label="사진 읽기"><h3>사진 읽기</h3><div id="photoBody"></div><div class="row" style="margin-top:8px;justify-content:flex-end"><button class="b p s" data-act="dlg-close">닫기</button></div></dialog>
 <dialog id="cellDlg" aria-label="칸 정보" class="celldlg"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><h3 id="cellT" style="margin:0"></h3><span class="row" style="gap:4px"><button class="b s" data-act="cell-prev" aria-label="이전 칸">◀</button><button class="b s" data-act="cell-next" aria-label="다음 칸">▶</button><button class="b p s" data-act="cell-close">닫기</button></span></div><div id="cellBody"></div></dialog>
@@ -1125,12 +1133,13 @@ window.SHOT_ICON_REFS={"moon":[51.3,47.8,43.7,61.2,56,50.1,65,59.1,53.3,66.3,60.
         im.src = url;
       });
     }
-    async function handle(files) {
+    var handle = function (fs) { fs = Array.prototype.slice.call(fs); return withProg('사진 읽는 중…', function () { return handle0(fs); }, true); };
+    async function handle0(files) {
       files = Array.prototype.filter.call(files, function (f) { return /^image\//.test(f.type); });
       if (!files.length) return;
       var found = 0, empty = 0, low = false;
       for (var n = 0; n < files.length; n++) {
-        status.textContent = '읽는 중… (' + (n + 1) + '/' + files.length + ')';
+        status.textContent = '읽는 중… (' + (n + 1) + '/' + files.length + ')'; if (files.length > 1) document.getElementById('top-prog-t').textContent = '사진 읽는 중… (' + (n + 1) + '/' + files.length + ')';
         await new Promise(function (r) { setTimeout(r, 0); }); // 화면 갱신 양보
         try {
           var img = await loadFile(files[n]), src = E.fromSource(img), res = E.analyze(src.im);
@@ -1764,7 +1773,7 @@ function renderSA(){const el=$('tab-sa'),m=el.querySelector('.sa-mine'),sl=m?[m.
  const n=el.querySelector('.sa-mine');if(n&&sl){n.scrollLeft=sl[0];n.scrollTop=sl[1];}
  if(k){const b=[...el.querySelectorAll('[data-act]')].find(q=>Object.keys(k).every(z=>q.dataset[z]===k[z]));if(b)b.focus({preventScroll:true});}}
 async function runBSp(){if(busy){showErr('다른 계산이 끝나면 다시 눌러 주세요.');return;}
- busy=true;progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=false;progEl.style.width='0';progMsg='정령에 맞춰 장비 찾는 중…';
+ busy=true;stopReq=false;progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=false;progEl.style.width='0';progMsg='정령에 맞춰 장비 찾는 중…';
  const fix={sl:S.b.sp.sl.map(Number),bon:+S.b.sp.bon||0},how='v';
  try{const out=await bSpirit(fix,async f=>{progMsg=how==='v'?'정령에 맞춰 장비 찾는 중…':f<.6?'정령에 맞춰 장비 찾고 전투로 비교하는 중…':'타입끼리 전투로 비교하는 중…';await yieldUI(f);},how);
   S.b.res={txt:bSpTxt(fix),how,out:out.map(x=>({k:x.k,T:x.T,m:+x.m.toFixed(4),mt:+x.mt.toFixed(4),rp:+x.rp.toFixed(4),bv:+x.bv.toFixed(4),G:x.G}))};}
@@ -2142,7 +2151,7 @@ async function pBoardPhoto(file){const R=S.p.road;R.bmsg='배치판 읽는 중�
   const nl=res.up.flat(2).filter(Boolean).length;T.bmsg=`배치판을 넣었어요: 연결선 ${nl}개 · 칸 버프 ${bl.length?bl.join(', '):'없음'}.`+(wn.length?` 확실하지 않은 칸: ${wn.join(', ')} — 칸을 눌러 고쳐 주세요.`:' 다르면 칸을 눌러 고쳐 주세요.');
   S.p.res=null;S.p.multi=null;renderP();changed();}
  catch(e){S.p.road.bmsg='사진을 못 읽었어요: '+(e&&e.message||e);renderP();}}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='pBoardFile'){const f=e.target.files[0];e.target.value='';if(f)pBoardPhoto(f);}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='pBoardFile'){const f=e.target.files[0];e.target.value='';if(f)withProg('배치판 사진 읽는 중…',()=>pBoardPhoto(f),true);}});
 const rdAtkRoad=()=>pMode()==='def'&&S.p.ws_atk?S.p.ws_atk.road:S.p.road;
 const rdNewSide=(f,c)=>pMode()==='def'?{n:`${f+1}층 ${c+1}번 방어`,dr:[0,1,2].map(pDr)}:{n:`${f+1}층 ${c+1}번`,dr:[0,1,2].map(pDrR)};
 const rvFa=()=>{const R=S.p.road;return R.sel?Math.max(0,+R.cells[R.sel[0]][R.sel[1]].fa||0):Math.max(0,+R.fails||0);};
@@ -2258,7 +2267,7 @@ const prepSt=(x,k=1)=>prep({hp:Math.max(1,(+x[0]||1)*k),atk:(+x[1]||0)*k,def:(+x
 function winP(A,D,n,seed){const R=rng(seed);let w=0;for(let r=0;r<n;r++)if(battle(A,D,R).kills===3)w++;return w/n;}
 const defTeamOf=(sd,fa)=>sd.dr.map(d=>prep({hp:+d.st[0]||1,atk:+d.st[1]||0,def:(+d.st[2]||0)+(failAdd(d,fa)||0),cri:+d.st[3]||0,avd:+d.st[4]||0}));
 const evOfSide=sd=>Math.round(sd.dr.reduce((a,d)=>a+evalOf(d.st),0));
-function plProg(on,msg){progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=!on;progMsg=msg||'';if(!on&&progT)progT.textContent='';}
+function plProg(on,msg){progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=!on;progMsg=msg||'';if(progT)progT.textContent=progMsg;}
 const dayKey=(t=Date.now())=>new Date(t+9*3600e3).toISOString().slice(0,10);
 const DAY={def:null,k:'',sv:[],on:false,un:null,plan:null,cal:null,msg:'',last:''};
 const dayLocal=()=>(S.p.recs=(S.p.recs||[]).filter(x=>x.d===dayKey()));
@@ -2530,9 +2539,9 @@ async function tmSave(){tmRead();const rows=TM.rows;if(rows.some(r=>!(+r.st[0]>0
    U.msg=`${m.nick||m.id}의 세팅을 넣었어요. 길드원 결과에 들어가요.`;renderU();}
   $('teamDlg').close();TM=null;changed();}
  catch(e){TM.msg='저장하지 못했어요: '+((e&&e.code==='permission-denied')?'Firebase 규칙에서 길드장 입력이 아직 허용되지 않았어요. 새 규칙을 게시해 주세요.':(e.message||e));tmRender();}}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='tmFile'){const f=e.target.files[0];e.target.value='';if(f)tmPhoto(f);}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='tmFile'){const f=e.target.files[0];e.target.value='';if(f)withProg('사진 읽는 중…',()=>tmPhoto(f),true);}});
 document.addEventListener('paste',e=>{const dl=$('teamDlg');if(!dl||!dl.open||!TM||!e.clipboardData)return;const it=[...e.clipboardData.items].find(x=>x.kind==='file'&&/^image\//.test(x.type));
- if(it){const f=it.getAsFile();if(f){e.preventDefault();tmRead();tmPhoto(f);}return;}const tx=e.clipboardData.getData('text');if(tx&&document.activeElement&&document.activeElement.id!=='tmTxt'&&/\d{3,6}\s*\/\s*\d{2,6}/.test(tx)){e.preventDefault();tmFromText(tx);}},true);
+ if(it){const f=it.getAsFile();if(f){e.preventDefault();tmRead();withProg('사진 읽는 중…',()=>tmPhoto(f),true);}return;}const tx=e.clipboardData.getData('text');if(tx&&document.activeElement&&document.activeElement.id!=='tmTxt'&&/\d{3,6}\s*\/\s*\d{2,6}/.test(tx)){e.preventDefault();tmFromText(tx);}},true);
 const mBtn=()=>{const n=S.g.teams.filter(t=>t.psel).length;return n?`체크한 ${n}팀만 계산하기`:'체크한 팀만 계산하기';};
 const evalTxt=()=>S.p.evK.map((k,q)=>+k?`${+k===1?'':k+'×'}${ST5[q]}`:'').filter(Boolean).join(' + ');
 const pTeam=sd=>sd.dr.map(d=>prep({hp:+d.st[0]||1,atk:+d.st[1]||0,def:(+d.st[2]||0)+(sd===S.p.sides[1]?(failAdd(d)||0):0),cri:+d.st[3]||0,avd:+d.st[4]||0}));
@@ -2685,7 +2694,7 @@ const STN={hp:'체',atk:'공',def:'방'};
 function photoDlg(html,append){const dl=$('photoDlg'),b=$('photoBody');if(append)b.insertAdjacentHTML('beforeend',html);else b.innerHTML=html;if(!dl.open){if(dl.showModal)dl.showModal();else dl.setAttribute('open','');}return b;}
 async function handlePhotos(kind,files){files=files.filter(f=>f&&/^image\//.test(f.type));if(!files.length)return;const [t,a]=kind.split(':');
  if(t==='pdef')return pdefRead(files[0]);
- if(t==='sp'){photoDlg(`<p class="lab">정령 사진 ${files.length}장을 읽는 중…</p>`);const tid=a==='spare'?null:(S.a.roster[+a]||{}).id;
+ if(t==='sp'){photoDlg(`<p class="pload">정령 사진 ${files.length}장을 읽는 중…</p>`);const tid=a==='spare'?null:(S.a.roster[+a]||{}).id;
   for(const f of files){const r=await SpiritShot.readFile(f);const notes=r.notes.slice(),raw=r.raw;
    const slots=[0,1,2,3].map(j=>{const x=raw&&raw.slots&&raw.slots[j]||{};return {stat:x.stat||'',mode:x.mode||''};});
    if(spRev.some(z=>z.sig&&z.sig===r.sig))notes.push('이미 넣은 사진과 똑같아요. 정말 같은 정령이 하나 더 있을 때만 체크해 주세요.');
@@ -2727,7 +2736,7 @@ function pdefParse(r){const W=r.data.words.map(w=>({t:w.text,x0:w.bbox.x0,x1:w.b
 let ocrD=null;
 async function ocrDig(){if(ocrD)return ocrD;await ocrWorker();ocrD=await Tesseract.createWorker('eng');await ocrD.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7'});return ocrD;}
 let pdefSide=1;
-async function pdefRead(f){pdefSide=pTh();photoDlg(`<p class="lab">상대 화면 사진을 읽는 중… (처음 한 번은 글자 읽는 도구를 내려받느라 조금 걸려요)</p>`);
+async function pdefRead(f){pdefSide=pTh();photoDlg(`<p class="pload">상대 화면 사진을 읽는 중… (처음 한 번은 글자 읽는 도구를 내려받느라 조금 걸려요)</p>`);
  let cols;try{const w=await ocrWorker(),bmp=await createImageBitmap(f),b0=Math.min(3,Math.max(1,1300/bmp.width));let r=null,sc=b0;cols=[];
   for(const m of [1,1.8,3]){const s2=b0*m;if(m>1&&bmp.width*s2>6000)break;const r2=await w.recognize(ocrBin(bmp,s2)),c2=pdefParse(r2);if(c2.length>cols.length||!r){cols=c2;r=r2;sc=s2;}if(cols.length===3&&cols.every(c=>c.ev>0))break;}
   for(const c of cols){const [x,y,ww,hh]=c.nb.map(v=>v/sc),d=await ocrDig(),reads=[c.ev];for(const tgt of [60,90]){const rd=await d.recognize(ocrBin(bmp,tgt/hh,Math.max(0,x),Math.max(0,y),ww,hh,tgt===90)),m=rd.data.text.replace(/\D/g,'');reads.push(/^\d{4,5}$/.test(m)?+m:0);}
@@ -2884,6 +2893,10 @@ function evalGuild(drs,order,n,seed){const D=(order||[0,1,2]).map(i=>prep(gStats
  const T=S.g.teams.filter(t=>t.on&&+t.w>0);if(!T.length)return null;const SCs=attScales(),ns=SCs.length;let sw=0,sm=0,sv=0;const per=[],bySc=SCs.map(()=>0);
  for(const t of T){const w=+t.w;let tm=0;SCs.forEach((sc,q)=>{const r=sim(scaleTeam(t,sc),D,n,seed+q*31);tm+=r.m/ns;bySc[q]+=w*r.m;sv+=(w/ns)*(w/ns)*r.se*r.se;});sw+=w;sm+=w*tm;per.push({n:t.n,m:tm});}
  return {m:sm/sw,se:Math.sqrt(sv)/sw,per,bySc:ns>1?bySc.map((v,q)=>({sc:SCs[q],m:v/sw})):null};}
+async function evalGuildA(drs,order,n,seed,fr){const D=(order||[0,1,2]).map(i=>prep(gStats(drs[i],S.g.fails)));
+ const T=S.g.teams.filter(t=>t.on&&+t.w>0);if(!T.length)return null;const SCs=attScales(),ns=SCs.length;let sw=0,sm=0,sv=0;const per=[],bySc=SCs.map(()=>0);
+ for(const t of T){const w=+t.w;let tm=0;for(const [q,sc] of SCs.entries()){const r=sim(scaleTeam(t,sc),D,n,seed+q*31);tm+=r.m/ns;bySc[q]+=w*r.m;sv+=(w/ns)*(w/ns)*r.se*r.se;await yieldUI(fr);}sw+=w;sm+=w*tm;per.push({n:t.n,m:tm});}
+ return {m:sm/sw,se:Math.sqrt(sv)/sw,per,bySc:ns>1?bySc.map((v,q)=>({sc:SCs[q],m:v/sw})):null};}
 const scTxt=r=>r&&r.bySc?r.bySc.map(x=>`공격팀 ${Math.round(x.sc*100)}%: ${x.m.toFixed(1)}점`).join(' · '):'';
 function evalAtk(eqs,order,nPer,seed,SC,ds){ds=ds||S.a.dr.map(dragonFor);const ord=order||[0,1,2];const A=ord.map(i=>prep(aStats(ds[i],eqs[i],S.a)));return evalScen(A,SC||scen(),nPer,seed);}
 function quickEval(){applyUnk();if(HOW()==='v'){drawBar();return;}
@@ -2905,9 +2918,18 @@ function drawBar(){const b=$('resbar');
  else b.innerHTML=`<div class="lab">${({w:'버프·너프',b:'버프별 최적',sa:'정령 분석',gm:'길드 관리',u:'로그인·캐릭터',s:'저장·백업'})[S.tab]||''}</div>`;}
 
 let busy=false,lastY=0,progEl=null,progT=null,progMsg='';
-const STOP={stop:true};let stopReq=false;
+const STOP={stop:true};let stopReq=false,progMax=0,progTok=0;
+{const dl=$('top-progw');Object.defineProperty(dl,'hidden',{get:()=>!dl.open,set:h=>{
+  if(h){if(dl.open)dl.close();return;}
+  progMax=0;progTok++;lastP=lastY=0;dl.classList.remove('nostop','bg');$('top-prog').style.width='0';$('top-prog-p').textContent='';$('top-prog-t').textContent='계산하는 중…';const b=$('top-stop');b.disabled=false;b.textContent='멈추기';
+  if(dl.open)return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))a.blur();dl.showModal();}});
+ dl.addEventListener('cancel',e=>{e.preventDefault();progStop();});}
+function progStop(){const c=$('top-progw').classList;if(c.contains('nostop'))return;if(c.contains('bg')){$('top-progw').hidden=true;return;}stopReq=true;const b=$('top-stop');b.disabled=true;b.textContent='멈추는 중…';}
+async function withProg(msg,fn,bg){plProg(true,msg);const k=++progTok,dl=$('top-progw');dl.classList.add(bg?'bg':'nostop');if(bg)$('top-stop').textContent='닫고 기다리기';await painted();await painted();try{return await fn();}finally{if(k===progTok)plProg(false);}}
+window.withProg=withProg;
 const stopOk=e=>{busy=false;plProg(false);if(e!==STOP)throw e;showErr('계산을 멈췄어요.');};
-async function yieldUI(frac){if(stopReq){stopReq=false;throw STOP;}const now=performance.now();if(now-lastY>30){lastY=now;if(progEl&&frac!=null)progEl.style.width=(frac*100).toFixed(1)+'%';if(progT)progT.textContent=progMsg;await new Promise(r=>setTimeout(r,0));}}
+let lastP=0;const painted=()=>new Promise(r=>{const t=setTimeout(r,60);requestAnimationFrame(()=>setTimeout(()=>{clearTimeout(t);r();},0));});
+async function yieldUI(frac){if(stopReq){stopReq=false;throw STOP;}const now=performance.now();if(now-lastY>30){lastY=now;if(progEl&&frac!=null&&frac>=progMax){progMax=Math.min(1,frac);progEl.style.width=(progMax*100).toFixed(1)+'%';$('top-prog-p').textContent=Math.min(99,Math.floor(progMax*100))+'%';}if(progT)progT.textContent=progMsg;if(now-lastP>200){await painted();lastP=performance.now();}else await new Promise(r=>setTimeout(r,0));}}
 const PERMS=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function engine(DOMS,genes,cap,valid){
@@ -2975,11 +2997,11 @@ async function optGuild(){
  else{
  progMsg='전투 시뮬레이션으로 후보 비교 중…';
  const top=uniq(cands,c=>{const drs=decode(c.a);return {drs,sig:c.ord.map(i=>sigG(drs[i])).join('|')};},14);const out=[];
- for(let k=0;k<top.length;k++){const drs=top[k].drs;const r=evalGuild(drs,top[k].ord,500,99);out.push({drs,ord:top[k].ord,r});await yieldUI(.85+.1*k/top.length);}
+ for(let k=0;k<top.length;k++){const drs=top[k].drs;const r=await evalGuildA(drs,top[k].ord,500,99,.85+.1*k/top.length);out.push({drs,ord:top[k].ord,r});await yieldUI(.85+.1*k/top.length);}
  out.sort((x,y)=>x.r.m-y.r.m);
- const fin=[];for(const c of out.slice(0,3)){fin.push({...c,r:evalGuild(c.drs,c.ord,5000,2024)});await yieldUI(.97);}
+ const fin=[];for(const c of out.slice(0,3)){fin.push({...c,r:await evalGuildA(c.drs,c.ord,5000,2024,.95+.01*fin.length)});}
  fin.sort((x,y)=>x.r.m-y.r.m);
- const curR=evalGuild(G.dr,[0,1,2],5000,2024);
+ const curR=await evalGuildA(G.dr,[0,1,2],5000,2024,.98);
  G.res={how:'w',fin:fin.map(c=>({drs:c.drs,ord:c.ord,m:c.r.m,se:c.r.se,per:c.r.per,bySc:c.r.bySc})),cur:{m:curR.m,se:curR.se,bySc:curR.bySc},at:Date.now(),free,n:cands.length};}
  }catch(err){if(err===STOP){halted=true;G.res=prevG;}else G.res={err:String(err)};}
  busy=false;progEl.style.width='100%';progT.textContent='';$('top-progw').hidden=true;if(halted){drawGRes();showErr('계산을 멈췄어요.');return;}if(G.res&&G.res.err){const m=G.res.err;G.res=null;drawGRes();showErr(m);return;}drawGRes();scheduleSave();snap();const sc=$('g-res-sec');if(sc)goSec(sc);}
@@ -3219,7 +3241,7 @@ function accInvHTML(inv){
  ${order.map(l=>{const ks=groups.get(l),q=ks.reduce((a,k)=>a+(+inv.acc[k].qty||0),0);return `<details class="accg" data-fold="r-acc-${l}"${S.ui&&S.ui.fo&&S.ui.fo['r-acc-'+l]===false?'':' open'}><summary><span class="lv${l?'':' etc'}">${accLvName(l)}</span><span class="cnt">${ks.length}종 · ${q}개</span></summary><div class="accb">${ks.map(item).join('')}<div class="grpx"><button class="x" data-act="a-acc-lvdel" data-i="${l}">${accLvName(l)} 모두 삭제</button></div></div></details>`;}).join('')||'<p class="hint">아직 장신구가 없어요. 위에서 단계별로 한 번에 넣어 보세요.</p>'}`;}
 function addCat(k){const r=CAT[k];if(!r)return;if(S.a.inv.acc.some(x=>accLvOf(x)===r[2]&&x.name===catNm(r))){renderR();return;}S.a.inv.acc.push({id:nid(),name:catNm(r),hp:r[3],atk:r[4],def:r[5],crit:r[6],dodge:r[7],qty:1,enchantStat:'atk',enchantValue:0});renderR();renderA();changed();}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;if(t.closest('#gearShotRoot'))return;const act=t.dataset.act,i=+t.dataset.i;
- if(act==='stop'){if(busy)stopReq=true;return;}if(act==='pw-eye'){const f=t.closest('form'),on=t.getAttribute('aria-pressed')!=='true';f.querySelectorAll('input').forEach(x=>{if(/^u-pw/.test(x.id))x.type=on?'text':'password';});t.setAttribute('aria-pressed',on);t.textContent=on?'비밀번호 가리기':'비밀번호 보기';return;}if(act==='go-u'){setTab('u');return;}if(act==='guide-x'){S.ui=S.ui||{};S.ui.gdx=1;renderR();renderA();changed();return;}if(act==='guide-go'){S.tab=t.dataset.v;renderAll();scrollTo(0,0);return;}if(act.startsWith('pf-')){pfAct(act,t);return;}if(act==='go-w'){setTab('w');return;}if(act==='w-same'){S.a.warWk=curWeek();if(U.leader)uAct('u-war',t);renderW();changed();noteBar();return;}if(act==='go-gm'){setTab('gm');return;}if(/^u-/.test(act)){uAct(act,t);return;}
+ if(act==='stop'){progStop();return;}if(act==='pw-eye'){const f=t.closest('form'),on=t.getAttribute('aria-pressed')!=='true';f.querySelectorAll('input').forEach(x=>{if(/^u-pw/.test(x.id))x.type=on?'text':'password';});t.setAttribute('aria-pressed',on);t.textContent=on?'비밀번호 가리기':'비밀번호 보기';return;}if(act==='go-u'){setTab('u');return;}if(act==='guide-x'){S.ui=S.ui||{};S.ui.gdx=1;renderR();renderA();changed();return;}if(act==='guide-go'){S.tab=t.dataset.v;renderAll();scrollTo(0,0);return;}if(act.startsWith('pf-')){pfAct(act,t);return;}if(act==='go-w'){setTab('w');return;}if(act==='w-same'){S.a.warWk=curWeek();if(U.leader)uAct('u-war',t);renderW();changed();noteBar();return;}if(act==='go-gm'){setTab('gm');return;}if(/^u-/.test(act)){uAct(act,t);return;}
  if(act==='p-gpaste'||act==='p-gpaste-clip'){const txt=act==='p-gpaste'?($('p-gpaste')||{}).value:await readClip();S.ui=S.ui||{};if(txt==null||!String(txt).trim()){S.ui.pgMsg=txt==null?'클립보드를 읽을 수 없어요. 글상자에 붙여 넣고 "붙여넣은 팀 넣기"를 눌러 주세요.':'붙여 넣은 글이 없어요.';}else{const before=new Map(S.g.teams.map(t=>[t.n,JSON.stringify(t.d)]));S.ui.pgMsg=addPasted(String(txt));for(const t of S.g.teams)if(!before.has(t.n)||before.get(t.n)!==JSON.stringify(t.d))t.psel=true;S.ui.pSelOpen=true;}renderP();changed();return;}
  if(act==='x-copy'){const xs=S.x.sides[i];if(xs)showCopy(teamTextRaw(xs.n,xs.dr));return;}
  if(act==='p-copy'){const ps=S.p.sides[i];if(ps)showCopy(teamTextRaw(ps.n,ps.dr.map(d=>({n:d.n,st:d.st}))));return;}
@@ -3285,7 +3307,7 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
   case 'a-save':{const f=atkFinals();S.ui=S.ui||{};S.a.saved.push({n:(S.ui.saveName||'').trim()||`세팅 ${S.a.saved.length+1}`,dr:clone(S.a.dr),fin:f.map(s=>[s.hp,s.atk,s.def,s.cri,s.avd]),mx:tarBase(aPath())});S.a.cmp=null;S.ui.saveName='';break;}
   case 'a-load':S.a.dr=clone(S.a.saved[i].dr);break;
   case 'a-sdel':S.a.saved.splice(i,1);S.a.cmp=null;break;
-  case 'a-cmp':await compareSaved();return;
+  case 'a-cmp':await withProg('저장한 세팅 비교하는 중…',compareSaved);return;
  }
  else if(act.startsWith('b-')||act.startsWith('sa-'))switch(act){
   case 'b-week':{const W=S.a.war||{};if(BVK.includes(W.bElS))S.b.e=W.bElS;if(BT.includes(W.bTy))S.b.T=W.bTy;if(BVK.includes(W.bTyS))S.b.t=W.bTyS;break;}
@@ -3300,8 +3322,8 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
  }
  else if(act==='help'){if(t.closest('summary,label'))e.preventDefault();$('helpBody').innerHTML=(HELP[t.dataset.h]||HELP.dist)();const dl=$('helpDlg');if(dl.showModal)dl.showModal();else dl.setAttribute('open','');return;}
  else if(act.startsWith('p-')||act==='a-to-p'||act==='paste-do'||act.startsWith('dlg-'))switch(act){
-  case 'p-run':stopReq=false;try{await runAll();}catch(e){stopOk(e);}return;
-  case 'p-run-multi':if(!S.g.teams.some(t=>t.psel)){const m=$('p-multi');if(m)m.innerHTML='<p class="warn">계산할 팀을 체크해 주세요.</p>';return;}stopReq=false;try{await runAll(true);}catch(e){stopOk(e);}return;
+  case 'p-run':stopReq=false;plProg(true,'전투 준비 중…');await painted();await painted();try{await runAll();}catch(e){stopOk(e);}finally{plProg(false);}return;
+  case 'p-run-multi':if(!S.g.teams.some(t=>t.psel)){const m=$('p-multi');if(m)m.innerHTML='<p class="warn">계산할 팀을 체크해 주세요.</p>';return;}stopReq=false;plProg(true,'전투 준비 중…');await painted();await painted();try{await runAll(true);}catch(e){stopOk(e);}finally{plProg(false);}return;
   case 'p-sel-all':case 'p-sel-none':S.g.teams.forEach(t=>t.psel=act==='p-sel-all');break;
   case 'p-adv':{const [a,b]=String(t.dataset.i).split(',').map(Number);const d=S.p.sides[a].dr[b];d.adv=!d.adv;renderP();return;}
   case 'p-w':{const [a,b,v]=String(t.dataset.i).split(',').map(Number);const d=S.p.sides[a].dr[b];d.w=v;const x=fromEval(d.ev,d.st[3],d.st[4],distW(d));if(x)for(let q=0;q<3;q++)d.st[q]=x[q];break;}
@@ -3348,11 +3370,10 @@ case 'a-copy-res':showCopy(resTeamText(S.a.res.fin[i],i));return;
   case 'x-run':stopReq=false;try{await runX();}catch(e){stopOk(e);}return;
   case 'x-one':oneX();return;
   case 'x-auto':{const d=S.x.sides[i]&&S.x.sides[i].dr[+t.dataset.j];if(!d)return;const v=+d.ae||0;if(!(v>0)){d.am='<span class="dn">값을 먼저 넣어 주세요.</span>';break;}
-   t.textContent='찾는 중…';await new Promise(r=>setTimeout(r,30));
-   const x=dexFind(d.n),T=x?x[2]:(d.at||'체방'),dd={type:T,el:x?x[1]:'',b:x?gradeBase(x[2],dexGrade(x,'9.0')):(TYPES[T]||TYPES['체방']).slice()},BVm=(d.ak||'ev')==='bv',tg=BVm?v*1e6:v;
+      const x=dexFind(d.n),T=x?x[2]:(d.at||'체방'),dd={type:T,el:x?x[1]:'',b:x?gradeBase(x[2],dexGrade(x,'9.0')):(TYPES[T]||TYPES['체방']).slice()},BVm=(d.ak||'ev')==='bv',tg=BVm?v*1e6:v;
    const bf=(S.x.sides[i].bf||[0,0,0]).map(z=>+z||0),bfOn=!!x&&bf.some(z=>z),pv=bfOn?bf:[0,0,0];
    const sc=G=>{const st=mStats(dd,G,0,pv);return {dv:BVm?Math.round(Math.abs(st[0]*st[1]*st[2]/tg-1)*1000):Math.abs(Math.round(evalOf(st))-tg),le:Math.log(Math.max(1,ebvSt(st)))};};
-   const r=mSearch(dd,tg,1,Math.round(v)*7+i*3+(+t.dataset.j),sc),st=mStats(dd,r.G,0,pv);d.tb=null;d.st=st.slice(0,5).map((z,q)=>Math.round(+z||0)-(q<3&&bfOn?Math.floor(dd.b[q]*bf[q]/100):0));
+   const r=await withProg('맞는 스펙 찾는 중…',()=>mSearch(dd,tg,1,Math.round(v)*7+i*3+(+t.dataset.j),sc)),st=mStats(dd,r.G,0,pv);d.tb=null;d.st=st.slice(0,5).map((z,q)=>Math.round(+z||0)-(q<3&&bfOn?Math.floor(dd.b[q]*bf[q]/100):0));
    const got=`${BVm?'':`EVAL ${Math.round(evalOf(st))} · `}비벨 ${fmtBV(st[0]*st[1]*st[2])} ${kfT(ebvSt(st),st[0]*st[1]*st[2])} = 실질 비벨 ${fmtBV(ebvSt(st))}`;
    d.am=`${esc(x?x[0]:T+'형')} · ${got}${bfOn?' (팀 버프 포함)':''}${r.dv?' <span class="dn">(정확히 맞는 세팅이 없어 가장 가까운 값)</span>':''}${descHTML(r.G)}`;S.x.res=null;break;}
   case 'x-swap':S.x.sides.reverse();S.x.res=null;S.x.log=null;break;
@@ -3692,7 +3713,7 @@ const ACTS={a:'<button class="b p" data-act="a-opt">최적화하기</button><but
 const GRP={my:['r','a'],war:['p','w','g'],gd:['gm'],tl:['b','sa','x'],st:['u','s']},grpOf=t=>Object.keys(GRP).find(k=>GRP[k].includes(t)),GLAST={},SCR={};let tabShown=null,popping=false;
 function navSync(t){const g=grpOf(t);GLAST[g]=t;document.querySelectorAll('#navg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.grp===g));let n=0;document.querySelectorAll('nav button').forEach(b=>{const on=GRP[g].includes(b.dataset.tab);b.classList.toggle('ing',on);if(on&&!b.hidden)n++;});document.querySelector('nav').classList.toggle('one',n<2);}
 $('navg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.grp,same=grpOf(S.tab)===g,L=GRP[g],t=GLAST[g]&&(GLAST[g]!=='g'||gLead())?GLAST[g]:L[0];if(same)scrollTo({top:0,behavior:'smooth'});else{setTab(t);scheduleSave();}});
-window.addEventListener('popstate',e=>{const d=document.querySelector('dialog[open]');if(d){d.close();try{history.pushState({t:S.tab},'');}catch(x){}return;}const t=e.state&&e.state.t;if(t){popping=true;try{setTab(t);}finally{popping=false;}}});
+window.addEventListener('popstate',e=>{if($('top-progw').open){progStop();try{history.pushState({t:S.tab},'');}catch(x){}return;}const d=document.querySelector('dialog[open]');if(d){d.close();try{history.pushState({t:S.tab},'');}catch(x){}return;}const t=e.state&&e.state.t;if(t){popping=true;try{setTab(t);}finally{popping=false;}}});
 function goSec(el){if(!el||el.hidden)return;{const w=el.closest('#pv-a,#pv-m');if(w&&w.hidden)pView(w.id.slice(3));}const id=el.id,to=()=>{if(!el.isConnected&&id)el=$(id)||el;const b=document.querySelector('.res');return Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-(b?b.offsetHeight:0)-10));},y=scrollY;scrollTo({top:to(),behavior:'smooth'});setTimeout(()=>{if(Math.abs(scrollY-y)<4)scrollTo(0,to());},400);}
 let errT=0;
 function showErr(m){const e=$('top-err');if(!e)return;clearTimeout(errT);e.hidden=!m;e.innerHTML=m?`<span>⚠ ${esc(m)}</span>${/내 스펙 탭/.test(m)&&S.tab!=='r'?'<button class="b s" data-act="guide-go" data-v="r">내 스펙으로</button>':''}`:'';if(m)errT=setTimeout(()=>showErr(''),12000);}
