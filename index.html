@@ -2870,7 +2870,7 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-step]');if(!b)return;e.preventDefault();e.stopPropagation();const i=b.parentElement.querySelector('input');i.value=Math.max(0,(+i.value||0)+(+b.dataset.step));i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));},true);
 document.addEventListener('click',e=>{const d=e.target;if(!d||d.tagName!=='DIALOG'||!d.open)return;const q=d.getBoundingClientRect();if(e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom)return;
  if(['teamDlg','pasteDlg','photoDlg'].includes(d.id)&&[...d.querySelectorAll('textarea,input:not([type=file]):not([type=checkbox]),select')].some(x=>x.tagName==='SELECT'||(x.type==='number'?x.value!==x.defaultValue:x.value.trim())))return;
- if(d.id==='teamDlg')TM=null;d.close();});
+if(d.id==='top-progw')return;if(d.id==='teamDlg')TM=null;d.close();});
 {const cd=$('cellDlg');if(cd)cd.addEventListener('close',()=>{if(S.tab==='p')renderP();});}
 document.addEventListener('change',onField);
 
@@ -2919,11 +2919,12 @@ function drawBar(){const b=$('resbar');
 
 let busy=false,lastY=0,progEl=null,progT=null,progMsg='';
 const STOP={stop:true};let stopReq=false,progMax=0,progTok=0;
-{const dl=$('top-progw');Object.defineProperty(dl,'hidden',{get:()=>!dl.open,set:h=>{
-  if(h){if(dl.open)dl.close();return;}
+{const dl=$('top-progw');let want=false;Object.defineProperty(dl,'hidden',{get:()=>!dl.open,set:h=>{
+  want=!h;if(h){if(dl.open)dl.close();return;}
   progMax=0;progTok++;lastP=lastY=0;dl.classList.remove('nostop','bg');$('top-prog').style.width='0';$('top-prog-p').textContent='';$('top-prog-t').textContent='계산하는 중…';const b=$('top-stop');b.disabled=false;b.textContent='멈추기';
   if(dl.open)return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))a.blur();dl.showModal();}});
- dl.addEventListener('cancel',e=>{e.preventDefault();progStop();});}
+ dl.addEventListener('cancel',e=>{e.preventDefault();progStop();});
+ dl.addEventListener('close',()=>{if(want&&!dl.open)dl.showModal();});}
 function progStop(){const c=$('top-progw').classList;if(c.contains('nostop'))return;if(c.contains('bg')){$('top-progw').hidden=true;return;}stopReq=true;const b=$('top-stop');b.disabled=true;b.textContent='멈추는 중…';}
 async function withProg(msg,fn,bg){plProg(true,msg);const k=++progTok,dl=$('top-progw');dl.classList.add(bg?'bg':'nostop');if(bg)$('top-stop').textContent='닫고 기다리기';await painted();await painted();try{return await fn();}finally{if(k===progTok)plProg(false);}}
 window.withProg=withProg;
