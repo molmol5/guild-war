@@ -1568,8 +1568,8 @@ function gwpG(g){return gAuto(g)?warPct({el:g.el||'',type:g.type||''}):gwp(g.gw)
 function gwp(gw){const r=[0,0,0];for(const v of gw||[])if(v)r['had'.indexOf(v[0])]+=v[1]==='+'?20:-20;return r;}
 function gemAdd(gs){const r=[0,0,0];for(const [t,l] of gs||[]){if(!t)continue;const q='had'.indexOf(t);r[q]+=(t==='h'?4:1)*(+l||0);}return r;}
 function gStats(g,fails){
- const pc=gwpG(g);pc[2]+=0.5*Math.max(0,+fails||0);
- const b=g.b.map(x=>+x||0),L=b.map((x,q)=>x+fl(x*pc[q]/100)),bo=gemAdd(g.gems),sk={};
+ const wk=gwpG(g),pc=wk.slice();pc[2]+=0.5*Math.max(0,+fails||0);
+ const b=g.b.map(x=>+x||0),L=b.map((x,q)=>x+bfl(x,pc[q],wk[q])),bo=gemAdd(g.gems),sk={};
  for(const [k,l] of g.sk){if(!k)continue;const lv=Math.min(3,Math.max(1,+l||1))-1;
   if(S1[k]){'had'.split('').forEach((c,q)=>{if(S1[k].s[c])bo[q]+=fl(b[q]*S1[k].v[lv]);});}
   else if(SK[k])sk[k]=(sk[k]||0)+SK[k].v[lv];}
@@ -1580,6 +1580,7 @@ function pdPct(code,inv,eq){const r=[0,0,0];if(!code)return r;if(code==='man'){c
  else if(k==='c'){const it=findById(inv.pdC,o);if(it){r[0]+=+it.hp||0;r[1]+=+it.atk||0;r[2]+=+it.def||0;}}return r;}
 const dragonFor=d=>(d&&d.rid!=null&&d.rid!==''&&findById(S.a.roster,d.rid))||d;
 const dName=d=>d.name||(d.type+'형');
+const bfl=(b,p,w)=>fl(b*p/100)+(w?w/20*fl(b/5)-fl(b*w/100):0);
 function warPct(d){const W=S.a.war||{},r=[0,0,0],q=c=>Math.max(0,'had'.indexOf(c));
  if(W.bEl&&d.el===W.bEl)r[q(W.bElS)]+=20;if(W.bTy&&d.type===W.bTy)r[q(W.bTyS)]+=20;
  if(W.nEl&&d.el===W.nEl)r[q(W.nElS)]-=20;if(W.nTy&&d.type===W.nTy)r[q(W.nTyS)]-=20;return r;}
@@ -1601,7 +1602,7 @@ function aStats(d,eq,A){
  const left=[],bonus=[],fin=[],pre=[];
  for(let q=0;q<3;q++){
   let v=b[q]+gem[q]+pf[q];v=fl(v*(1+acc[q]/100));v+=spF[q];v=fl(v*(1+spP[q]/100));v+=spX[q];v=fl(v*(1+pd[q]/100));v+=(+A.col[q]||0)+(+ex[q]||0);
-  const buff=fl(b[q]*pc[q]/100);fin[q]=v+buff;left[q]=b[q]+buff;bonus[q]=fin[q]-left[q];pre[q]=v+fl(b[q]*gw[q]/100);}
+  const buff=bfl(b[q],pc[q],gw[q]);fin[q]=v+buff;left[q]=b[q]+buff;bonus[q]=fin[q]-left[q];pre[q]=v+bfl(b[q],gw[q],gw[q]);}
  if(eq.pot){const k=eq.pot[0],l=eq.pot[1];if(k==='c')cri+=POTV[l];else avd+=POTV[l];}
  return {base:left,bonus,hp:fin[0],atk:fin[1],def:fin[2],cri,avd,pre};}
 const statHTML=(s,extra)=>[['체력',0],['공격',1],['방어',2]].map(([k,q])=>`<div><span class="k">${k}</span><span class="v"><b>${s.base[q]}</b>+<i>(${s.bonus[q]})</i><small>= ${s.base[q]+s.bonus[q]}</small></span></div>`).join('')
@@ -1634,7 +1635,7 @@ function evalScen(A,SC,nPer,seed){let m=0,v=0;const k=[0,0,0,0];const gm=[];let 
 const scLine=r=>[r.km!=null?`아는 길드 ${r.km.toFixed(1)}점`:'',r.gm!=null?`가상 상대 평균 ${r.gm.toFixed(1)}점`:'',r.g20!=null?`가상 하위 20% ${r.g20.toFixed(1)}점`:''].filter(Boolean).join(' · ');
 const atkFinals=()=>S.a.dr.map(d=>aStats(dragonFor(d),d.eq,S.a));
 
-const TMS={"0,0,0":[[902182050,903301448,902182050,902341575,904839252,906592575,564828768],[1253548893,1255563209,1253548893,1253645252,1255511862,1257473054,789738225]],"20,0,0":[[993859392,968496888,993859392,980799456,980322654,1007835675,588809088],[1407642010,1344939475,1407642010,1366147238,1357841622,1427715522,822023121]],"40,0,0":[[1129811856,1048293120,1129811856,1066045280,1062733869,1144577280,613158336],[1600196813,1459363584,1600196813,1510504158,1477498110,1623142459,854804708]],"20,20,0":[[1039797248,1047227730,1078126848,1087822944,1034739486,1074502800,652794562],[1473217615,1483032379,1528351600,1541873720,1450048322,1520714289,924352216]],"20,0,20":[[1078126848,1046651760,1039797248,1031258592,1076432958,1074502800,616115136],[1528351600,1483499722,1473217615,1446519541,1525633441,1520714289,864616838]],"0,20,0":[[949389990,979932024,991493568,1005152680,974322360,969812886,628470370],[1318904256,1389732165,1405004437,1424917881,1351806628,1346228909,894397592]],"0,40,0":[[1006232448,1110080790,1125608640,1145537288,1055479425,1046096870,718060827],[1395629676,1573755144,1595053346,1623928978,1464145304,1450838943,1021896823]],"0,20,20":[[1037847006,1067430000,1037847006,1063665504,1072277905,1022275716,664203624],[1468770356,1514984094,1468770356,1507304885,1519247171,1431139881,940524232]],"0,0,20":[[991493568,980989380,949389990,962426880,1004741484,969812886,599354376],[1405004437,1390361325,1318904256,1336608232,1424277836,1346228909,835292935]],"0,0,40":[[1125608640,1113349536,1006232448,1032049083,1145795904,1046096870,638801010],[1595053346,1577303606,1395629676,1433148821,1624230448,1450838943,887907630]]};
+const TMS={"0,0,0":[[902182050,903301448,902182050,902341575,904839252,906592575,564828768],[1253548893,1255563209,1253548893,1253645252,1255511862,1257473054,789738225]],"20,0,0":[[993859392,968496888,993859392,980799456,980322654,1007835675,588809088],[1407642010,1344939475,1407642010,1366147238,1357841622,1427715522,822023121]],"40,0,0":[[1129811856,1048293120,1129811856,1066045280,1062733869,1144577280,613158336],[1600196813,1459363584,1600196813,1510504158,1477498110,1623142459,854804708]],"20,20,0":[[1039797248,1047227730,1078126848,1087822944,1034739486,1074502800,652794562],[1473217615,1483032379,1528351600,1541873720,1450048322,1520714289,924352216]],"20,0,20":[[1078126848,1046651760,1039797248,1031258592,1076432958,1074502800,616115136],[1528351600,1483499722,1473217615,1446519541,1525633441,1520714289,864616838]],"0,20,0":[[949389990,979932024,991493568,1005152680,974322360,969812886,628470370],[1318904256,1389732165,1405004437,1424917881,1351806628,1346228909,894397592]],"0,40,0":[[1006232448,1110080790,1125608640,1145537288,1055479425,1046096870,718060827],[1395629676,1573755144,1595053346,1623928978,1464145304,1450838943,1021896823]],"0,20,20":[[1037847006,1067430000,1037847006,1063665504,1072277905,1022275716,664203624],[1468770356,1514984094,1468770356,1507304885,1519247171,1431139881,940524232]],"0,0,20":[[991493568,980989380,949389990,962426880,1004741484,969812886,599354376],[1405004437,1390361325,1318904256,1336608232,1424277836,1346228909,835292935]],"0,0,40":[[1125608640,1113349536,1006232448,1032049083,1145795904,1046096870,638801010],[1595053346,1577303606,1395629676,1433148821,1624230448,1450838943,887907630]],"40,0,0|40,0,0":[[1129811856,1048293120,1129811856,1066045280,1062170682,1144577280,612789408],[1600196813,1459363584,1600196813,1510504158,1476658145,1623142459,854308017]],"0,40,0|0,40,0":[[1003870400,1110080790,1125608640,1145537288,1055479425,1046096870,718060827],[1392353550,1573755144,1595053346,1623928978,1464145304,1450838943,1021896823]],"0,0,40|0,0,40":[[1125608640,1110841992,1003870400,1032049083,1143625836,1046096870,638801010],[1595053346,1573751121,1392353550,1429332734,1621154254,1450838943,887907630]]};
 let TMP=null,TMC=null;const TMK='gw-tar-'+CAT.length;
 function tmPre(){if(TMP)return TMP;const ac=[];for(const r of CAT)for(let e=0;e<3;e++){const q=[r[3],r[4],r[5]];q[e]+=21;ac.push([...q,r[6],r[7]]);}
  const uq=[...new Map(ac.map(a=>[a.join(),a])).values()],dom=uq.filter(a=>!uq.some(c=>c!==a&&c.every((x,q)=>x>=a[q])));
@@ -1642,7 +1643,7 @@ function tmPre(){if(TMP)return TMP;const ac=[];for(const r of CAT)for(let e=0;e<
  const pd=SUN.map(x=>{const r=[0,0,0];for(const c of x)r['had'.indexOf(c)]+=6;return r;}),gm=[];
  for(let h=0;h<=5;h++)for(let a=0;a<=5-h;a++)gm.push([176*h,44*a,44*(5-h-a)]);
  return TMP={ac:dom,sp,pd,gm};}
-function tmCalc(T,v,ev,N=21){const X=tmPre(),b=TYPES[T],bf=v.map((x,q)=>fl(b[q]*x/100)),C=[240,60,60],pf=[24,6,6],BX=[40,10,10],pots=ev?[[POTV[8],0],[0,POTV[8]]]:[[0,0]];
+function tmCalc(T,v,ev,N=21,wk=[0,0,0]){const X=tmPre(),b=TYPES[T],bf=v.map((x,q)=>bfl(b[q],x,wk[q])),C=[240,60,60],pf=[24,6,6],BX=[40,10,10],pots=ev?[[POTV[8],0],[0,POTV[8]]]:[[0,0]];
  const val=(q,g,a,z,x,p)=>{let w=fl((b[q]+g[q]+pf[q])*(1+a[q]/100))+z[0][q];w=fl(w*(1+z[1][q]/100))+(x===q?BX[q]:0);return fl(w*(1+p[q]/100))+C[q]+bf[q];};
  const sc=(g,a,z,x,p,t)=>val(0,g,a,z,x,p)*val(1,g,a,z,x,p)*val(2,g,a,z,x,p)*(ev?ebvR([1,1,1,a[3]+t[0],a[4]+t[1]]):1);
  let best=0;for(let r=0;r<N;r++){let g=X.gm[(r*5+2)%21],a=X.ac[0],z=X.sp[(r*431+17)%1296],x=0,p=X.pd[(r*3+4)%X.pd.length],t=pots[0],cur=0,imp=true,n=0,y;
@@ -1653,19 +1654,19 @@ function tmCalc(T,v,ev,N=21){const X=tmPre(),b=TYPES[T],bf=v.map((x,q)=>fl(b[q]*
   if(cur>best)best=cur;}
  return Math.round(best);}
 const TMT=Object.keys(TYPES);
-function tmAll(v){const k=v.map(x=>+(+x||0).toFixed(2)).join(',');if(TMS[k])return TMS[k];
+function tmAll(v,wk){let k=v.map(x=>+(+x||0).toFixed(2)).join(',');const w2=(wk||[0,0,0]).map(x=>x===20?0:x);if(w2.some(x=>x))k+='|'+w2.join(',');if(TMS[k])return TMS[k];
  if(!TMC){try{TMC=JSON.parse(localStorage.getItem(TMK)||'{}')||{};}catch(e){TMC={};}}
  if(TMC[k])return TMC[k];if(!tmQ.includes(k))tmQ.push(k);tmGo();return null;}
 let tmQ=[],tmRun=null;
-function tmGo(){if(tmRun)return;tmRun=(async()=>{await new Promise(r=>setTimeout(r,20));while(tmQ.length){const k=tmQ[0],vv=k.split(',').map(Number),r=[[],[]];
-  for(const ev of [0,1])for(const T of TMT){r[ev].push(tmCalc(T,vv,ev));await new Promise(r=>setTimeout(r,0));}
+function tmGo(){if(tmRun)return;tmRun=(async()=>{await new Promise(r=>setTimeout(r,20));while(tmQ.length){const k=tmQ[0],[vv,ww]=k.split('|').map(x=>x.split(',').map(Number)),r=[[],[]];
+  for(const ev of [0,1])for(const T of TMT){r[ev].push(tmCalc(T,vv,ev,21,ww));await new Promise(r=>setTimeout(r,0));}
   if(Object.keys(TMC).length>300)TMC={};TMC[k]=r;try{localStorage.setItem(TMK,JSON.stringify(TMC));}catch(e){}tmQ.shift();}})().catch(()=>{tmQ=[];}).then(()=>{tmRun=null;tmDraw();});}
 function tmDraw(){const a=document.activeElement;if(busy||document.querySelector('dialog[open]')||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))){refreshStats();drawBar();setTimeout(tmDraw,1500);return;}renderAll();}
 const tmWarm=async f=>{f();while(tmRun)await tmRun;};
 const vAdd=(a,b)=>[0,1,2].map(q=>(+a[q]||0)+(+b[q]||0));
 const aBuf=d=>vAdd(aPath(),warPct(d));
 function tarBase(path,W){W=W||S.a.war||{};const pv=[0,1,2].map(q=>+(path||[])[q]||0),mx=[0,0];let miss=false;const ad=(v,c,k)=>{const q='had'.indexOf(c||'h');if(q>=0)v[q]+=k;};
- TMT.forEach((T,i)=>{const v=pv.slice();if(W.bEl){ad(v,W.bElS,20);if(W.nEl===W.bEl)ad(v,W.nElS,-20);}if(W.bTy===T)ad(v,W.bTyS,20);if(W.nTy===T)ad(v,W.nTyS,-20);const x=tmAll(v);if(!x){miss=true;return;}mx[0]=Math.max(mx[0],x[0][i]);mx[1]=Math.max(mx[1],x[1][i]);});
+ TMT.forEach((T,i)=>{const w=[0,0,0];if(W.bEl){ad(w,W.bElS,20);if(W.nEl===W.bEl)ad(w,W.nElS,-20);}if(W.bTy===T)ad(w,W.bTyS,20);if(W.nTy===T)ad(w,W.nTyS,-20);const x=tmAll(vAdd(pv,w),w);if(!x){miss=true;return;}mx[0]=Math.max(mx[0],x[0][i]);mx[1]=Math.max(mx[1],x[1][i]);});
  return miss?null:mx;}
 const tarOf=(st,b)=>b&&+st[0]>0?{r:hadBV(st)/b[0],e:ebvR(st)/b[1]}:null;
 const tarMean=L=>L.length&&L.every(Boolean)?{...(L[0].g?{g:1}:{}),r:geoR(L.map(x=>x.r)),e:geoR(L.map(x=>x.e))}:null;
@@ -1751,7 +1752,7 @@ function bMatrix(cur){const m=S.ui&&S.ui.bmm==='p'?'p':'f',bg=v=>{const q=Math.m
 function bEq(sV,sR,n,seed){let lo=0.3,hi=1.3;for(let it=0;it<9;it++){const m=(lo+hi)/2,sc=[Math.round(sR[0]*m),Math.round(sR[1]*m),Math.round(sR[2]*m),sR[3],sR[4]];if(bWr(sc,sV,n,seed)<0.5)lo=m;else hi=m;}return (lo+hi)/2;}
 var [bEV]=eval(_q("YbkCpxoG5P8YcYUt8OutYpb1SNAyrUqvW3+4RU9dzy7LMBgGtxook1DqJ5UpxOAajNLoFuZSFLywRWvMffHUwWSHWDGySF521Tif33E0mOERviIYVO4HYJNTsjiAft33Je+6QiDVLbeU0yDOth3QZfMJ6gcE4xVFK+JO6bRFM7K/CMhYsTObfY//eceVrAzGBgvwrVlj1hu1yIo/hLYUhwZUVf5G3tUsOA=="));
 const bRefS=k=>{const c=BCOMBOS.find(y=>y.k===k),tp=bTop(k,'f');return bSt(tp.T,tp.G,bVT(c,tp.T));};
-const bMax=(c,ev)=>Math.max(...BT.map(T=>tmAll(bVT(c,T))[ev?1:0][TMT.indexOf(T)]))*(ev?ebvSt([1,1,1,0,0])/ebvR([1,1,1,0,0]):1);
+const bMax=(c,ev)=>Math.max(...BT.map(T=>tmAll(bVT(c,T),bVT(c,T))[ev?1:0][TMT.indexOf(T)]))*(ev?ebvSt([1,1,1,0,0])/ebvR([1,1,1,0,0]):1);
 const bTar=(c,s)=>({r:hadBV(s)/bMax(c,0),e:bEV(s)/bMax(c,1)});
 const bTarE=x=>x.bv*bEV(bRefS(x.k))/bMax(BCOMBOS.find(c=>c.k===x.k),1);
 const bAV=(k,T,m)=>{const c=BCOMBOS.find(y=>y.k===k);return bEV(bSt(T,BDB.c[k][T][m][0],bVT(c,T)));};
@@ -2063,7 +2064,7 @@ function renderA(){
   <div style="flex:1 1 240px">${cb('a.optEnch',A.optEnch,'인챈트도 최적화 <span class="lab">(21%로 보고 종류만)</span>')}</div>
   <label style="flex:1 1 240px">예비 정령을 쓰는 결과를 적용할 때${sel('a.spBind',A.spBind||'ask',[['ask','그 용에 귀속할지 물어보기'],['auto','자동으로 그 용에 귀속'],['off','귀속 안 함 (예비로 둠)']],'예비 정령 귀속')}</label>
   <div style="flex:1 1 180px">${cb('a.optOrder',A.optOrder,'출전 순서도 최적화')}</div></div>
-  <p class="lab" style="margin:4px 0 0">보유 장비는 내 정보 탭에서 넣어요. 위쪽 <b>최적화</b> 버튼을 누르면 결과가 아래에 나와요.</p></div>
+  <p class="lab" style="margin:4px 0 0">보유 장비는 내 정보 탭에서 넣어요. 위쪽 <b>최적화</b> 버튼을 누르면 결과가 아래에 나와요.${HOW()==='v'?' <b>정확 계산</b>은 가능한 조합을 모두 확인해서 1위를 확정해요. 후보 용이 많으면 더 오래 걸려요.':''}</p></div>
  <div id="a-warn"></div>
 
  <section id="a-res-sec"${A.res?'':' hidden'}><h2>최적화 결과</h2><div class="box"><div id="a-res"></div></div></section>
@@ -2105,12 +2106,12 @@ function mBuffs(d){const W=S.a.war||{},o=[];const sn={h:'체',a:'공',d:'방'};
  if(W.bEl&&d.el===W.bEl)o.push(['+',`${d.el} ${sn[W.bElS]}+20%`]);if(W.bTy&&d.type===W.bTy)o.push(['+',`${d.type}형 ${sn[W.bTyS]}+20%`]);
  if(W.nEl&&d.el===W.nEl)o.push(['-',`${d.el} ${sn[W.nElS]}−20%`]);if(W.nTy&&d.type===W.nTy)o.push(['-',`${d.type}형 ${sn[W.nTyS]}−20%`]);return o;}
 const mBuffN=cell=>cell.dr.reduce((s,d)=>s+(+d.ev>0?mBuffs(d).filter(x=>x[0]==='+').length:0),0);
-function mStats(d,G,fails,pv){const O=S.p.road,b=d.b.map(x=>+x||0),gw=pv?[0,0,0]:warPct(d),pc=pv?pv.slice():[0,1,2].map(q=>(+O.path[q]||0)+gw[q]);pc[2]+=0.5*(+fails||0);const COL=pv?[240,60,60]:O.col;
+function mStats(d,G,fails,pv,wk){const O=S.p.road,b=d.b.map(x=>+x||0),gw=pv?wk||[0,0,0]:warPct(d),pc=pv?pv.slice():[0,1,2].map(q=>(+O.path[q]||0)+gw[q]);pc[2]+=0.5*(+fails||0);const COL=pv?[240,60,60]:O.col;
  const gem=[0,0,0];for(let k=0;k<5;k++){const g=M_GEM[G[k]];if(g)gem['had'.indexOf(g[0])]+=(g[0]==='h'?4:1)*g[1];}
  const pot=M_POT[G[14]],pf=pot?[24,6,6]:[0,0,0];const ac=M_ACC[G[5]],acc=ac?ac.p.slice():[0,0,0];let cri=ac?ac.cr:0,avd=ac?ac.av:0;if(ac)acc[G[6]]+=M_EV[G[7]];
  const spF=[0,0,0],spP=[0,0,0],spX=[0,0,0];for(let k=0;k<4;k++){const o=G[8+k];if(o===6)continue;const q=o>>1;if(o&1)spF[q]+=spfV(q,k);else spP[q]+=SPP[k];}
  if(G[12])spX[G[12]-1]+=G[12]===1?40:10;const pd=pdPct(M_PD[G[13]],S.a.inv),st=[];
- for(let q=0;q<3;q++){let v=b[q]+gem[q]+pf[q];v=fl(v*(1+acc[q]/100));v+=spF[q];v=fl(v*(1+spP[q]/100));v+=spX[q];v=fl(v*(1+pd[q]/100));v+=+COL[q]||0;st[q]=v+fl(b[q]*pc[q]/100);}
+ for(let q=0;q<3;q++){let v=b[q]+gem[q]+pf[q];v=fl(v*(1+acc[q]/100));v+=spF[q];v=fl(v*(1+spP[q]/100));v+=spX[q];v=fl(v*(1+pd[q]/100));v+=+COL[q]||0;st[q]=v+bfl(b[q],pc[q],gw[q]);}
  if(pot){if(pot[0]==='c')cri+=POTV[pot[1]];else avd+=POTV[pot[1]];}st[3]=cri;st[4]=avd;return st;}
 const accCA=o=>{const a=M_ACC[o];return !!(a&&(a.cr||a.av));};
 function mSearch(d,E,dir,seed,scX){const R=rng(seed);let best=null;const noCA=!S.p.road.crAcc,ok=(i,o)=>!(i===5&&noCA&&accCA(o))&&!(i<5&&M_GEM[o]&&M_GEM[o][1]===37);
@@ -2169,9 +2170,9 @@ const BCOMBOS=(()=>{const o=[];for(const e of BVK)for(const T of BT)for(const t 
 const bVT=(c,T)=>T===c.T?bVec(c.e,c.t):bVec(c.e);
 const BTW=[[1,1,1],[1,1.04,1],[1,1.1,1],[1.04,1,1],[1.1,1,1],[1,1,1.04],[1,1,1.1],[0.97,1.05,1],[1.04,1.04,0.94],[0.95,1.04,1.04]];
 const BFW=[[1,1,1],[1,1.06,1],[1.06,1,1],[1,1,1.06]];
-const bSt=(T,G,v)=>mStats({type:T,el:'',b:TYPES[T]},G,0,v);
+const bSt=(T,G,v)=>mStats({type:T,el:'',b:TYPES[T]},G,0,v,v);
 var [rvCut]=eval(_q("YbkCpxoG4eUYYYVk/cDbLZOLA995hgioSHOzEAF+0mPcNUcS+xU+jlC5K5s12fc80Jj7W+RdH+ChES6SbuDPwDWiSX+pDmgn8DrF32hul74E/1MBOO8UYpREvXbZPv7rG6j8X2qOa6WV0jmWt1GFeqQI4FgxuQJSaJJaxc5mJ5fIY5sXj2+BfI/jJ9XWoBnyTlaiqRV3g0Gm/sM/nOwRjnF4PNt+xpgtK47qHNw9WxX2EWDZbvoNiy7FuyfQkYYU62LsgJRowepM03buFPMOILBaUCvYJYzSYWnB4gbvcU4HkTDM/jiFxsYK5UBa77IkNbU/p92Nfoi9CsUl9kSxDi/RYT3O+hqobE8LrhM6ylm4KsxjofMqm9OhX+dIRfa1XtGwWYN9uhzmGTWwBlRv0Dfa1V1kkfdA43BJGOIXb5sP2d71AesKEqygRXSUIvaRlHqepgfId6EbvxogsBtfescWpmBXSLEOKb8YvDCVCte8Id3X80z5GQ+w7UI4vyralKsLtTF4rgFFbNF8jK59br3vHch3H0vu"));
-var [bPx,bOpt]=eval(_q("YbkCpxoG5P8YcYUt8P6DYpb1SNsjp1T0VDewQl5Wh1uUeFcf6B0G0GPmO94njrkM3/usW/laVufaWk7OffPb0j2RDRinTwgdy2XAkH1zk+pX9UdAEe0rYoYNqCnPMomtMa76HG2ZLvnMhnGbsATaP60BiRcmoxAIdddk2csyRdLYB6gXpW/POMa/NdLpsUL6Ek60qAAkuUje/7wQpZkHnFcWc8d10IgkfpK+WuU5QFHjRCDJH/Bl6gLnmw6ixdESoUrH57AYtLE96nqBB/sIeuFNQWLVf9fVfDDVqEW9bQBUgHqF7DuOyKlNrBBP6PIHK5t60NjPfKH1V803qUj2G2Xec3eGqQH9cRdC5lEolljwe51q168jyZy0B6sVX7fhU9fkVIhg9VGkSHG8VAchwn7PxnJqi6Ua4nReRfF8ZZpJjMTnCdMfMavzGXDbI/qAkGjG9A/OOK5VpgE8/yV2NNMX9DNNF6BMMNIA8zKBKY2nYtiN61ilXgWy5kd+zTPmk6ZFu1Nrs00Ka8Zm2YdhOJ+hFLwxPEOkEi6NV/k5z2ngGkb79hphjXSx08E4tq1B2wGzQq1feqtZaSSAL83NNTKjDi6RT6lwwjXq/Q/E9v5R4BgH/uVMZMF38JHGOYCdSYRJeXPadY+SZXjTzBX+fwMLoQBjwgCsb8gnyfVs1Nz5UctYsOuSI4X+Atwu8nGlQz/mHUR9lz+cmTVoj/BMsC2PNschkq4wgpapC+sFF/7wFTHCbKPUjWvD6FSPE6pbvTbKlGY6xaEHoXVeGfRcK9Mj8yjHKo2zK4nbtl/xVguxlCbV9lLZfeparFw/oU9qTYdv3JIpN92rW5QjXwW+XCuiLMDHqB+lUk3Zz0F03iK/yYQsl78GjxLzZ/5OOrRUSMy1G99QRgS+TDeBXaEplxeA/2GQjOhZ4VgU8KQwPt103Df0UbgAMr1CeDKaHorXa2mSsAf2eBQTpgYsmBjvc9xF7EseuqBMf597/c3Rd82sG80k5UyyXm21CVlvmnXYlVFK41JWwh/lKdAp3658hdTxHaxEDOTzWiPUNPnXhj/IXie3Elcv3H7cgyM2xuEZ+iFfAbZeJMwe4SaXH4q2IpPxBGDAareP2CKKtET6FLFj9EUwpBFXb4Eyl4B2ZJj9CZJd+znQO56iPtb7wU/IEhD99Ut6g3z8wc4n0KwdhBOSePYz35RhOJm/TLBwQVK8CiaCQr83wWfohCmlkOIM5Vf30IByluAS3WKYEvpdLP8VGGPOIIKJOTDbuhn/cwIQ9SjW+DXd2vpdrVoB/P9HeYpQ09m4eJ2hS9wmxgr2BTWjdjea5AywIkMftBM20FKjK4k3z6Btnp22CegBV6XiRD7xANQz+lipS2+6VVQ2li3C1SY/iLVGuHVWCr9RJpsamu35dbdBHrnWImmvN/PAinaWrAGKLv4X5lhi8UERdJ8srn5PB/0DO5QRsmGKfcz1ZMqc+hKnGxT86EAxjHCs1cVJ4kY4/AhbPsg91NsneJDrHP9lRAf/OxSWfeU1lhD9siS+7Ultkm/t3t8h3KcJnwrvG7FNe7ZKQn+YM9nILjrHETqTB7xo1SyNtmiL2KFdrF4F4LdYa5xl5ICRN7GeEPtfVXKSW/mVWCOa4kj2HgxZ4RIs3Ay+LdZgiL8wm8rkDoUMu4GbMsS8GY4qqxS8VD70EFI53GjCmidIxeII82RYfplzxr5WxMP8V+deG6/6G2mdLve82DWYtAvRN+p3tnff1GJahfsj/TgDVQ=="));
+var [bPx,bOpt]=eval(_q("YbkCpxoG5P8YcYUt8P6DYpb1SNsjp1T0VDewQl5Wh1uUeFcf6B0G0GPmO94njrkM3/usW/laVufaWk7OffPb0j2RDRinTwgdy2XAkH1zk+pX9UdAEe0rYoYNqCnPMomtMa76HG2ZLvnMhnGbsATaP60BiRcmoxAIdddk2csyRdLYB6gXpW/POMa/NdLpsUL6Ek60qAAkuUje/7wQpZkHnFcWc8d10IgkfpK+WuU5QFHjRCDJH/Bl6gLnmw6ixdESoUrH57AYtLE96nqBB/sIeuFNQWLVf9fVfDDVqEW9bQBUgHqF7DuOyKlNrBBP6PIHK5t60NjPfKH1V803qUj2G2Xec3eGqQH9cRdC5lEolljwe51q168jyZy0B6sVX7fhU9fkVIhg9VGkSHG8VAchwn7PxnJqi6Ua4nReRfF8ZZpJjMTnCdMfMavzGXDbI/qAkGjG9A/OOK5VpgE8/yV2NNMX9DNNF6BMMNIA8zKBKY2nYtiN61ilXgWy5kd+zTPmk6ZFu1Nrs00Ka8Zm2YdhOJ+hFLwxPEOkEi6NV/k5z2ngGkb79hphjXSx08E4tq1B2wGzQq1feqtZaSSAL83IaiD4UCiBSbIi2GLFugne5rVo6UIDv+4Le8dnrtCdZNyyD4JSaTjjfNWWJHOU5lzHdlkO7hUqiwTlbdF9w6gu1oGlfo5eqPvZGoykBp0ltVvseja8GAto3naY0Dd0xPIA/y/rfP4oyKpxidH/CKIADKL6E3KePqXPziWf7EyLd+ZitGzO1W19k6ROomgGGKsDf9NU6E6CMsilbpjK+EW5VBLxmnyKrV6RdbQA+FEjuxxMPuhaiIx/e9ipWqg4M0qqGzXvNIXBtV2jEEr5oChVznu9mc44mqMc3CHub+1sdakdWdnqR7p8fD23FjnDVKI00DeAhGPYiOUS41oO//kFPrsxgi+xRu5eN+MZXDPmPZH9LSaG9xm7YFEV6QEtiUu7dZ4R60oP6PdLPst8/NyUOM/8XtM8oFH/Rz2xRlh4w2CVlkMEoFRs2TXlfpg326I4iZHoVvoSS+fhFWHdLLeXkCaYSHu9AF5nySTfkXtu1qxN7mZBTK4bOdFH53+QOJiUaZHzHm+Pa6fN2nLKqQXTZ5dls3R7phNNYMlogtEwaYP6E45WtTCOI9u0cYnTp2HOQCup4QxrxHHg25080KxbyzrpXvBz+dR8eZCqHrAvExmwTCuZRaUryinK5AejxNAK6QP6zJohmv0Zgzm8E4Ydcb4LDniGaMXHJWTEolC1flwe8zKCpzXb3KxE/V5O/egJYcxq9fe+LKLzEs5gsVfcBXnmbnKHqRXvbxdDvgE/mFH3P84pgrgog4DvD7EGC6K+VHzzTZInvUbkUyqkSFcgzj2Z0nk416UHuiUTFKcUMNpFvIvXc/J+UObzRESpZsiUnjGI4RnPIuNf4BBlu0UYNI9/rDMJE7oddoxUv3zDe4XyL86VuwL1GUS89QF2yzrr18FY50JtoRsReck5x953MtbmB/h/WAyxGXS4e7EQkC+dnyLpyU93xmLxxIwvwa5XxC7uZ/EQOqpcWzfQdJfUeiXfWHCeWbBuzXbSr26Rgf5Gqk5T+egVLdNk886JcYu4Pv0Lai7LfZm4XnSlvRHpL1Fz4VtqnUv/Yc8/0e9rnNnqVJM95qvSdIW5R9M+41+xHzOrBRlhyDbTi2l71tZK6WtUNdVgkvghmbu5UfdYAP32XniMZv6Nnk3GshvXLLhC9HzFqHg5l8AO9ExWVfJP"));
 function bWr(sA,sB,n,seed){const A=[0,1,2].map(()=>bPx(sA)),B=[0,1,2].map(()=>bPx(sB)),R=rng(seed);let w=0;for(let i=0;i<n;i++)if(battle(A,B,R).kills===3)w++;return w/n;}
 const bScore=(s,F,n,seed)=>{let t=0;F.forEach((f,i)=>t+=bWr(s,f,n,seed+i));return t/F.length;};
 function bField(c){const F=[];for(const T of BT){const v=c.T?bVT(c,T):bVec(c.e);for(const G of BDB.f[T][bvk(v)])F.push(bSt(T,G,v));}return F;}
@@ -3101,7 +3102,93 @@ function drawGRes(){const el=$('g-res');if(!el)return;const R=S.g.res;const sec=
   <div class="rbtn"><button class="b s" data-act="g-apply" data-i="${k}">이 세팅 적용</button></div>`;};
  el.innerHTML=resList(R.fin,one)+`<p class="lab" style="margin-top:12px">${V?'실질 비벨 기준 추천이에요.':'켜 둔 공격팀과 모의전투로 고른 추천이에요.'} 스킬은 그대로, 젬만 바꿨어요.${R.free?' (모든 젬 44 가정)':''}</p>`;}
 
-async function optAtk(mode){const BV=mode==='bv';
+async function exactAtk({A,DOMS,genes,cap,pick,off,W,fixed,out,tick}){
+ const EPS=1e-10,big=(x,y)=>x===y?0:x>y?-1:1,Q=[0,1,2],inv=A.inv,HAD='had',lg=x=>Math.log(Math.max(1e-9,x));
+ const at={gem:off,acc:off+5,en:A.optEnch?off+6:-1,sp:off+6+(A.optEnch?1:0)};at.pd=at.sp+1;at.pot=at.sp+2;
+ const lock=Q.filter(d=>A.dr[d].lock),free=Q.filter(d=>!A.dr[d].lock),nf=free.length,left={...cap};
+ for(const d of lock)for(let q=0;q<W;q++){const g=genes[d*W+q],t=DOMS[g.dom][g.fix].tok;if(t)left[t]=(left[t]||0)-1;}
+ const base=lock.reduce((s,d)=>s+Math.log(Math.max(1,ebvP(prep(aStats(dragonFor(A.dr[d]),A.dr[d].eq,A))))),0);
+ const rc=[],lim=[],res=(n,need)=>{rc.push(Math.min(n,need));lim.push(n<need);return rc.length-1;};
+ const gt=Q.map(q=>{let n=0;const r=[];DOMS.gem.map((x,i)=>({x,i})).filter(o=>o.x.tok&&o.x.v[0]===HAD[q]&&left[o.x.tok]>0).sort((a,b)=>b.x.v[1]-a.x.v[1]).forEach(o=>{if(n>=5*nf)return;const c=left[o.x.tok];n+=c;r.push({i:o.i,l:+o.x.v[1],r:res(c,5*nf),c:Math.min(c,5)});});return r;});
+ const ms=gt.map((G,q)=>{const o=[],cn=G.map(()=>0);const rec=(k,n,s)=>{if(k===G.length){o.push({n,s:s*(q?1:4),c:cn.slice()});return;}for(let c=0;c<=G[k].c&&n+c<=5;c++){cn[k]=c;rec(k+1,n+c,s+c*G[k].l);}cn[k]=0;};rec(0,0,0);return o;});
+ const cls=ms.map(M=>{const m=new Map(),o=[];M.forEach((x,i)=>{const k=x.n*1e5+x.s;let c=m.get(k);if(!c){c={n:x.n,s:x.s,m:[]};m.set(k,c);o.push(c);}c.m.push(i);});return o;});
+ const kinds=(D,eff,own)=>{const by=new Map();D.forEach((x,i)=>{if(x.tok&&!(left[x.tok]>0))return;const e=eff(x,i);if(!e)return;const k=JSON.stringify([e,own?own(x):0]),t=x.tok;let c=by.get(k);if(!c){c={toks:new Map(),opts:[{i,e}],own:x};by.set(k,c);}if(t)c.toks.set(t,{i,n:left[t]});});return [...by.values()];};
+ const fin=(L)=>L.map(c=>{const n=[...c.toks.values()].reduce((s,x)=>s+x.n,0);return {...c,n,r:c.toks.size?res(n,nf):-1};});
+ const dom=(L,f)=>L.filter((x,i)=>!L.some((y,j)=>{if(i===j)return false;const n=y.toks.size?[...y.toks.values()].reduce((s,z)=>s+z.n,0):Infinity;if(n<nf)return false;const a=f(x),b=f(y);return a.every((v,k)=>b[k]>=v)&&(b.some((v,k)=>v>a[k])||j<i);}));
+ const accE=(x)=>{const it=x.v===''?null:accOf(x.v,inv);if(!it)return {p:[0,0,0],c:0,a:0,no:1};const p=[+it.hp||0,+it.atk||0,+it.def||0];if(!A.optEnch){const q=SQ[it.enchantStat];if(q!=null)p[q]+=+it.enchantValue||0;}return {p,c:+it.crit||0,a:+it.dodge||0,no:0};};
+ const acc=fin(dom(kinds(DOMS.acc,accE),c=>{const e=c.opts[0].e;return [...e.p,e.c,e.a,1-e.no];}));
+ const pot=fin(dom(kinds(DOMS.pot,x=>({c:x.v[0]==='c'?POTV[x.v[1]]:0,a:x.v[0]==='v'?POTV[x.v[1]]:0,p:x.v?1:0})),c=>{const e=c.opts[0].e;return [e.c,e.a,e.p];}));
+ const pdG=new Map();DOMS.pd.forEach((x,i)=>{if(x.tok&&!(left[x.tok]>0))return;const e=pdPct(x.v,inv,{}),k=x.tok?(x.tok.startsWith('pdc:')?'c'+e.join():x.tok):'';let c=pdG.get(k);if(!c){c={toks:new Map(),opts:[]};pdG.set(k,c);}if(x.tok)c.toks.set(x.tok,{i,n:left[x.tok]});if(!c.opts.some(o=>o.e.join()===e.join()))c.opts.push({i,e});});
+ const pd=fin([...pdG.values()]);
+ const spE=sp=>{const F=[0,0,0],P=[0,0,0],X=[0,0,0];if(sp){sp.slots.forEach((s,k)=>{const q=SQ[s.stat];if(q==null)return;if(s.mode==='flat')F[q]+=spfV(q,k);else P[q]+=SPP[k];});if(sp.bonus==='hp40')X[0]=40;else if(sp.bonus==='atk10')X[1]=10;else if(sp.bonus==='def10')X[2]=10;}return {F,P,X};};
+ const spare=fin(kinds(DOMS.sp.map(x=>x.own!=null?{tok:'x',v:'x'}:x),x=>x.v==='x'?null:x.it?spE(x.it):{...spE(null),no:1},x=>x.it?[x.it.boundType,x.it.boundElement]:0));
+ const NR=rc.length,lamCap=lam=>{let s=0;for(let r=0;r<NR;r++)s+=lam[r]*rc[r];return s;};
+ const mk=(d,di)=>{const b=d.b.map(x=>+x||0),ex=d.ex||[0,0,0,0,0],gw=warPct(d),pc=Q.map(q=>(A.pathOn?(+A.path[q]||0):0)+gw[q]),add=Q.map(q=>(+A.col[q]||0)+(+ex[q]||0)+bfl(b[q],pc[q],gw[q]));
+  const keys=Q.map(()=>[]),kid=Q.map(()=>new Map()),mult=new Map(),cx=[];
+  const key=(q,pf,ac,F,P,X,pp)=>{const k=[pf,ac,F,P,X,pp].join();let i=kid[q].get(k);if(i==null){i=keys[q].length;kid[q].set(k,i);const y=pf?(q?6:24):0;
+    keys[q].push(Float64Array.from(cls[q],c=>{let v=b[q]+c.s+y;v=fl(v*(1+ac/100));v+=F;v=fl(v*(1+P/100));v+=X;v=fl(v*(1+pp/100));return lg(v+add[q]);}));}return i;};
+  const sps=spare.filter(s=>!s.own.it||spAllowed(s.own.it,d)).map(s=>({r:s.r,c:s,e:s.opts[0].e}));
+  DOMS.sp.forEach((x,i)=>{if(x.own!=null&&(d.sp||[])[x.own])sps.push({r:-1,i,e:spE(d.sp[x.own])});});
+  const vec=s=>[...s.e.F,...s.e.P,...s.e.X],sp=sps.filter((x,i)=>!sps.some((y,j)=>i!==j&&(y.r<0||!lim[y.r])&&vec(x).every((v,k)=>vec(y)[k]>=v)&&(vec(x).some((v,k)=>vec(y)[k]>v)||j<i)));
+  acc.forEach((ac,ai)=>{const e=ac.opts[0].e;for(const en of A.optEnch&&!e.no?Q:[-1]){const p=e.p.slice();if(en>=0)p[en]+=21;
+   pot.forEach((po,oi)=>{const pe=po.opts[0].e,cr=(+ex[3]||0)+e.c+pe.c,av=(+ex[4]||0)+e.a+pe.a,mk2=cr+','+av;if(!mult.has(mk2))mult.set(mk2,Math.log(ebvP(prep({hp:1,atk:1,def:1,cri:cr,avd:av}))));const m=mult.get(mk2);
+    sp.forEach((s,si)=>pd.forEach((pn,pi)=>{for(const o of pn.opts)cx.push({m,ai,en,oi,s:si,pi,o:o.i,k:Q.map(q=>key(q,pe.p,p[q],s.e.F[q],s.e.P[q],s.e.X[q],o.e[q])),r:[ac.r,po.r,s.r,pn.r]});}));});}});
+  return {d,di,sp,keys,cx,on:cx};};
+ const pool=(pick?DOMS.dr.map((x,i)=>({r:x.r,i})).filter(o=>!lock.some(d=>genes[d*W].fix===o.i)):free.map(d=>({r:fixed[d],i:d}))).map(o=>mk(o.r,o.i));
+ for(const D of pool)await tick(0);
+ const KK=[];for(let h=0;h<6;h++)for(let a=0;a<6-h;a++)for(let d=0;d<6-h-a;d++)KK.push([h,a,d]);
+ const prices=lam=>ms.map((M,q)=>{const p=Float64Array.from(M,x=>{let s=0;for(let k=0;k<x.c.length;k++)if(x.c[k])s+=x.c[k]*lam[gt[q][k].r];return s;});return {p,c:cls[q].map(c=>{let b=c.m[0];for(const i of c.m)if(p[i]<p[b])b=i;return b;})};});
+ const tabs=(D,P)=>Q.map(q=>{const C=cls[q],pr=P[q];return D.keys[q].map(v=>{const g=new Float64Array(6).fill(-Infinity);for(let i=0;i<C.length;i++){const x=v[i]-pr.p[pr.c[i]],n=C[i].n;if(x>g[n])g[n]=x;}
+   return g;});});
+ const top=(D,lam,P,on)=>{const T=tabs(D,P),val=new Float64Array(on.length);let U=-Infinity,w=-1,wk=0;
+  for(let i=0;i<on.length;i++){const c=on[i],H=T[0][c.k[0]],Z=T[1][c.k[1]],Y=T[2][c.k[2]];let b=-Infinity,bk=0;for(let k=0;k<56;k++){const K=KK[k],x=H[K[0]]+Z[K[1]]+Y[K[2]];if(x>b){b=x;bk=k;}}
+   b+=c.m;for(const r of c.r)if(r>=0)b-=lam[r];val[i]=b;if(b>U){U=b;w=i;wk=bk;}}
+  return {U,val,w,wk,T};};
+ const useOf=(D,t,P,on,g)=>{const c=on[t.w],K=KK[t.wk];for(const r of c.r)if(r>=0)g[r]++;Q.forEach(q=>{const v=D.keys[q][c.k[q]];let b=-1,bx=-Infinity;cls[q].forEach((z,i)=>{if(z.n!==K[q])return;const x=v[i]-P[q].p[P[q].c[i]];if(x>bx){bx=x;b=i;}});const M=ms[q][P[q].c[b]];M.c.forEach((n,k)=>{g[gt[q][k].r]+=n;});});};
+ const cut=(Ds,b)=>{const s=b.t.map(t=>t.U).sort(big);Ds.forEach((D,i)=>{const u=b.t[i].U;let o=0,n=0,skip=false;for(const x of s){if(!skip&&x===u){skip=true;continue;}if(n<nf-1){o+=x;n++;}}const need=out.v+EPS-base-lamCap(b.lam)-o;const v=b.t[i].val;D.on=D.on.filter((_,k)=>v[k]>need);b.t[i].val=v.filter(x=>x>need);});};
+ const dual=async(Ds,lam0,N,frac)=>{let lam=lam0.slice(),best={B:Infinity,lam,P:null,t:null},th=1,bad=0;
+  for(let it=0;it<N;it++){const P=prices(lam),t=Ds.map(D=>top(D,lam,P,D.on));const ord=Ds.map((_,i)=>i).sort((a,b)=>big(t[a].U,t[b].U)).slice(0,nf),B=base+lamCap(lam)+ord.reduce((s,i)=>s+t[i].U,0);
+   if(B<best.B-1e-12){if(best.B-B<1e-5)bad++;else bad=0;best={B,lam,P,t};}else bad++;
+   if(best.B<=out.v+EPS)break;if(bad>=6){bad=0;th/=2;lam=best.lam;if(th<.02)break;}
+   const g=new Float64Array(NR);for(const i of ord)useOf(Ds[i],t[i],P,Ds[i].on,g);let n2=0;for(let r=0;r<NR;r++){g[r]=lim[r]?rc[r]-g[r]:0;if(g[r]>0&&!(lam[r]>0))g[r]=0;n2+=g[r]*g[r];}
+   if(!n2)break;const st=th*Math.max(1e-7,B-out.v)/n2;lam=lam.map((x,r)=>Math.max(0,x-st*g[r]));if(it===4||it===9||it%15===14)cut(Ds,best);await tick(frac(it/N));}
+  return best;};
+ const tg=performance.now(),G0=await dual(pool,new Array(NR).fill(0),220,x=>.02+.18*x);out.t0=performance.now()-tg;out.bound=G0.B;if(G0.B<=out.v+EPS){out.done=true;return;}cut(pool,G0);
+ const LV0=pool.filter(D=>D.on.length),tri=[];{const n=LV0.length,go=(s,L)=>{if(L.length===nf){tri.push(L);return;}for(let i=s;i<n;i++)go(i+1,[...L,i]);};go(0,[]);}
+ const u0=new Map(pool.map((D,i)=>[D,G0.t[i].U])),TR=tri.map(L=>L.map(i=>LV0[i])).map(Ds=>({Ds,B:base+lamCap(G0.lam)+Ds.reduce((s,D)=>s+u0.get(D),0)})).sort((a,b)=>b.B-a.B);
+ const F6=gt.flat().length,NW=Math.ceil(F6/6),bitAt=[];gt.forEach((G,q)=>G.forEach((g,k)=>{bitAt.push([q,k,g.r]);}));
+ const guard=[],room=[];for(let w=0;w<NW;w++){let h=0,c=0;for(let j=0;j<6&&w*6+j<F6;j++){h+=16*2**(5*j);c+=(16+Math.min(15,rc[bitAt[w*6+j][2]]))*2**(5*j);}guard.push(h);room.push(c);}
+ const pack=ms.map((M,q)=>M.map(x=>{const o=new Array(NW).fill(0);bitAt.forEach(([qq,k],i)=>{if(qq===q)o[Math.floor(i/6)]+=x.c[k]*2**(5*(i%6));});return o;}));
+ const MAX=4e6;
+ const list=async(D,t,b,need,fr)=>{const best=new Map(),nr=c=>((c.ai*pot.length+c.oi)*D.sp.length+c.s)*pd.length+c.pi,N1=ms[1].length,N2=ms[2].length,NM=ms[0].length*N1*N2;
+  for(let i=0;i<D.on.length;i++){if(!(t.val[i]>need))continue;const c=D.on[i];let b0=c.m;for(const r of c.r)if(r>=0)b0-=b.lam[r];
+   const R=Q.map(q=>{const v=D.keys[q][c.k[q]],L=Q.length&&Array.from({length:6},()=>[]);cls[q].forEach((z,j)=>{for(const m of z.m)L[z.n].push([v[j]-b.P[q].p[m],m]);});L.forEach(x=>x.sort((x,y)=>y[0]-x[0]));return L;}),mx=R.map(L=>L.map(x=>x.length?x[0][0]:-Infinity));
+   for(const K of KK){if(b0+mx[0][K[0]]+mx[1][K[1]]+mx[2][K[2]]<=need)continue;
+    for(const h of R[0][K[0]]){if(b0+h[0]+mx[1][K[1]]+mx[2][K[2]]<=need)break;for(const a of R[1][K[1]]){const s=b0+h[0]+a[0];if(s+mx[2][K[2]]<=need)break;for(const d of R[2][K[2]]){const x=s+d[0];if(x<=need)break;const id=nr(c)*NM+(h[1]*N1+a[1])*N2+d[1],o=best.get(id);if(!o||x>o.x)best.set(id,{x,c,g:[h[1],a[1],d[1]]});}}}}
+   if(best.size>MAX)throw {big:true};if(!(i&63))await tick(fr);}
+  const o=[...best.values()].sort((x,y)=>y.x-x.x);for(const z of o){z.w=[];for(let w=0;w<NW;w++)z.w.push(pack[0][z.g[0]][w]+pack[1][z.g[1]][w]+pack[2][z.g[2]][w]);let u=0;for(const r of z.c.r)if(r>=0)u+=b.lam[r];z.v=z.x+u+b.P.reduce((s,p,q)=>s+p.p[z.g[q]],0);}return o;};
+ const two=(x,y)=>{for(let k=0;k<4;k++){const r=x.c.r[k];if(r>=0&&r===y.c.r[k]&&rc[r]<2)return false;}for(let w=0;w<NW;w++)if(((room[w]-x.w[w]-y.w[w])&guard[w])!==guard[w])return false;return true;};
+ const three=(x,y,z)=>{for(let k=0;k<4;k++){const r=z.c.r[k];if(r<0)continue;const n=1+(x.c.r[k]===r?1:0)+(y.c.r[k]===r?1:0);if(rc[r]<n)return false;}for(let w=0;w<NW;w++)if(((room[w]-x.w[w]-y.w[w]-z.w[w])&guard[w])!==guard[w])return false;return true;};
+ const found=(Ds,Z,v)=>{out.v=v;out.pick=Ds.map((D,i)=>({D,z:Z[i]}));out.a=toA(out.pick);out.up=(out.up||0)+1;};
+ const toA=P=>{const a=genes.map(g=>g.fix!=null?g.fix:0),u=new Map(),take=c=>{for(const [t,x] of c.toks)if((u.get(t)||0)<x.n){u.set(t,(u.get(t)||0)+1);return x.i;}return c.opts[0].i;};
+  const slot=pick?free:P.map(p=>p.D.di);P.forEach(({D,z},i)=>{const o=slot[i]*W,c=z.c;if(pick)a[o]=D.di;let k=0;Q.forEach(q=>ms[q][z.g[q]].c.forEach((n,j)=>{while(n-->0)a[o+at.gem+k++]=gt[q][j].i;}));
+   a[o+at.acc]=take(acc[c.ai]);if(A.optEnch)a[o+at.en]=c.en>=0?c.en:1;const s=D.sp[c.s];a[o+at.sp]=s.i!=null?s.i:take(s.c);const pn=pd[c.pi];a[o+at.pd]=pn.toks.size===1&&pn.opts.length>1?c.o:take(pn);a[o+at.pot]=take(pot[c.oi]);});return a;};
+ let done=0,last=out.v;out.tri=TR.length;out.cand=0;out.t=[0,0,0];const now=()=>performance.now();
+ for(const T of TR){const f0=.2+.8*done/TR.length,f1=.8/TR.length;done++;await tick(f0);if(T.B<=out.v+EPS)continue;
+  if(out.v>last+1e-9){last=out.v;cut(pool,G0);}
+  let t0=now();const Ds=T.Ds.map(D=>({...D})),b=await dual(Ds,G0.lam,120,x=>f0+f1*.3*x);out.t[0]+=now()-t0;if(b.B<=out.v+EPS)continue;
+  for(let win=4e-4;;win*=3){const gap=()=>Math.min(win,b.B-out.v-EPS);if(b.B-out.v<=EPS)break;t0=now();
+   const Ls=[];for(let i=0;i<nf;i++)Ls.push(await list(Ds[i],b.t[i],b,b.t[i].U-gap(),f0+f1*(.3+.1*i)));out.t[1]+=now()-t0;t0=now();
+   const od=Ls.map((L,i)=>i).sort((x,y)=>Ls[x].length-Ls[y].length),X=od.map(i=>Ls[i]),U=od.map(i=>b.t[i].U),bk=z=>{const o=[];od.forEach((i,k)=>o[i]=z[k]);return o;};out.cand=Math.max(out.cand,...Ls.map(L=>L.length));
+   if(nf===1){for(const x of X[0])if(base+x.v>out.v+EPS)found(Ds,[x],base+x.v);}
+   else{let cnt=0;for(let i=0;i<X[0].length;i++){const x=X[0][i],d1=U[0]-x.x;if(d1>=gap())break;
+    for(let j=0;j<X[1].length;j++){const y=X[1][j],d2=d1+U[1]-y.x;if(d2>=gap())break;if(!(++cnt&1023))await tick(f0+f1*(.6+.4*i/X[0].length));if(!two(x,y))continue;
+     if(nf===2){const v=base+x.v+y.v;if(v>out.v+EPS)found(Ds,bk([x,y]),v);continue;}
+     const L=X[2],xy=base+x.v+y.v;for(let k=0;k<L.length;k++){const z=L[k];if(d2+U[2]-z.x>=gap())break;if(!(++cnt&8191))await tick(f0+f1*(.6+.4*i/X[0].length));if(xy+z.v>out.v+EPS&&three(x,y,z))found(Ds,bk([x,y,z]),xy+z.v);}}}}
+   out.t[2]+=now()-t0;if(b.B-out.v<=win)break;}}
+ out.done=true;}
+let exLast=null;
+async function optAtk(mode,exact){const BV=mode==='bv';let XR=null;
  if(busy){showErr('다른 계산이 끝나면 다시 눌러 주세요.');return;}busy=true;applyUnk();const A=S.a,inv=A.inv;progEl=$('top-prog');progT=$('top-prog-t');$('top-progw').hidden=false;progEl.style.width='0';progMsg='빠른 예측으로 후보 찾는 중…';
  const prevRes=A.res;stopReq=false;let halted=false;
  try{
@@ -3152,14 +3239,19 @@ async function optAtk(mode){const BV=mode==='bv';
  const nF=Math.max(300,Math.round(40000/SCF.length)),nS=Math.max(40,Math.round(2500/SCF.length));
  const orders=!BV&&A.optOrder?PERMS:[[0,1,2]];
  const memK=JSON.stringify([DOMS,genes,cap,BV,orders.length]);const memA=aOptMem&&aOptMem.k===memK?aOptMem.a:null;
- const cands=await runOpt({DOMS,genes,cap,valid,F,cur:memA,orders,starts:pick?10:6,seeds,kicks:BV?(pick?160:100):(pick?24:16)});{const nS=new Map(cands.map(c=>[c,decode(c.a).filter(e=>e.sp&&!String(e.sp).startsWith('own:')).length]));cands.sort((x,y)=>Math.abs(x.f-y.f)>1e-9?x.f-y.f:nS.get(x)-nS.get(y));}cands.slice(0,3).forEach(remember);if(cands.length)aOptMem={k:memK,a:cands[0].a.slice()};
+ const cands=await runOpt({DOMS,genes,cap,valid,F,cur:memA,orders,starts:pick?10:6,seeds,kicks:BV?(pick?160:100):(pick?24:16)});{const nS=new Map(cands.map(c=>[c,decode(c.a).filter(e=>e.sp&&!String(e.sp).startsWith('own:')).length]));cands.sort((x,y)=>Math.abs(x.f-y.f)>1e-9?x.f-y.f:nS.get(x)-nS.get(y));}if(BV&&exact&&cands.length){XR={v:-cands[0].f+Math.log(1-(+exact.low||0)),done:false};progMax=0;progMsg='모든 조합을 확인하는 중… 오래 걸릴 수 있어요. 멈추면 여기까지 찾은 최고를 보여 줘요.';let t=performance.now(),big=false;const t0=t;
+   try{await exactAtk({A,DOMS,genes,cap,pick,off,W,fixed,out:XR,tick:async f=>{if(stopReq||performance.now()-t>(document.hidden?500:25)){await yieldUI(f);t=performance.now();}}});}catch(e){if(e!==STOP&&!(e&&e.big))throw e;big=!!(e&&e.big);}
+   exLast=XR;XR.big=big;XR.ms=performance.now()-t0;
+   if(XR.a){const u={};genes.forEach((g,i)=>{const k=DOMS[g.dom][XR.a[i]].tok;if(k)u[k]=(u[k]||0)+1;});const fx=F(XR.a);if(!valid(XR.a)||Object.keys(u).some(k=>u[k]>(cap[k]||0))||Math.abs(fx+XR.v)>1e-7)throw new Error('정확 계산 결과가 맞지 않아서 쓰지 않았어요. 최적화하기 버튼을 써 주세요.');
+    if(exact.low){XR.f=fx;}if(fx<cands[0].f-1e-9)cands.unshift({a:XR.a.slice(),ord:[0,1,2],f:fx});}}
+ cands.slice(0,3).forEach(remember);if(cands.length)aOptMem={k:memK,a:cands[0].a.slice()};
  if(BV){const bvOf=(ds,eqs)=>[0,1,2].map(d=>{const st=aStats(ds[d],eqs[d],A);return {st:[st.hp,st.atk,st.def,st.cri,st.avd],bv:ebvP(prep(st))};});
   const top=uniq(cands,c=>{const eqs=decode(c.a),ds=dsOf(c.a);return {eqs,ds,sig:ds.map((d,i)=>(d.id??('s'+i))+sigE(eqs[i],ds[i])).sort().join('|')};},3);
   const geo=L=>Math.exp(L.reduce((s,x)=>s+Math.log(Math.max(1,x.bv)),0)/3);
   const curL=bvOf(A.dr.map(dragonFor),A.dr.map(d=>d.eq));
-  let hb=null;try{progMsg='비벨(체×공×방)만 본 최고 세팅 찾는 중…';const hc=await runOpt({DOMS,genes,cap,valid,F:FH,cur:null,orders:[[0,1,2]],starts:pick?10:6,seeds,kicks:pick?160:100});
+  let hb=null;if(!XR||XR.done||XR.big)try{progMsg='비벨(체×공×방)만 본 최고 세팅 찾는 중…';const hc=await runOpt({DOMS,genes,cap,valid,F:FH,cur:null,orders:[[0,1,2]],starts:pick?10:6,seeds,kicks:pick?160:100});
    if(hc.length){remember(hc[0]);const eqs=decode(hc[0].a),ds=dsOf(hc[0].a),L=bvOf(ds,eqs),fb=top.map(c=>({c,g:geo(bvOf(c.ds,c.eqs))})).sort((x,y)=>y.g-x.g)[0],f0=fb&&fb.c;hb={eqs,ds:clone(ds),ord:[0,1,2],L,g:geo(L),same:!!f0&&sigOf(f0.ds,f0.eqs,[0,1,2])===sigOf(ds,eqs,[0,1,2])};}}catch(e){hb=e===STOP?null:{err:String(e)};}
-  A.res={how:'v',hb,fin:top.map(c=>{const L=bvOf(c.ds,c.eqs);return {eqs:c.eqs,ds:clone(c.ds),ord:[0,1,2],L,g:geo(L)};}).sort((x,y)=>y.g-x.g),cur:{L:curL,g:geo(curL)},n:cands.length,ench:A.optEnch,pick,pool:pool.length};
+  A.res={how:'v',ex:XR?(XR.done?'ok':XR.big?'big':'part'):'',hb,fin:top.map(c=>{const L=bvOf(c.ds,c.eqs);return {eqs:c.eqs,ds:clone(c.ds),ord:[0,1,2],L,g:geo(L)};}).sort((x,y)=>y.g-x.g),cur:{L:curL,g:geo(curL)},n:cands.length,ench:A.optEnch,pick,pool:pool.length};
  }else{
  progMsg='전투 시뮬레이션으로 후보 비교 중…';
  const top=uniq(cands,c=>{const eqs=decode(c.a),ds=dsOf(c.a);return {eqs,ds,sig:c.ord.map(i=>(ds[i].id??('s'+i))+sigE(eqs[i],ds[i])).join('|')};},16),out=[];
@@ -3242,11 +3334,11 @@ function drawARes(){const el=$('a-res');if(!el)return;const R=S.a.res;const sec=
  const one=(c,k)=>{const on=!old&&cSig(c)===now,ord=c.ord||[0,1,2],sts=ord.map(i=>{const s=aStats(c.ds[i],c.eqs[i],S.a);return [s.hp,s.atk,s.def,s.cri,s.avd];});
   const tt=aTar(ord.map(i=>c.ds[i]),sts),gain=on?'<span class="up">✓ 지금 적용된 세팅</span>':V?dPct(c.g/curG,'지금보다'):R.ck===now?dPts(c.m-R.cur.m,'지금보다'):'';
   const btn=`<div class="rbtn"><button class="b ${on?'s':'p'}" data-act="a-apply" data-i="${k}"${on?' disabled':''}>${on?'✓ 적용됨':'이 세팅 적용'}</button><button class="b s" data-act="a-to-p" data-i="${k}">길뚫기에 넣기</button><button class="b s" data-act="a-copy-res" data-i="${k}">이 세팅 복사</button>${on&&gOK()&&me&&U.guild?(sentNow()?'<span class="up sentok">✓ 길드에 보냈어요</span>':'<button class="b p" data-act="a-send">길드에 보내기</button>'):''}</div>`;
-  return `<div class="rtop"><div class="rmain"><span class="k">${k?`${k+1}위 · `:''}${V?term('ebv','실질 비벨'):'1회 점수'}</span><b class="v">${V?fmtBV(c.g):`${c.m.toFixed(1)}<small>점</small>`}</b><span class="g">${gain}</span></div>
+  return `<div class="rtop"><div class="rmain"><span class="k">${k?`${k+1}위 · `:R.ex==='ok'?'<span class="tag up">1위 확정</span> ':R.ex?'<span class="tag">여기까지 찾은 최고</span> ':''}${V?term('ebv','실질 비벨'):'1회 점수'}</span><b class="v">${V?fmtBV(c.g):`${c.m.toFixed(1)}<small>점</small>`}</b><span class="g">${gain}</span></div>
   <div class="rsub"><span><b>${ord.map(i=>esc(dName(c.ds[i]))).join(' → ')}</b></span><span>평균 비벨 <b>${fmtBV(Math.cbrt(sts.reduce((a,x)=>a*hadBV(x),1)))}</b> ${kfH(geoV(sts.map(ebvSt)),Math.cbrt(sts.reduce((a,x)=>a*hadBV(x),1)))}</span>${V?'':`<span>승률 <b>${(c.k[3]*100).toFixed(0)}%</b></span>`}${tt?tarHTML(tt):''}</div>${btn}</div>
   <div class="dcs">${ord.map((i,pos)=>{const d=c.ds[i];return dCard(pos+1,dName(d),`${esc(d.el)}·${esc(d.type)}형 ${warTag(d)}`,sts[pos],eqRows(c.eqs[i],d),tarOf(sts[pos],tarBase(aPath())));}).join('')}</div>
   `;};
- el.innerHTML=(old?'<div class="note" style="border:1px solid var(--warn);border-radius:12px;padding:8px 12px;margin-bottom:12px"><b>장비나 버프가 바뀌었어요.</b> 아래는 바꾸기 전 결과예요. <button class="b p s" data-act="a-opt">다시 최적화</button></div>':'')+resList(R.fin,one)+(R.hb?hbHTML(R):'')+`<p class="lab" style="margin-top:12px">${V?'실질 비벨 기준 추천이에요.':'예상 상대와 모의전투로 고른 추천이에요.'}${R.ench?' 인챈트는 21%로 가정.':''}${R.pick?` 후보 ${R.pool}마리 중 3마리.`:''} ${term('tar','TAR이 뭐예요?')}</p>`;}
+ el.innerHTML=(old?'<div class="note" style="border:1px solid var(--warn);border-radius:12px;padding:8px 12px;margin-bottom:12px"><b>장비나 버프가 바뀌었어요.</b> 아래는 바꾸기 전 결과예요. <button class="b p s" data-act="a-opt">다시 최적화</button></div>':'')+resList(R.fin,one)+(R.hb?hbHTML(R):'')+`<p class="lab" style="margin-top:12px">${R.ex==='ok'?'넣은 장비로 만들 수 있는 조합을 모두 확인했어요. ':R.ex==='part'?'중간에 멈춰서 더 좋은 세팅이 남아 있을 수 있어요. ':R.ex==='big'?'조합이 너무 많아 끝까지 확인하지 못했어요. 용을 줄이거나 고정하면 끝까지 볼 수 있어요. ':''}${V?'실질 비벨 기준 추천이에요.':'예상 상대와 모의전투로 고른 추천이에요.'}${R.ench?' 인챈트는 21%로 가정.':''}${R.pick?` 후보 ${R.pool}마리 중 3마리.`:''} ${term('tar','TAR이 뭐예요?')}</p>`;}
 function drawBV(){}
 function spBindAfter(){const A=S.a,mode=A.spBind||'ask';if(mode==='off')return 0;
  const L=[];A.dr.forEach((slot,k)=>{const sp=slot.eq&&slot.eq.sp;if(!sp||sp==='man'||String(sp).startsWith('own:'))return;const r=slot.rid!==''&&findById(A.roster,slot.rid),x=findById(A.inv.sp,sp);if(r&&x)L.push({slot,r,x,k});});
@@ -3375,6 +3467,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   case 'a-inv-from-cur':{const u=useA(S.a.dr.map(d=>d.eq));for(const tk in u){const p=tk.split(':');if(p[0]==='g')S.a.inv.gems[p[1]][p[2]]=(+S.a.inv.gems[p[1]][p[2]]||0)+u[tk];if(p[0]==='pot')S.a.inv.pot[p[1][0]][p[1][1]]=(+S.a.inv.pot[p[1][0]][p[1][1]]||0)+u[tk];}break;}
   case 'a-path':S.a.pathOn=t.dataset.i==='1';break;
   case 'a-opt':await optAtk(HOW()==='v'?'bv':'');return;
+  case 'a-exact':if(HOW()==='v')await optAtk('bv',{});return;
   case 'a-copy':showCopy(curTeamText());return;
   case 'a-apply-hb':{const c=S.a.res&&S.a.res.hb;if(!c||!c.eqs)return;const lk0=new Set(S.a.dr.filter(d=>d.lock&&d.rid!==''&&d.rid!=null).map(d=>String(d.rid)));S.a.dr=c.ord.map(k=>{const d=c.ds[k],has=d.id!=null&&findById(S.a.roster,d.id);return {rid:has?d.id:'',type:d.type,el:d.el,b:d.b.slice(),ex:(d.ex||[0,0,0,0,0]).slice(),eq:clone(c.eqs[k]),...(has&&lk0.has(String(d.id))?{lock:true}:{})};});const fresh=S.a.res.key===resKey();const nb=spBindAfter();S.a.res.cur={...c};S.a.res.ck=drSig();if(fresh)S.a.res.key=resKey();renderAll();changed();setTimeout(()=>alert(`적용했어요. 지금 공격팀이 이 세팅으로 바뀌었어요.${nb?`\n예비 정령 ${nb}개를 그 용에 귀속했어요.`:''}\n최적화 결과는 그대로 남아 있어요.`),50);return;}
 case 'a-hb-x':{const R=S.a.res,H=R&&R.hb,B=R&&R.fin[0];if(!H||!H.eqs||!B)return;const side=(c,n)=>({n,bf:[0,0,0],dr:c.ord.map(k=>{const d=c.ds[k],st=aStats(d,c.eqs[k],S.a);return {n:dName(d),st:s5(st),tb:aBuf(d),tbn:dName(d)};})});
@@ -3794,7 +3887,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='u-form'){e.preventDefau
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ruse]');if(!b)return;e.preventDefault();e.stopPropagation();const r=S.a.roster.find(x=>String(x.id)===b.dataset.ruse);if(!r)return;r.use=!r.use;S.a.res=null;renderR();renderA();changed();},true);
 const fbOn=()=>!!FB_CONFIG&&!self.claude;
 
-const ACTS={a:'<button class="b p" data-act="a-opt">최적화하기</button><button class="b s" data-act="a-copy">지금 세팅 복사</button>',g:'<button class="b p" data-act="g-opt">최적화하기</button>',p:'<button class="b p" data-act="p-run">계산하기</button>',x:'<button class="b p" data-act="x-run">모의전투 돌리기</button><button class="b s" data-act="x-one">한 판 보기</button>'};
+const ACTS={a:'<button class="b p" data-act="a-opt">최적화하기</button><button class="b s" data-act="a-exact">정확 계산</button><button class="b s" data-act="a-copy">세팅 복사</button>',g:'<button class="b p" data-act="g-opt">최적화하기</button>',p:'<button class="b p" data-act="p-run">계산하기</button>',x:'<button class="b p" data-act="x-run">모의전투 돌리기</button><button class="b s" data-act="x-one">한 판 보기</button>'};
 const GRP={bw:['w'],my:['r','a'],war:['p','g'],gd:['gm'],tl:['sa','x','b'],st:['u','s']},grpOf=t=>Object.keys(GRP).find(k=>GRP[k].includes(t)),GLAST={},SCR={};let tabShown=null,popping=false;
 function navSync(t){const g=grpOf(t);GLAST[g]=t;document.querySelectorAll('#navg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.grp===g));let n=0;document.querySelectorAll('nav button').forEach(b=>{const on=GRP[g].includes(b.dataset.tab);b.classList.toggle('ing',on);if(on&&!b.hidden)n++;});document.querySelector('nav').classList.toggle('one',n<2);}
 $('navg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.grp,same=grpOf(S.tab)===g,L=GRP[g],t=GLAST[g]&&(GLAST[g]!=='g'||gLead())?GLAST[g]:L[0];if(same)scrollTo({top:0,behavior:'smooth'});else{setTab(t);scheduleSave();}});
@@ -3807,7 +3900,7 @@ function setTab(t){if(!$('tab-'+t)||(t==='g'&&!gLead()))t='r';if(t!=='u'&&t!=='g
  for(const k of ['w','b','sa','gm','r','a','g','p','x','u','s'])$('tab-'+k).hidden=k!==t;navSync(t);drawActs();if(t==='a'&&mv&&S.a.res)drawARes();noteBar();if(mv){try{history[tabShown&&!popping?'pushState':'replaceState']({t},'');}catch(e){}tabShown=t;renderHow();scrollTo(0,SCR[t]||0);}{const n=document.querySelector('nav'),b=n.querySelector('[aria-selected=true]');if(b&&n.scrollWidth>n.clientWidth){const a=b.getBoundingClientRect(),c=n.getBoundingClientRect();if(a.left<c.left||a.right>c.right)n.scrollLeft+=a.left-c.left-(c.width-a.width)/2;}}quickEval();}
 $('resmore').addEventListener('click',e=>{const o=document.querySelector('.res').classList.toggle('more');e.target.textContent=o?'접기':'자세히';e.target.setAttribute('aria-expanded',o);});
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTab(b.dataset.tab);scheduleSave();}});
-function drawActs(){const e=$('resact'),t=S.tab;if(!e)return;let h=ACTS[t]||'';if(t==='p'){const D=pMode()==='def',mem=!!(me&&U.guild&&!U.leader&&DAY.plan);h=(D?'<button class="b p" data-act="p-dpl-run">자동 배치 계산</button>':mem?'':'<button class="b p" data-act="p-apl-run">추천 계산</button>');}
+function drawActs(){const e=$('resact'),t=S.tab;if(!e)return;let h=ACTS[t]||'';if(t==='a'&&HOW()==='w')h=h.replace(/<button[^>]*a-exact.*?<\/button>/,'');if(t==='p'){const D=pMode()==='def',mem=!!(me&&U.guild&&!U.leader&&DAY.plan);h=(D?'<button class="b p" data-act="p-dpl-run">자동 배치 계산</button>':mem?'':'<button class="b p" data-act="p-apl-run">추천 계산</button>');}
  if(e._h!==h){e._h=h;e.innerHTML=h;}document.querySelector('.res').classList.toggle('mini',!h&&t!=='r');}
 const HOW=()=>S.how==='w'?'w':'v';
 const foO=k=>S.ui&&S.ui.fo&&S.ui.fo[k]?' open':'';
